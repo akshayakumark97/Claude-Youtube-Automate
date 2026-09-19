@@ -4,6 +4,7 @@ import os
 import shutil
 import time
 
+from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -49,9 +50,18 @@ def authenticate():
         )
 
     if not credentials or not credentials.valid:
+        refreshed = False
         if credentials and credentials.expired and credentials.refresh_token:
-            credentials.refresh(Request())
-        else:
+            try:
+                credentials.refresh(Request())
+                refreshed = True
+            except RefreshError as e:
+                # Stored refresh token is dead (revoked/expired) -- fall
+                # through to a fresh interactive consent instead of crashing.
+                print(f"Stored token could not be refreshed ({e}); "
+                      f"starting a new sign-in.")
+
+        if not refreshed:
             flow = InstalledAppFlow.from_client_secrets_file(
                 CLIENT_SECRET,
                 SCOPES,
