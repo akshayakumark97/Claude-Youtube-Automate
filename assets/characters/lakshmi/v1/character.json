@@ -1,0 +1,103 @@
+{
+ "id": "lakshmi",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.15,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (two-armed form, FLUX.2-klein seed 22). Eyes are painted closed (serene); she has no lines.",
+ "bones": {
+  "root": {
+   "head": [
+    245,
+    1250
+   ],
+   "tail": [
+    245,
+    640
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    245,
+    640
+   ],
+   "tail": [
+    245,
+    315
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    245,
+    315
+   ],
+   "tail": [
+    245,
+    20
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 315,
+   "band": 16,
+   "x": [
+    165,
+    340
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 640,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     210,
+     219
+    ],
+    "rx": 18,
+    "ry": 8
+   },
+   {
+    "c": [
+     305,
+     219
+    ],
+    "rx": 18,
+    "ry": 8
+   }
+  ],
+  "lid_line": "#2a1710",
+  "mouth": {
+   "c": [
+    269,
+    264
+   ],
+   "w": 40,
+   "erase": [
+    [
+     250,
+     257
+    ],
+    [
+     288,
+     272
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#3b1f14",
+   "inside": "#6b2324",
+   "tongue": "#c8504a",
+   "teeth": "#fbf4ea"
+  }
+ }
+}

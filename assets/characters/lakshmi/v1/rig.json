@@ -1,0 +1,210 @@
+{
+ "id": "lakshmi",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.15,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (two-armed form, FLUX.2-klein seed 22). Eyes are painted closed (serene); she has no lines.",
+ "bones": {
+  "root": {
+   "head": [
+    245,
+    1250
+   ],
+   "tail": [
+    245,
+    640
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    245,
+    640
+   ],
+   "tail": [
+    245,
+    315
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    245,
+    315
+   ],
+   "tail": [
+    245,
+    20
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 315,
+   "band": 16,
+   "x": [
+    165,
+    340
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 640,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     210,
+     219
+    ],
+    "rx": 18,
+    "ry": 8
+   },
+   {
+    "c": [
+     305,
+     219
+    ],
+    "rx": 18,
+    "ry": 8
+   }
+  ],
+  "lid_line": "#2a1710",
+  "mouth": {
+   "c": [
+    269,
+    264
+   ],
+   "w": 40,
+   "erase": [
+    [
+     250,
+     257
+    ],
+    [
+     288,
+     272
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#3b1f14",
+   "inside": "#6b2324",
+   "tongue": "#c8504a",
+   "teeth": "#fbf4ea"
+  }
+ },
+ "size": [
+  483,
+  1267
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    188.667,
+    207.667,
+    326.333,
+    230.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    243.667,
+    238.667,
+    294.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    243.667,
+    238.667,
+    294.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    243.667,
+    238.667,
+    294.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    243.667,
+    238.667,
+    294.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    243.667,
+    238.667,
+    294.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    243.667,
+    238.667,
+    294.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    243.667,
+    238.667,
+    294.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    243.667,
+    238.667,
+    294.333,
+    289.333
+   ],
+   "z": 1
+  }
+ ]
+}

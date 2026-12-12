@@ -1,0 +1,237 @@
+{
+ "id": "hiranyakashipu",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.6,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (concept seed 101). Mace arm is not rigged.",
+ "bones": {
+  "root": {
+   "head": [
+    300,
+    1280
+   ],
+   "tail": [
+    300,
+    620
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    300,
+    620
+   ],
+   "tail": [
+    300,
+    300
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    300,
+    300
+   ],
+   "tail": [
+    300,
+    30
+   ],
+   "parent": "torso"
+  },
+  "arm_l": {
+   "head": [
+    505,
+    432
+   ],
+   "tail": [
+    532,
+    572
+   ],
+   "parent": "torso"
+  },
+  "fore_l": {
+   "head": [
+    532,
+    572
+   ],
+   "tail": [
+    536,
+    800
+   ],
+   "parent": "arm_l"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 300,
+   "band": 16,
+   "x": [
+    178,
+    422
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 620,
+   "band": 140
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     268,
+     206
+    ],
+    "rx": 17,
+    "ry": 9
+   },
+   {
+    "c": [
+     325,
+     206
+    ],
+    "rx": 17,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#1c120c",
+  "mouth": {
+   "c": [
+    298,
+    264
+   ],
+   "w": 40,
+   "erase": [
+    [
+     282,
+     258
+    ],
+    [
+     316,
+     276
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     222,
+     226
+    ],
+    [
+     378,
+     262
+    ]
+   ],
+   "max_luma": 70
+  },
+  "lid_fill": [
+   [
+    268,
+    221
+   ],
+   [
+    325,
+    221
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "arm_l",
+   "bone": "arm_l",
+   "z": -2,
+   "poly": [
+    [
+     449,
+     436
+    ],
+    [
+     560,
+     428
+    ],
+    [
+     568,
+     470
+    ],
+    [
+     580,
+     540
+    ],
+    [
+     586,
+     585
+    ],
+    [
+     480,
+     588
+    ],
+    [
+     466,
+     548
+    ],
+    [
+     455,
+     500
+    ]
+   ],
+   "stub": {
+    "box": [
+     [
+      466,
+      392
+     ],
+     [
+      556,
+      444
+     ]
+    ],
+    "sample": [
+     505,
+     475
+    ]
+   }
+  },
+  {
+   "name": "fore_l",
+   "bone": "fore_l",
+   "z": -1,
+   "poly": [
+    [
+     474,
+     560
+    ],
+    [
+     592,
+     556
+    ],
+    [
+     594,
+     700
+    ],
+    [
+     588,
+     812
+    ],
+    [
+     484,
+     812
+    ],
+    [
+     480,
+     700
+    ]
+   ]
+  }
+ ]
+}

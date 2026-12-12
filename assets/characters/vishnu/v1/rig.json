@@ -1,0 +1,220 @@
+{
+ "id": "vishnu",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.4,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12: FLUX.2-klein seed 55, fourth arm added by flux2-klein edit, mirrored so the chakra is in his right hand. Four arms: chakra (upper right), shankha (upper left), blessing hand (lower right), gada (lower left).",
+ "bones": {
+  "root": {
+   "head": [
+    367,
+    1200
+   ],
+   "tail": [
+    367,
+    640
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    367,
+    640
+   ],
+   "tail": [
+    367,
+    330
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    367,
+    330
+   ],
+   "tail": [
+    367,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 330,
+   "band": 16,
+   "x": [
+    270,
+    465
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 640,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     333,
+     219
+    ],
+    "rx": 15,
+    "ry": 9
+   },
+   {
+    "c": [
+     401,
+     219
+    ],
+    "rx": 15,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#1a2740",
+  "mouth": {
+   "c": [
+    365,
+    268
+   ],
+   "w": 42,
+   "erase": [
+    [
+     331,
+     255
+    ],
+    [
+     399,
+     283
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "lid_fill": [
+   [
+    333,
+    236
+   ],
+   [
+    401,
+    236
+   ]
+  ]
+ },
+ "size": [
+  742,
+  1240
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    314.667,
+    206.667,
+    419.333,
+    231.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    329.0,
+    241.667,
+    401.0,
+    294.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    329.0,
+    241.667,
+    401.0,
+    294.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    329.0,
+    241.667,
+    401.0,
+    294.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    329.0,
+    241.667,
+    401.0,
+    294.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    329.0,
+    241.667,
+    401.0,
+    294.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    329.0,
+    241.667,
+    401.0,
+    294.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    329.0,
+    241.667,
+    401.0,
+    294.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    329.0,
+    241.667,
+    401.0,
+    294.333
+   ],
+   "z": 1
+  }
+ ]
+}
