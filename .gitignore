@@ -25,3 +25,14 @@ thumbnails/*
 
 # Editor backups
 *.bak
+
+# Animation art and audio stay local (not on GitHub); back up assets/ separately.
+# Text rig files (character.json, rig.json, LICENCES.md) are still tracked.
+assets/**/*.png
+assets/**/*.jpg
+assets/**/*.jpeg
+assets/**/*.webp
+assets/**/*.wav
+assets/**/*.mp3
+assets/**/*.m4a
+assets/**/*.mp4
