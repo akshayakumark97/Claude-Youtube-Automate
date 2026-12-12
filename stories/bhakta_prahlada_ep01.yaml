@@ -1,0 +1,224 @@
+# Story spec: Bhakta Prahlada, Episode 1, "The Gatekeepers' Curse".
+# Schema: docs/ANIMATION_PIPELINE.md, section "Story spec".
+# Status: SCRIPT APPROVED by user 2026-12-12 (stories/drafts/bhakta_prahlada_ep01.md).
+# Line wording is final: do not edit. Kannada lines still need native-speaker review.
+
+id: bhakta_prahlada_ep01
+title:
+  en: "Bhakta Prahlada Ep 1: The Gatekeepers' Curse"
+  hi: "भक्त प्रह्लाद · भाग 1: द्वारपालों का श्राप"
+  kn: "ಭಕ್ತ ಪ್ರಹ್ಲಾದ · ಭಾಗ 1: ದ್ವಾರಪಾಲಕರ ಶಾಪ"
+series: {name: "Bhakta Prahlada", episode: 1}
+sources:
+  - "Bhagavata Purana 3.15.12-40 (the Kumaras at Vaikuntha, the curse)"
+  - "Bhagavata Purana 3.16 (Vishnu's words to the sages and to Jaya-Vijaya)"
+  - "Bhagavata Purana 3.17 (birth of Hiranyaksha and Hiranyakashipu to Diti)"
+  - "Bhagavata Purana 7.1 (Jaya-Vijaya are Hiranyaksha and Hiranyakashipu)"
+  - "Bhagavata Purana 7.2 (Hiranyaksha's death turns Hiranyakashipu against Vishnu)"
+tradition_notes:
+  - "Depiction choice: the Kumaras are shown in simple saffron cloth; the text describes them as unclothed."
+  - "Depiction choice: Jaya and Vijaya are drawn two-armed with golden staffs; BhP 3.15.27 describes them four-armed with maces."
+  - "Not used: the 'seven births as devotees or three as enemies' choice; it is later tradition, not in the Bhagavata."
+target_seconds: 64          # approved script runs ~66 s at 1.08x (user OK 2026-12-12)
+fps: 24
+size: [1080, 1920]
+style: mysore_flat
+languages: [hi, kn]
+kn_review: pending          # native speaker must sign off the Kannada lines before a kn render
+
+cast:
+  narrator: {voice: narrator_male_bold}   # ~140 Hz
+  jaya: {rig: jaya/v1, voice: guard_tenor}          # ref narrator +3 st: ~171 Hz
+  vijaya: {rig: vijaya/v1, voice: guard_baritone, fx: down3}   # ref narrator -11 st, output -3 st: ~95 Hz
+  kumara: {rig: kumara/v1, voice: sage_child}       # child_soft +2 st (Prahlada is 280 Hz)
+  vishnu: {rig: vishnu/v1, voice: vishnu_calm, fx: soft}      # ref narrator -9 st, soft EQ (user: gentle, not bassy): ~111-115 Hz
+  lakshmi: {rig: lakshmi/v1, voice: null}           # no lines
+  hiranyakashipu: {rig: hiranyakashipu/v1, voice: king_deep, fx: giant}   # seen, silent
+
+music:
+  - {cue: dread_drone_tanpura, from: S01, to: S01, gain_db: -18}
+  - {cue: soft_flute_resolve, from: S02, to: S03, gain_db: -20}
+  - {cue: percussion_build_mridanga, from: S04, to: S06, gain_db: -18}
+  - {cue: divine_choir_shankha, from: S07, to: S09, gain_db: -21}   # low: Vishnu speaks over it
+  - {cue: dread_drone_tanpura, from: S10, to: S11, gain_db: -16}
+
+scenes:
+  - id: S01
+    beat: hook
+    location: asura_throne_room
+    grade: asura-court
+    shot: {type: close_up, subject: hiranyakashipu.face, camera: [slow_push_in, dissolve]}
+    action:
+      - hiranyakashipu: {expression: anger, pose: stand}
+      - jaya: {pose: stand, do: dissolve_in}
+    staging: "Hiranyakashipu's face dissolves into Jaya standing guard at the golden gate."
+    lines:
+      - speaker: narrator
+        style: hushed_intense
+        hi: "हिरण्यकशिपु… कभी स्वयं भगवान विष्णु का द्वारपाल था!"
+        kn: "ಹಿರಣ್ಯಕಶಿಪು… ಒಮ್ಮೆ ಸ್ವತಃ ಭಗವಾನ್ ವಿಷ್ಣುವಿನ ದ್ವಾರಪಾಲಕನಾಗಿದ್ದ!"
+
+  - id: S02
+    beat: setup
+    location: vaikuntha_seventh_gate
+    grade: divine
+    shot: {type: wide, camera: [crane_down, push_in]}
+    action:
+      - jaya: {pose: stand_guard}
+      - vijaya: {pose: stand_guard}
+    lines:
+      - speaker: narrator
+        style: warm
+        hi: "वैकुंठ… भगवान विष्णु का धाम। उसके सातवें द्वार पर पहरा देते थे दो द्वारपाल… जय और विजय।"
+        kn: "ವೈಕುಂಠ… ಭಗವಾನ್ ವಿಷ್ಣುವಿನ ಧಾಮ. ಅದರ ಏಳನೇ ದ್ವಾರದಲ್ಲಿ ಇಬ್ಬರು ದ್ವಾರಪಾಲಕರು ಕಾವಲಿದ್ದರು… ಜಯ ಮತ್ತು ವಿಜಯ."
+
+  - id: S03
+    beat: setup
+    location: vaikuntha_seventh_gate
+    grade: divine
+    shot: {type: tracking, camera: [truck_right, parallax]}
+    action:
+      - kumara: {pose: walk, count: 4}
+    lines:
+      - speaker: narrator
+        hi: "एक दिन ब्रह्मा जी के चार पुत्र, सनकादि कुमार, भगवान के दर्शन को आए। ज्ञान में सबसे बड़े… पर दिखते थे पाँच साल के बालक।"
+        kn: "ಒಂದು ದಿನ ಬ್ರಹ್ಮನ ನಾಲ್ವರು ಪುತ್ರರು, ಸನಕಾದಿ ಕುಮಾರರು, ಭಗವಂತನ ದರ್ಶನಕ್ಕೆ ಬಂದರು. ಜ್ಞಾನದಲ್ಲಿ ಹಿರಿಯರು… ಆದರೆ ಐದು ವರ್ಷದ ಬಾಲಕರಂತೆ ಕಾಣುತ್ತಿದ್ದರು."
+
+  - id: S04
+    beat: conflict
+    location: vaikuntha_seventh_gate
+    grade: divine
+    shot: {type: two_shot, camera: [snap_zoom]}
+    action:
+      - jaya: {expression: anger, do: cross_staff}
+      - vijaya: {expression: anger, do: cross_staff}
+    sfx: [impact_heavy]
+    lines:
+      - speaker: jaya
+        style: stern
+        hi: "रुको, बालकों! यहाँ से आगे नहीं जा सकते।"
+        kn: "ನಿಲ್ಲಿ, ಬಾಲಕರೇ! ಇಲ್ಲಿಂದ ಮುಂದೆ ಹೋಗುವಂತಿಲ್ಲ."
+
+  - id: S05
+    beat: confrontation
+    location: vaikuntha_seventh_gate
+    grade: divine
+    shot: {type: close_up, subject: kumara.face, camera: [push_in, shake]}
+    action:
+      - kumara: {expression: anger, do: eyes_flash, fx: [wind, light_burst]}
+    sfx: [whoosh, low_boom_hit]
+    lines:
+      - speaker: kumara
+        style: roar
+        hi: "भगवान के धाम में भेद-भाव? जाओ… वहाँ जन्म लो, जहाँ काम, क्रोध और लोभ रहते हैं!"
+        kn: "ಭಗವಂತನ ಧಾಮದಲ್ಲಿ ಭೇದಭಾವವೇ? ಹೋಗಿ… ಕಾಮ, ಕ್ರೋಧ, ಲೋಭ ಇರುವಲ್ಲಿ ಜನ್ಮ ತಾಳಿ!"
+
+  - id: S06
+    beat: conflict
+    location: vaikuntha_seventh_gate
+    grade: divine
+    shot: {type: medium, camera: [tilt_down]}
+    action:
+      - jaya: {expression: sorrow, pose: bow}
+      - vijaya: {expression: sorrow, pose: bow}
+    lines:
+      - speaker: vijaya
+        style: soft
+        hi: "हमें दंड स्वीकार है… बस भगवान की याद कभी न छूटे।"
+        kn: "ಶಿಕ್ಷೆ ನಮಗೆ ಒಪ್ಪಿಗೆ… ಆದರೆ ಭಗವಂತನ ಸ್ಮರಣೆ ಮಾತ್ರ ಎಂದಿಗೂ ಬಿಡದಿರಲಿ."
+
+  - id: S07
+    beat: climax
+    location: vaikuntha_seventh_gate
+    grade: divine
+    shot: {type: wide, camera: [slow_push_in]}
+    action:
+      - vishnu: {pose: stand, fx: [light_burst, aura]}
+      - lakshmi: {pose: stand}
+    sfx: [shankha_soft, gold_shimmer]
+    lines:
+      - speaker: narrator
+        style: warm
+        hi: "तभी स्वयं भगवान विष्णु, लक्ष्मी जी के साथ वहाँ आए।"
+        kn: "ಆಗ ಸ್ವತಃ ಭಗವಾನ್ ವಿಷ್ಣು, ಲಕ್ಷ್ಮೀದೇವಿಯೊಂದಿಗೆ ಅಲ್ಲಿಗೆ ಬಂದರು."
+
+  - id: S08
+    beat: resolution
+    location: vaikuntha_seventh_gate
+    grade: divine
+    shot: {type: medium_close, subject: vishnu, camera: [slow_push_in]}
+    action:
+      - vishnu: {expression: serene, do: speak_gently}
+    lines:
+      - speaker: vishnu
+        style: calm
+        hi: "मेरे सेवकों का अपराध, मेरा अपराध है। आपका श्राप सत्य होगा।"
+        kn: "ನನ್ನ ಸೇವಕರ ಅಪರಾಧ, ನನ್ನದೇ ಅಪರಾಧ. ನಿಮ್ಮ ಶಾಪ ಸತ್ಯವಾಗಲಿ."
+
+  - id: S09
+    beat: resolution
+    location: vaikuntha_seventh_gate
+    grade: divine
+    shot: {type: medium, subject: vishnu, camera: [slow_pull_out]}
+    action:
+      - vishnu: {expression: serene, pose: bless}
+      - jaya: {pose: bow}
+      - vijaya: {pose: bow}
+    lines:
+      - speaker: vishnu
+        style: calm
+        hi: "डरो मत। शत्रु बनकर भी तुम मुझे ही याद करोगे… और जल्दी लौट आओगे।"
+        kn: "ಹೆದರಬೇಡಿ. ಶತ್ರುಗಳಾಗಿದ್ದರೂ ನೀವು ನನ್ನನ್ನೇ ಸ್ಮರಿಸುವಿರಿ… ಬೇಗನೆ ಹಿಂದಿರುಗುವಿರಿ."
+
+  - id: S10
+    beat: trigger
+    montage: true
+    shots:
+      - {location: vaikuntha_seventh_gate, subject: two_streaks_of_light_fall, camera: [tilt_down]}
+      - {location: diti_hermitage_storm, subject: two_asura_silhouettes, camera: [push_in, shake]}
+    staging: "No infants are drawn: lightning over Diti's hermitage, then two dark silhouettes with glowing eyes."
+    sfx: [whoosh, impact_heavy]
+    lines:
+      - speaker: narrator
+        style: hushed_intense
+        hi: "और फिर दिति के गर्भ से जन्मे दो भयानक असुर… हिरण्याक्ष और हिरण्यकशिपु।"
+        kn: "ಹೀಗೆ ದಿತಿಯ ಗರ್ಭದಿಂದ ಜನಿಸಿದರು ಇಬ್ಬರು ಭಯಂಕರ ಅಸುರರು… ಹಿರಣ್ಯಾಕ್ಷ ಮತ್ತು ಹಿರಣ್ಯಕಶಿಪು."
+
+  - id: S11
+    beat: cliffhanger
+    location: asura_throne_room
+    grade: asura-court
+    shot: {type: close_up, subject: hiranyakashipu.eyes, camera: [slow_push_in]}
+    action:
+      - hiranyakashipu: {expression: anger, do: eyes_open_glow}
+    onscreen_text:
+      hi: ["भाग 2 जल्द…"]
+      kn: ["ಭಾಗ 2 ಶೀಘ್ರದಲ್ಲೇ…"]
+    lines:
+      - speaker: narrator
+        style: mysterious
+        hi: "पर एक भाई की मौत… दूसरे को भगवान का सबसे बड़ा शत्रु बना देगी।"
+        kn: "ಆದರೆ ಒಬ್ಬ ಸಹೋದರನ ಸಾವು… ಇನ್ನೊಬ್ಬನನ್ನು ಭಗವಂತನ ಮಹಾ ಶತ್ರುವನ್ನಾಗಿಸುತ್ತದೆ."
+
+publish:
+  title:
+    hi: "हिरण्यकशिपु कभी विष्णु का द्वारपाल था! | जय-विजय का श्राप | भक्त प्रह्लाद भाग 1 #Shorts"
+    kn: "ಹಿರಣ್ಯಕಶಿಪು ಒಮ್ಮೆ ವಿಷ್ಣುವಿನ ದ್ವಾರಪಾಲಕ! | ಜಯ-ವಿಜಯರ ಶಾಪ | ಭಕ್ತ ಪ್ರಹ್ಲಾದ ಭಾಗ 1 #Shorts"
+  summary:
+    hi: "वैकुंठ के सातवें द्वार पर जय और विजय ने सनकादि कुमारों को रोका, और कुमारों के श्राप से वे दिति के पुत्र बने: हिरण्याक्ष और हिरण्यकशिपु। भक्त प्रह्लाद की कथा यहीं से शुरू होती है।"
+    kn: "ವೈಕುಂಠದ ಏಳನೇ ದ್ವಾರದಲ್ಲಿ ಜಯ-ವಿಜಯರು ಸನಕಾದಿ ಕುಮಾರರನ್ನು ತಡೆದರು; ಕುಮಾರರ ಶಾಪದಿಂದ ಅವರು ದಿತಿಯ ಮಕ್ಕಳಾದರು: ಹಿರಣ್ಯಾಕ್ಷ ಮತ್ತು ಹಿರಣ್ಯಕಶಿಪು. ಭಕ್ತ ಪ್ರಹ್ಲಾದನ ಕಥೆ ಇಲ್ಲಿಂದ ಆರಂಭ."
+  description_footer:
+    hi: "📖 स्रोत: श्रीमद्भागवत पुराण 3.15–3.17 (सनकादि कुमार, जय-विजय का श्राप, दिति के पुत्र); 7.1 (जय-विजय ही हिरण्याक्ष-हिरण्यकशिपु); 7.2"
+    kn: "📖 ಮೂಲ: ಶ್ರೀಮದ್ಭಾಗವತ ಪುರಾಣ 3.15–3.17 (ಸನಕಾದಿ ಕುಮಾರರು, ಜಯ-ವಿಜಯರ ಶಾಪ, ದಿತಿಯ ಮಕ್ಕಳು); 7.1; 7.2"
+  art_note:
+    hi: "चित्रण: कुमारों को भगवा वस्त्र में और जय-विजय को दो भुजाओं के साथ दिखाया गया है; यह कला का चुनाव है, भागवत में कुमार दिगंबर और द्वारपाल चतुर्भुज बताए गए हैं।"
+    kn: "ಚಿತ್ರಣ: ಕುಮಾರರನ್ನು ಕೇಸರಿ ವಸ್ತ್ರದಲ್ಲಿ ಮತ್ತು ಜಯ-ವಿಜಯರನ್ನು ಎರಡು ಕೈಗಳೊಂದಿಗೆ ತೋರಿಸಲಾಗಿದೆ; ಇದು ಕಲಾತ್ಮಕ ಆಯ್ಕೆ. ಭಾಗವತದಲ್ಲಿ ಕುಮಾರರು ದಿಗಂಬರರು, ದ್ವಾರಪಾಲಕರು ಚತುರ್ಭುಜರು."
+  comment_prompt:
+    hi: "क्या आप जानते थे कि हिरण्यकशिपु पहले विष्णु का द्वारपाल था? कमेंट में लिखें: जय श्री हरि 🙏  भाग 2 के लिए सब्सक्राइब करें।"
+    kn: "ಹಿರಣ್ಯಕಶಿಪು ಮೊದಲು ವಿಷ್ಣುವಿನ ದ್ವಾರಪಾಲಕನಾಗಿದ್ದ ಎಂದು ನಿಮಗೆ ಗೊತ್ತಿತ್ತೇ? ಕಾಮೆಂಟ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ: ಜೈ ಶ್ರೀ ಹರಿ 🙏  ಭಾಗ 2ಕ್ಕಾಗಿ ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡಿ."
+  hashtags: "#Shorts #BhaktPrahlad #JayaVijaya #Vishnu #Hiranyakashipu #भक्तप्रह्लाद"
+  tags: [jaya vijaya, jay vijay shrap, sanakadi kumar, hiranyakashipu, hiranyaksha, bhakt prahlad, prahlad katha, vaikuntha, vishnu, bhagavata purana, hindu mythology, animated story, पौराणिक कथा, जय विजय, shorts]
+  thumbnail_text: {hi: "विष्णु का द्वारपाल… असुर बना!", kn: "ವಿಷ್ಣುವಿನ ದ್ವಾರಪಾಲಕ… ಅಸುರನಾದ!"}
+  thumbnail_scene: S04
+  made_for_kids: false
+  privacy: private

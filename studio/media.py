@@ -50,6 +50,13 @@ def _make_short():
 # "giant": octave-down layer for chest, low shelf for weight, presence for bite, soft
 # saturation for grit, compression for power, a short stone-hall slap for size.
 VOICE_FX = {
+    # pitch (and formant) shifts on the finished line: Indic-Mio compresses a reference's
+    # pitch toward the middle, so speakers are separated here, measured with studio/pitch.py
+    "down2": "asetrate={sr}*0.8909,aresample={sr},atempo=1.1225",
+    "down3": "asetrate={sr}*0.8409,aresample={sr},atempo=1.1892",
+    # gentle, unforced voice: trims the chest boom, a little air on top (Vishnu)
+    "soft": "highpass=f=115,lowshelf=f=240:g=-4,equalizer=f=3200:t=q:w=1.2:g=2,"
+            "acompressor=threshold=-22dB:ratio=2:attack=20:release=200",
     "giant": (
         "asplit=2[dry][s];"
         "[s]asetrate={sr}*0.5,aresample={sr},atempo=2.0,lowpass=f=500,volume=0.62[sub];"

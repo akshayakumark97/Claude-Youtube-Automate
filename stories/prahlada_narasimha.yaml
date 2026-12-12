@@ -24,7 +24,7 @@ style: mysore_flat           # house style preset (see CHARACTER_DESIGN_GUIDELIN
 languages: [hi, kn]
 
 cast:                        # every id must exist in assets/characters/<id>/character.json
-  narrator: {voice: storyteller_female_warm}   # measured ~280 Hz: a female voice
+  narrator: {voice: narrator_male_bold}   # storyteller ref -3 semitones: adult male, ~140 Hz (Hiranya ~116, Prahlada ~280)
   prahlada: {rig: prahlada/v1, voice: child_soft}
   hiranyakashipu: {rig: hiranyakashipu/v1, voice: king_deep, fx: giant}   # fx: studio/media.py VOICE_FX
   narasimha: {rig: narasimha/v1, voice: null}       # never speaks; roar SFX only

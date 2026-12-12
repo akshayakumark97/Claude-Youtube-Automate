@@ -1,0 +1,186 @@
+{
+ "id": "vijaya",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.05,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (concept seed 101, mirrored so the staffs sit on the gate side). Depiction choice as Jaya. Staff is two rigid cut-out parts on the `staff` bone (pivot at the hand), since 2026-12-12 (mesh-warp tore it).",
+ "bones": {
+  "root": {
+   "head": [
+    212,
+    1265
+   ],
+   "tail": [
+    212,
+    640
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    212,
+    640
+   ],
+   "tail": [
+    212,
+    345
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    212,
+    345
+   ],
+   "tail": [
+    212,
+    20
+   ],
+   "parent": "torso"
+  },
+  "staff": {
+   "head": [
+    424,
+    605
+   ],
+   "tail": [
+    436,
+    40
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 345,
+   "band": 16,
+   "x": [
+    130,
+    295
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 640,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     179,
+     232
+    ],
+    "rx": 17,
+    "ry": 9
+   },
+   {
+    "c": [
+     242,
+     232
+    ],
+    "rx": 17,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#14100e",
+  "mouth": {
+   "c": [
+    211,
+    288
+   ],
+   "w": 36,
+   "erase": [
+    [
+     194,
+     281
+    ],
+    [
+     228,
+     296
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     171,
+     264
+    ],
+    [
+     255,
+     290
+    ]
+   ],
+   "max_luma": 55
+  },
+  "lid_fill": [
+   [
+    179,
+    247
+   ],
+   [
+    242,
+    247
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "staff_top",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     418,
+     85
+    ],
+    [
+     452,
+     85
+    ],
+    [
+     441,
+     564
+    ],
+    [
+     407,
+     564
+    ]
+   ]
+  },
+  {
+   "name": "staff_bot",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     405,
+     648
+    ],
+    [
+     439,
+     648
+    ],
+    [
+     427,
+     1276
+    ],
+    [
+     393,
+     1276
+    ]
+   ]
+  }
+ ]
+}

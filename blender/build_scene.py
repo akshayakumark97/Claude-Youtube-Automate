@@ -28,7 +28,9 @@ def smoothstep(x):
     return x * x * (3 - 2 * x)
 
 
-def emission_material(name, image_path, tint=(1, 1, 1)):
+def emission_material(name, image_path, tint=(1, 1, 1), blend="alpha"):
+    """Flat emission of the image. blend="add" makes it additive light (glows, fire, rays).
+    A Value node named "opacity" multiplies alpha, so fades can be keyed per frame."""
     mat = bpy.data.materials.new(name)
     mat.surface_render_method = "BLENDED"
     mat.use_backface_culling = False
@@ -43,20 +45,43 @@ def emission_material(name, image_path, tint=(1, 1, 1)):
     mul.blend_type = "MULTIPLY"
     mul.inputs["Factor"].default_value = 1.0
     mul.inputs[7].default_value = (*tint, 1)
+    op = nt.nodes.new("ShaderNodeValue")
+    op.name = "opacity"
+    op.outputs[0].default_value = 1.0
+    am = nt.nodes.new("ShaderNodeMath")
+    am.operation = "MULTIPLY"
     em = nt.nodes.new("ShaderNodeEmission")
     tr = nt.nodes.new("ShaderNodeBsdfTransparent")
-    mix = nt.nodes.new("ShaderNodeMixShader")
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     nt.links.new(tex.outputs["Color"], mul.inputs[6])
-    nt.links.new(mul.outputs[2], em.inputs["Color"])
-    nt.links.new(tex.outputs["Alpha"], mix.inputs["Fac"])
-    nt.links.new(tr.outputs[0], mix.inputs[1])
-    nt.links.new(em.outputs[0], mix.inputs[2])
-    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    nt.links.new(tex.outputs["Alpha"], am.inputs[0])
+    nt.links.new(op.outputs[0], am.inputs[1])
+    if blend == "add":
+        # emission strength = alpha*opacity, summed onto what is behind
+        nt.links.new(mul.outputs[2], em.inputs["Color"])
+        nt.links.new(am.outputs[0], em.inputs["Strength"])
+        add = nt.nodes.new("ShaderNodeAddShader")
+        nt.links.new(tr.outputs[0], add.inputs[0])
+        nt.links.new(em.outputs[0], add.inputs[1])
+        nt.links.new(add.outputs[0], out.inputs["Surface"])
+    else:
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(mul.outputs[2], em.inputs["Color"])
+        nt.links.new(am.outputs[0], mix.inputs["Fac"])
+        nt.links.new(tr.outputs[0], mix.inputs[1])
+        nt.links.new(em.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out.inputs["Surface"])
     return mat
 
 
-def image_plane(name, image_path, w, h, tint=(1, 1, 1), origin=(0.5, 0.5)):
+def key_opacity(ob, values):
+    node = ob.active_material.node_tree.nodes["opacity"]
+    for f, v in enumerate(values, start=1):
+        node.outputs[0].default_value = v
+        node.outputs[0].keyframe_insert("default_value", frame=f)
+
+
+def image_plane(name, image_path, w, h, tint=(1, 1, 1), origin=(0.5, 0.5), blend="alpha"):
     """Plane in the XZ plane facing -Y, w x h units, origin as a fraction of the image."""
     me = bpy.data.meshes.new(name)
     ox, oz = origin
@@ -66,7 +91,7 @@ def image_plane(name, image_path, w, h, tint=(1, 1, 1), origin=(0.5, 0.5)):
     uv = me.uv_layers.new()
     for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
         uv.data[i].uv = c
-    me.materials.append(emission_material(name, image_path, tint))
+    me.materials.append(emission_material(name, image_path, tint, blend))
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
     return ob
@@ -246,14 +271,26 @@ def build_puppet(ch, tint, n_frames):
     for name, ob in overlays.items():
         if not next(o for o in rig["overlays"] if o["name"] == name).get("always"):
             key_visibility(ob, ch.get("overlays", {}).get(name, []), n_frames)
-    for track_name, values in ch.get("holder", {}).items():
-        for f, v in enumerate(values, start=1):
-            if track_name == "x":
-                holder.location.x = v
-            elif track_name == "z":
-                holder.location.z = v
-            holder.keyframe_insert("location", frame=f)
+    key_transform(holder, ch.get("track"), base_loc=tuple(holder.location),
+                  base_scale=tuple(holder.scale))
     return holder
+
+
+def key_transform(ob, track, base_loc, base_scale=(1, 1, 1), base_rot=(0, 0, 0)):
+    """track: per-frame lists x, y, z (location), rot (degrees, about the view axis),
+    s (uniform scale multiplier). Missing keys keep the base value."""
+    if not track:
+        return
+    n = max(len(v) for v in track.values())
+    for f in range(n):
+        g = lambda k, d: track[k][f] if k in track and f < len(track[k]) else d
+        ob.location = (g("x", base_loc[0]), g("y", base_loc[1]), g("z", base_loc[2]))
+        sc = g("s", 1.0)
+        ob.scale = (base_scale[0] * sc, base_scale[1] * sc, base_scale[2] * sc)
+        ob.rotation_euler = (base_rot[0], math.radians(-g("rot", 0.0)) + base_rot[1], base_rot[2])
+        ob.keyframe_insert("location", frame=f + 1)
+        ob.keyframe_insert("scale", frame=f + 1)
+        ob.keyframe_insert("rotation_euler", frame=f + 1)
 
 
 def main(scene_path):
@@ -276,12 +313,26 @@ def main(scene_path):
     world.color = (0, 0, 0)
     scene.world = world
 
-    bg = sc["background"]
-    bgo = image_plane("background", bg["image"], bg["width"], bg["height"])
-    bgo.location = (bg["x"], bg["y"], bg["z"])
+    bg = sc.get("background")
+    if bg:
+        bgo = image_plane("background", bg["image"], bg["width"], bg["height"],
+                          tuple(bg.get("tint", (1, 1, 1))))
+        bgo.location = (bg["x"], bg["y"], bg["z"])
+        key_transform(bgo, bg.get("track"), base_loc=tuple(bgo.location))
+
+    # Free planes in the world (props, fire, light bursts, cracks): one image each.
+    for p in sc.get("planes", []):
+        ob = image_plane(p["name"], p["image"], p["w"], p["h"], tuple(p.get("tint", (1, 1, 1))),
+                         tuple(p.get("origin", (0.5, 0.5))), p.get("blend", "alpha"))
+        ob.location = tuple(p["pos"])
+        key_transform(ob, p.get("track"), base_loc=tuple(p["pos"]))
+        if "visible" in p:
+            key_visibility(ob, p["visible"], n)
+        if "opacity" in p:
+            key_opacity(ob, p["opacity"])
 
     for ch in sc["characters"]:
-        build_puppet(ch, tuple(sc.get("tint", (1, 1, 1))), n)
+        build_puppet(ch, tuple(ch.get("tint") or sc.get("tint", (1, 1, 1))), n)
 
     cam_data = bpy.data.cameras.new("cam")
     cam_data.sensor_fit = "VERTICAL"
@@ -300,11 +351,12 @@ def main(scene_path):
         cam_data.keyframe_insert("lens", frame=f)
 
     # Screen-space layers (vignette, captions): planes glued in front of the camera.
-    def screen_plane(name, image, frac_w, frac_h, cx=0.5, cy=0.5, depth=0.5, layer=0):
+    def screen_plane(name, image, frac_w, frac_h, cx=0.5, cy=0.5, depth=0.5, layer=0,
+                     blend="alpha"):
         lens = sc["camera"][0][3]
         vh = 2 * depth * 18 / lens                     # visible height at that depth
         vw = vh * sc["size"][0] / sc["size"][1]
-        ob = image_plane(name, image, vw * frac_w, vh * frac_h)
+        ob = image_plane(name, image, vw * frac_w, vh * frac_h, blend=blend)
         ob.parent = cam
         ob.location = ((cx - 0.5) * vw, (0.5 - cy) * vh, -depth + layer * 1e-4)
         # camera looks down its local -Z: turn the XZ-plane image into the XY plane, top up
@@ -312,16 +364,30 @@ def main(scene_path):
         return ob, lens
 
     for i, layer in enumerate(sc.get("screen", [])):
+        depth = 0.5 - 0.001 * (i + 1)
         ob, lens0 = screen_plane(layer["name"], layer["image"], layer["w"], layer["h"],
                                  layer.get("cx", 0.5), layer.get("cy", 0.5),
-                                 depth=0.5 - 0.001 * (i + 1))
-        # keep screen layers locked to frame size while the lens animates
+                                 depth=depth, blend=layer.get("blend", "alpha"))
+        vh0 = 2 * depth * 18 / lens0
+        vw0 = vh0 * sc["size"][0] / sc["size"][1]
+        tr = layer.get("track", {})
+        # keep screen layers locked to frame size while the lens animates; optional
+        # per-frame cx/cy (fractions of frame), s (scale) and rot (degrees)
         for f, row in enumerate(sc["camera"], start=1):
-            s = lens0 / row[3]
-            ob.scale = (s, s, s)
+            k = lens0 / row[3]
+            g = lambda key, d: tr[key][f - 1] if key in tr and f - 1 < len(tr[key]) else d
+            m = g("s", 1.0)
+            ob.scale = (k * m, k * m, k * m)
+            ob.location = ((g("cx", layer.get("cx", 0.5)) - 0.5) * vw0 * k,
+                           (0.5 - g("cy", layer.get("cy", 0.5))) * vh0 * k, -depth)
+            ob.rotation_euler = (math.radians(-90), 0, math.radians(g("rot", 0.0)))
             ob.keyframe_insert("scale", frame=f)
+            ob.keyframe_insert("location", frame=f)
+            ob.keyframe_insert("rotation_euler", frame=f)
         if "visible" in layer:
             key_visibility(ob, layer["visible"], n)
+        if "opacity" in layer:
+            key_opacity(ob, layer["opacity"])
 
     for ob in bpy.data.objects:
         if ob.animation_data and ob.animation_data.action:

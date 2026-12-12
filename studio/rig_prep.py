@@ -177,8 +177,44 @@ def build(cid):
     blink.save(os.path.join(odir, "blink.png"))
     overlays.append({"name": "blink", "file": "overlays/blink.png", "box": box, "z": 1})
 
+    # Expressions: inpaint a region, draw a replacement (e.g. a calm closed muzzle).
+    for name, ex in face.get("expressions", {}).items():
+        (ex0, ey0), (ex1, ey1) = ex["erase"]
+
+        def ex_mask(shape, X0, Y0, ex0=ex0, ey0=ey0, ex1=ex1, ey1=ey1):
+            return ellipse_mask(shape, (ex0 + ex1) / 2 - X0, (ey0 + ey1) / 2 - Y0,
+                                (ex1 - ex0) / 2, (ey1 - ey0) / 2)
+        img, ebox = patch(base, (ex0, ey0, ex1, ey1), ex_mask, feather=3)
+        if ex.get("fill"):                       # flat fill: inpainting smears dark mouths
+            arr = np.asarray(img).copy()
+            fx, fy = ex["fill"]
+            col = np.asarray(base.convert("RGB")).astype(np.float32)[fy - 3:fy + 4, fx - 3:fx + 4]
+            m = ex_mask(arr.shape[:2], ebox[0], ebox[1])
+            arr[m, :3] = col.reshape(-1, 3).mean(0)
+            img = Image.fromarray(arr, "RGBA")
+        big = Image.new("RGBA", (img.width * SS, img.height * SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(big)
+        if ex["draw"] == "lion_closed":          # nose-to-lip line and a soft 'w' mouth
+            cx = ((ex0 + ex1) / 2 - ebox[0]) * SS
+            top = (ey0 - ebox[1]) * SS
+            h = (ey1 - ey0) * SS
+            w = (ex1 - ex0) * SS
+            lw = max(3, int(w * 0.035))
+            col = hex_rgb(ex["line"]) + (255,)
+            d.line([(cx, top + 0.05 * h), (cx, top + 0.32 * h)], fill=col, width=lw)
+            pts = [(cx - 0.34 * w, top + 0.22 * h), (cx - 0.17 * w, top + 0.38 * h),
+                   (cx, top + 0.32 * h), (cx + 0.17 * w, top + 0.38 * h),
+                   (cx + 0.34 * w, top + 0.22 * h)]
+            d.line(pts, fill=col, width=lw, joint="curve")
+        img.alpha_composite(big.resize(img.size, Image.LANCZOS))
+        img.save(os.path.join(odir, f"expr_{name}.png"))
+        overlays.append({"name": f"expr_{name}", "file": f"overlays/expr_{name}.png",
+                         "box": list(ebox), "z": 1})
+
     # Mouths: inpaint the design's own mouth, draw each viseme on top.
-    mo = face["mouth"]
+    mo = face.get("mouth")
+    if not mo:
+        return finish(cid, cdir, spec, base, design_w, f, odir, overlays)
     (ex0, ey0), (ex1, ey1) = mo["erase"]
 
     def mouth_mask(shape, X0, Y0):
@@ -199,6 +235,42 @@ def build(cid):
         overlays.append({"name": f"mouth_{v}", "file": f"overlays/mouth_{v}.png",
                          "box": [X0, Y0, X1, Y1], "z": 1})
 
+    return finish(cid, cdir, spec, base, design_w, f, odir, overlays)
+
+
+def sudarshana(r_px):
+    """Procedural Sudarshana chakra: gold disc, spokes, a ring of flame-tipped teeth."""
+    S2 = 2 * r_px * SS
+    im = Image.new("RGBA", (S2, S2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = S2 / 2
+    R = c * 0.98
+    gold, deep, light = (232, 176, 52, 255), (150, 92, 20, 255), (255, 226, 120, 255)
+    line = (90, 45, 10, 255)
+    n = 24
+    teeth = []
+    for i in range(2 * n):
+        a = math.pi * i / n
+        rr = R if i % 2 == 0 else R * 0.74
+        sk = 0.10 if i % 2 == 0 else 0
+        teeth.append((c + rr * math.cos(a + sk), c + rr * math.sin(a + sk)))
+    d.polygon(teeth, fill=(255, 140, 30, 255), outline=line, width=SS * 2)
+    d.ellipse([c - R * 0.76, c - R * 0.76, c + R * 0.76, c + R * 0.76], fill=gold,
+              outline=line, width=SS * 2)
+    d.ellipse([c - R * 0.62, c - R * 0.62, c + R * 0.62, c + R * 0.62], fill=deep)
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        d.line([(c + R * 0.16 * math.cos(a), c + R * 0.16 * math.sin(a)),
+                (c + R * 0.6 * math.cos(a), c + R * 0.6 * math.sin(a))], fill=light,
+               width=SS * 3)
+    d.ellipse([c - R * 0.2, c - R * 0.2, c + R * 0.2, c + R * 0.2], fill=light,
+              outline=line, width=SS * 2)
+    d.ellipse([c - R * 0.07, c - R * 0.07, c + R * 0.07, c + R * 0.07], fill=(200, 30, 40, 255))
+    return im.resize((2 * r_px, 2 * r_px), Image.LANCZOS)
+
+
+def finish(cid, cdir, spec, base, design_w, f, odir, overlays):
+    face = scale_face(spec["face"], f)
     # Front layer (moustache etc.): the design's own dark pixels, lifted above the mouth.
     fr = face.get("front")
     if fr:
@@ -216,6 +288,29 @@ def build(cid):
     # leave a hole in the body texture (the body is drawn on top, hiding the joint).
     body = base.copy()
     for part in spec.get("parts", []):
+        if part.get("procedural") == "sudarshana":
+            cx, cy, r = part["erase"]["circle"]
+            hole = np.asarray(body).copy()
+            yy, xx = np.mgrid[0:hole.shape[0], 0:hole.shape[1]]
+            keep = np.zeros(hole.shape[:2], bool)
+            for (kx0, ky0), (kx1, ky1) in part["erase"]["keep_box"]:   # the holding hand
+                keep |= (xx >= kx0 * f) & (xx <= kx1 * f) & (yy >= ky0 * f) & (yy <= ky1 * f)
+            m = ((xx - cx * f) ** 2 + (yy - cy * f) ** 2 <= (r * f) ** 2) & ~keep
+            if part["erase"].get("gold_above"):    # plate remnants beside the fingers
+                rgb = hole[..., :3].astype(int)
+                gold = (rgb[..., 0] > 150) & (rgb[..., 1] > 100) & (rgb[..., 2] < 120) & \
+                       (rgb[..., 0] - rgb[..., 2] > 90)
+                m |= gold & (yy < part["erase"]["gold_above"] * f) & \
+                    ((xx - cx * f) ** 2 + (yy - cy * f) ** 2 <= ((r + 6) * f) ** 2)
+            hole[m, 3] = 0
+            body = Image.fromarray(hole, "RGBA")
+            rp = int(part["r"] * f)
+            sudarshana(rp).save(os.path.join(odir, f"part_{part['name']}.png"))
+            pc = part["c"]
+            overlays.append({"name": f"part_{part['name']}", "file": f"overlays/part_{part['name']}.png",
+                             "box": [pc[0] * f - rp, pc[1] * f - rp, pc[0] * f + rp, pc[1] * f + rp],
+                             "z": part.get("z", -1), "bone": part["bone"], "always": True})
+            continue
         poly = [(x * f, y * f) for x, y in part["poly"]]
         m = Image.new("L", base.size, 0)
         ImageDraw.Draw(m).polygon(poly, fill=255)

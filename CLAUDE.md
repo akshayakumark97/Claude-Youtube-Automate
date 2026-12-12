@@ -23,6 +23,8 @@ mastering, caption, encode, thumbnail and upload pieces. Read before any animati
   audio-first timing) · `docs/TOOLING_AND_INSTALLATION.md`: licences, install plan
 - `docs/CHARACTER_DESIGN_GUIDELINES.md`: house style, rig format, iconography
 
+**Script gate (user rule, 2026-12-12):** never start production (voices, art, recipe, render) until the user has approved the episode's story beats *and* every line of dialogue and narration. Big stories are split into a numbered series of small, detailed episodes (one event per episode, told with its specifics), not squeezed into one 60 s summary.
+
 Non-negotiables for animated work: cite the scripture source in every description and
 label later tradition as tradition; never invent religious facts; characters are frozen
 rigs, never regenerated per scene; **no non-commercial (NC) licensed model or asset in

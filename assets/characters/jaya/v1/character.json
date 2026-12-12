@@ -1,0 +1,186 @@
+{
+ "id": "jaya",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.05,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (concept seed 101). Two-armed with a golden staff: a depiction choice (BhP 3.15.27: four-armed, maces). Staff is two rigid cut-out parts on the `staff` bone (pivot at the hand), since 2026-12-12 (mesh-warp tore it).",
+ "bones": {
+  "root": {
+   "head": [
+    247,
+    1265
+   ],
+   "tail": [
+    247,
+    640
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    247,
+    640
+   ],
+   "tail": [
+    247,
+    345
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    247,
+    345
+   ],
+   "tail": [
+    247,
+    20
+   ],
+   "parent": "torso"
+  },
+  "staff": {
+   "head": [
+    49,
+    597
+   ],
+   "tail": [
+    46,
+    40
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 345,
+   "band": 16,
+   "x": [
+    165,
+    330
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 640,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     216,
+     232
+    ],
+    "rx": 17,
+    "ry": 9
+   },
+   {
+    "c": [
+     280,
+     232
+    ],
+    "rx": 17,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#14100e",
+  "mouth": {
+   "c": [
+    249,
+    288
+   ],
+   "w": 36,
+   "erase": [
+    [
+     232,
+     281
+    ],
+    [
+     266,
+     296
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     208,
+     264
+    ],
+    [
+     292,
+     290
+    ]
+   ],
+   "max_luma": 55
+  },
+  "lid_fill": [
+   [
+    216,
+    247
+   ],
+   [
+    280,
+    247
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "staff_top",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     30,
+     50
+    ],
+    [
+     64,
+     50
+    ],
+    [
+     66,
+     556
+    ],
+    [
+     32,
+     556
+    ]
+   ]
+  },
+  {
+   "name": "staff_bot",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     33,
+     638
+    ],
+    [
+     67,
+     638
+    ],
+    [
+     70,
+     1276
+    ],
+    [
+     36,
+     1276
+    ]
+   ]
+  }
+ ]
+}

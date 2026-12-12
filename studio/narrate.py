@@ -24,6 +24,7 @@ STYLE_TAGS = {
     "hushed_intense": "fear", "slow_whisper": "fear", "mysterious": "fear",
     "roar": "angry", "building": "angry", "epic": "surprise",
     "warm": "happy", "soft": "sad", "calm": None, "soft_chant": None,
+    "stern": "angry",
 }
 
 

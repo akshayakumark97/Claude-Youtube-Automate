@@ -1,0 +1,113 @@
+{
+ "id": "vishnu",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.4,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12: FLUX.2-klein seed 55, fourth arm added by flux2-klein edit, mirrored so the chakra is in his right hand. Four arms: chakra (upper right), shankha (upper left), blessing hand (lower right), gada (lower left).",
+ "bones": {
+  "root": {
+   "head": [
+    367,
+    1200
+   ],
+   "tail": [
+    367,
+    640
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    367,
+    640
+   ],
+   "tail": [
+    367,
+    330
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    367,
+    330
+   ],
+   "tail": [
+    367,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 330,
+   "band": 16,
+   "x": [
+    270,
+    465
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 640,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     333,
+     219
+    ],
+    "rx": 15,
+    "ry": 9
+   },
+   {
+    "c": [
+     401,
+     219
+    ],
+    "rx": 15,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#1a2740",
+  "mouth": {
+   "c": [
+    365,
+    268
+   ],
+   "w": 42,
+   "erase": [
+    [
+     331,
+     255
+    ],
+    [
+     399,
+     283
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "lid_fill": [
+   [
+    333,
+    236
+   ],
+   [
+    401,
+    236
+   ]
+  ]
+ }
+}
