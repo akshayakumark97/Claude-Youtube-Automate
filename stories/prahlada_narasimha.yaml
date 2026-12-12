@@ -1,0 +1,218 @@
+# Story spec: the single input the animation pipeline renders.
+# Schema: docs/ANIMATION_PIPELINE.md, section "Story spec".
+# Status: SCRIPTED (draft). Needs human review of scripture accuracy, plus native-speaker
+# review of the Kannada lines, before production.
+
+id: prahlada_narasimha
+title:
+  en: "Bhakta Prahlada and the Narasimha Avatar"
+  hi: "भक्त प्रह्लाद और नरसिंह अवतार"
+  kn: "ಭಕ್ತ ಪ್ರಹ್ಲಾದ ಮತ್ತು ನರಸಿಂಹ ಅವತಾರ"
+series: {name: "Bhakta Kathas", episode: 1}
+sources:
+  - "Bhagavata Purana 7.3.35-38 (Brahma's boon)"
+  - "Bhagavata Purana 7.5.39-46 (attempts on Prahlada's life)"
+  - "Bhagavata Purana 7.8 (the pillar and Narasimha)"
+  - "Vishnu Purana 1.16-20 (Prahlada)"
+tradition_notes:
+  - "Holika is NOT used: it is later tradition, absent from the Bhagavata and Vishnu Purana."
+  - "The killing is shown only in silhouette against the dusk sky (dignity + YouTube violence policy)."
+target_seconds: 58          # guideline; final length follows the narration
+fps: 24
+size: [1080, 1920]
+style: mysore_flat           # house style preset (see CHARACTER_DESIGN_GUIDELINES.md)
+languages: [hi, kn]
+
+cast:                        # every id must exist in assets/characters/<id>/character.json
+  narrator: {voice: storyteller_male_warm}
+  prahlada: {rig: prahlada/v1, voice: child_soft}
+  hiranyakashipu: {rig: hiranyakashipu/v1, voice: king_deep}
+  narasimha: {rig: narasimha/v1, voice: null}       # never speaks; roar SFX only
+
+music:
+  - {cue: dread_drone_tanpura, from: S01, to: S05, gain_db: -18}
+  - {cue: percussion_build_mridanga, from: S06, to: S08, gain_db: -16}
+  - {cue: divine_choir_shankha, from: S09, to: S10, gain_db: -14}
+  - {cue: soft_flute_resolve, from: S10, to: S11, gain_db: -18}
+
+scenes:
+  - id: S01
+    beat: hook
+    location: asura_throne_room
+    grade: asura-court
+    shot: {type: extreme_close_up, subject: hiranyakashipu.eyes, camera: [slow_push_in]}
+    action:
+      - hiranyakashipu: {expression: anger, pose: stand, do: eyes_open_glow}
+    onscreen_text:   # boon conditions appear as gold glyph cards, one per spoken clause
+      hi: ["न इंसान · न जानवर", "न दिन · न रात"]
+      kn: ["ಮನುಷ್ಯನೂ ಅಲ್ಲ · ಪ್ರಾಣಿಯೂ ಅಲ್ಲ", "ಹಗಲೂ ಅಲ್ಲ · ರಾತ್ರಿಯೂ ಅಲ್ಲ"]
+    sfx: [low_boom_hit, gold_shimmer]
+    lines:
+      - speaker: narrator
+        style: hushed_intense
+        hi: "उसे कोई नहीं मार सकता था… न इंसान, न जानवर। न दिन में, न रात में।"
+        kn: "ಅವನನ್ನು ಯಾರಿಂದಲೂ ಕೊಲ್ಲಲು ಸಾಧ್ಯವಿರಲಿಲ್ಲ… ಮನುಷ್ಯನಿಂದಲೂ ಅಲ್ಲ, ಪ್ರಾಣಿಯಿಂದಲೂ ಅಲ್ಲ. ಹಗಲೂ ಅಲ್ಲ, ರಾತ್ರಿಯೂ ಅಲ್ಲ."
+
+  - id: S02
+    beat: open_loop
+    location: black
+    shot: {type: insert, subject: pillar_crack, camera: [static]}
+    action: [{fx: crack_of_light}]
+    sfx: [stone_crack, silence_0.4s]
+    lines:
+      - speaker: narrator
+        style: slow_whisper
+        hi: "फिर भी… वो मारा गया।"
+        kn: "ಆದರೂ… ಅವನ ಅಂತ್ಯವಾಯಿತು."
+
+  - id: S03
+    beat: setup
+    location: asura_throne_room
+    grade: asura-court
+    shot: {type: wide, camera: [crane_down, push_in]}
+    action:
+      - hiranyakashipu: {expression: joy, pose: throne_sit, do: laugh}
+      - crowd_asuras: {do: bow}
+    sfx: [crowd_murmur, laugh_echo]
+    lines:
+      - speaker: narrator
+        hi: "ये था हिरण्यकशिपु। ब्रह्मा से ऐसा वरदान पाकर, उसने खुद को ही भगवान घोषित कर दिया।"
+        kn: "ಅವನೇ ಹಿರಣ್ಯಕಶಿಪು. ಬ್ರಹ್ಮನಿಂದ ಇಂತಹ ವರ ಪಡೆದು, ತಾನೇ ದೇವರು ಎಂದು ಘೋಷಿಸಿಕೊಂಡ."
+
+  - id: S04
+    beat: setup
+    location: palace_corridor_to_gurukul
+    grade: day
+    shot: {type: tracking, camera: [truck_right, parallax]}
+    action:
+      - prahlada: {expression: devotion, pose: sit_cross_legged, do: chant}
+    sfx: [distant_bell]
+    lines:
+      - speaker: narrator
+        hi: "पर उसके अपने महल में… एक आवाज़ उसकी बात नहीं मानती थी।"
+        kn: "ಆದರೆ ಅವನ ಅರಮನೆಯಲ್ಲೇ… ಒಂದು ಧ್ವನಿ ಅವನ ಮಾತು ಕೇಳುತ್ತಿರಲಿಲ್ಲ."
+      - speaker: prahlada
+        style: soft_chant
+        hi: "नारायण… नारायण…"
+        kn: "ನಾರಾಯಣ… ನಾರಾಯಣ…"
+
+  - id: S05
+    beat: setup
+    location: gurukul
+    grade: day
+    shot: {type: close_up, subject: prahlada.face, camera: [slow_push_in]}
+    action:
+      - prahlada: {expression: serene, do: eyes_closed_smile}
+    lines:
+      - speaker: narrator
+        hi: "उसका नन्हा बेटा… प्रह्लाद।"
+        kn: "ಅವನ ಪುಟ್ಟ ಮಗ… ಪ್ರಹ್ಲಾದ."
+
+  - id: S06
+    beat: conflict
+    montage: true                       # 4 sub-shots of ~2 s each, hard cuts
+    shots:
+      - {location: palace_hall, subject: poison_cup, camera: [snap_zoom]}
+      - {location: courtyard, subject: elephants_charge, camera: [low_angle, shake]}
+      - {location: cliff_edge, subject: prahlada_falls_unharmed, camera: [tilt_down]}
+      - {location: pyre, subject: prahlada_in_fire_serene, camera: [push_in]}
+    action:
+      - prahlada: {expression: serene, pose: kneel_pray}
+      - hiranyakashipu: {expression: anger, pose: point}
+    sfx: [whoosh, elephant_trumpet, wind_fall, fire_roar]
+    lines:
+      - speaker: narrator
+        style: building
+        hi: "राजा ने आदेश दिया, इसे मार डालो! ज़हर दिया… हाथियों के आगे फेंका… पहाड़ से गिराया… आग में डाला…"
+        kn: "ರಾಜ ಆಜ್ಞೆ ಮಾಡಿದ, ಇವನನ್ನು ಕೊಲ್ಲಿ! ವಿಷ ಕೊಟ್ಟರು… ಆನೆಗಳ ಮುಂದೆ ಎಸೆದರು… ಬೆಟ್ಟದಿಂದ ತಳ್ಳಿದರು… ಬೆಂಕಿಗೆ ಹಾಕಿದರು…"
+      - speaker: narrator
+        style: soft
+        hi: "पर हर बार… प्रह्लाद बस मुस्कुराता रहा।"
+        kn: "ಆದರೆ ಪ್ರತಿ ಬಾರಿಯೂ… ಪ್ರಹ್ಲಾದ ನಗುತ್ತಲೇ ಇದ್ದ."
+
+  - id: S07
+    beat: confrontation
+    location: sabha_hall_dusk
+    grade: dusk
+    shot: {type: two_shot_low_angle, camera: [push_in], cut_to: [close_up.hiranyakashipu, close_up.prahlada]}
+    action:
+      - hiranyakashipu: {expression: anger, pose: point, do: shout}
+      - prahlada: {expression: serene, pose: stand_folded_hands}
+    lines:
+      - speaker: hiranyakashipu
+        style: roar
+        hi: "कहाँ है तेरा विष्णु? क्या इस खंभे में है?"
+        kn: "ಎಲ್ಲಿದ್ದಾನೆ ನಿನ್ನ ವಿಷ್ಣು? ಈ ಕಂಬದಲ್ಲಿದ್ದಾನೆಯೇ?"
+      - speaker: prahlada
+        style: calm
+        hi: "वो हर जगह हैं, पिताजी।"
+        kn: "ಅವನು ಎಲ್ಲೆಲ್ಲೂ ಇದ್ದಾನೆ, ಅಪ್ಪಾ."
+
+  - id: S08
+    beat: trigger
+    location: sabha_hall_dusk
+    grade: dusk
+    shot: {type: medium, camera: [whip_pan, freeze_0.3s]}
+    action:
+      - hiranyakashipu: {pose: strike_fist, do: punch_pillar}   # BhP 7.8.15: struck the pillar with his fist
+    sfx: [impact_heavy, silence_0.6s, stone_crack_build, lion_roar_massive]
+
+  - id: S09
+    beat: climax
+    location: sabha_threshold_dusk
+    grade: divine
+    shot: {type: wide_to_close, camera: [shake, push_in, slow_motion]}
+    action:
+      - narasimha: {expression: ugra, pose: emerge_from_pillar, fx: [light_burst, debris, mane_fire]}
+      - hiranyakashipu: {expression: fear, pose: fall}
+    onscreen_text:   # the boon checklist, each struck through as it is spoken
+      hi: ["संध्या ✓", "दहलीज़ ✓", "गोद ✓", "नाखून ✓"]
+      kn: ["ಸಂಜೆ ✓", "ಹೊಸ್ತಿಲು ✓", "ತೊಡೆ ✓", "ಉಗುರು ✓"]
+    staging: "Killing shown only as silhouette against the setting sun; cut on the strike to light."
+    lines:
+      - speaker: narrator
+        style: epic
+        hi: "खंभा फटा… और प्रकट हुए भगवान नरसिंह! न इंसान, न जानवर। न दिन, न रात: संध्या। न अंदर, न बाहर: दहलीज़। न धरती, न आकाश: उनकी गोद। और कोई अस्त्र नहीं: केवल नाखून।"
+        kn: "ಕಂಬ ಸೀಳಿತು… ಪ್ರತ್ಯಕ್ಷನಾದ ನರಸಿಂಹ! ಮನುಷ್ಯನೂ ಅಲ್ಲ, ಪ್ರಾಣಿಯೂ ಅಲ್ಲ. ಹಗಲೂ ಅಲ್ಲ, ರಾತ್ರಿಯೂ ಅಲ್ಲ: ಸಂಜೆ. ಒಳಗೂ ಅಲ್ಲ, ಹೊರಗೂ ಅಲ್ಲ: ಹೊಸ್ತಿಲು. ನೆಲವೂ ಅಲ್ಲ, ಆಕಾಶವೂ ಅಲ್ಲ: ತೊಡೆ. ಯಾವ ಆಯುಧವೂ ಇಲ್ಲ: ಕೇವಲ ಉಗುರು."
+
+  - id: S10
+    beat: resolution
+    location: sabha_threshold_night
+    grade: divine
+    shot: {type: medium_close, camera: [slow_pull_out]}
+    action:
+      - narasimha: {expression: shanta, pose: bless, do: hand_on_head}
+      - prahlada: {expression: devotion, pose: kneel_pray}
+    sfx: [shankha_soft, temple_bell]
+    lines:
+      - speaker: narrator
+        style: warm
+        hi: "ब्रह्मा के वरदान का एक भी शब्द नहीं टूटा… फिर भी, भक्त की रक्षा हुई।"
+        kn: "ಬ್ರಹ್ಮನ ವರದ ಒಂದು ಪದವೂ ಮುರಿಯಲಿಲ್ಲ… ಆದರೂ, ಭಕ್ತನ ರಕ್ಷಣೆಯಾಯಿತು."
+
+  - id: S11
+    beat: cliffhanger
+    location: vaikuntha_gates
+    grade: divine
+    shot: {type: wide, camera: [slow_push_in]}
+    action: [{fx: two_gatekeeper_silhouettes}]
+    lines:
+      - speaker: narrator
+        style: mysterious
+        hi: "पर ये दोनों असुर भाई, असल में थे कौन?"
+        kn: "ಆದರೆ ಈ ಅಸುರ ಸಹೋದರರು ನಿಜವಾಗಿ ಯಾರು?"
+
+publish:
+  title:
+    hi: "वरदान ने उसे अमर बना दिया था… फिर नरसिंह कैसे आए? | प्रह्लाद की कथा #Shorts"
+    kn: "ಯಾರಿಂದಲೂ ಸಾಯದ ವರ… ಆದರೂ ನರಸಿಂಹ ಹೇಗೆ ಬಂದ? | ಪ್ರಹ್ಲಾದನ ಕಥೆ #Shorts"
+  description_footer:
+    hi: "📖 स्रोत: श्रीमद्भागवत पुराण, स्कंध 7 (अध्याय 3–10); विष्णु पुराण 1.16–20"
+    kn: "📖 ಮೂಲ: ಶ್ರೀಮದ್ಭಾಗವತ ಪುರಾಣ, ಸ್ಕಂಧ 7 (ಅಧ್ಯಾಯ 3–10); ವಿಷ್ಣು ಪುರಾಣ 1.16–20"
+  comment_prompt:
+    hi: "प्रह्लाद की कौन-सी बात आपको सबसे ज़्यादा छू गई? कमेंट में लिखें: जय नरसिंह 🙏"
+    kn: "ಪ್ರಹ್ಲಾದನ ಯಾವ ಗುಣ ನಿಮಗೆ ಇಷ್ಟವಾಯಿತು? ಕಾಮೆಂಟ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ: ಜೈ ನರಸಿಂಹ 🙏"
+  tags: [narasimha, prahlad, bhakt prahlad, narsingh avatar, hiranyakashipu, bhagavata purana, vishnu avatar, hindu mythology, animated story, shorts]
+  thumbnail_text: {hi: "खंभे से निकले भगवान!", kn: "ಕಂಬದಿಂದ ಬಂದ ದೇವರು!"}
+  made_for_kids: false        # decision pending (see DEVELOPMENT_ROADMAP.md open questions)
+  privacy: private
