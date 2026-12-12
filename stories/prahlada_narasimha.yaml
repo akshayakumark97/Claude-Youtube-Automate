@@ -24,9 +24,9 @@ style: mysore_flat           # house style preset (see CHARACTER_DESIGN_GUIDELIN
 languages: [hi, kn]
 
 cast:                        # every id must exist in assets/characters/<id>/character.json
-  narrator: {voice: storyteller_male_warm}
+  narrator: {voice: storyteller_female_warm}   # measured ~280 Hz: a female voice
   prahlada: {rig: prahlada/v1, voice: child_soft}
-  hiranyakashipu: {rig: hiranyakashipu/v1, voice: king_deep}
+  hiranyakashipu: {rig: hiranyakashipu/v1, voice: king_deep, fx: giant}   # fx: studio/media.py VOICE_FX
   narasimha: {rig: narasimha/v1, voice: null}       # never speaks; roar SFX only
 
 music:
@@ -76,8 +76,8 @@ scenes:
     sfx: [crowd_murmur, laugh_echo]
     lines:
       - speaker: narrator
-        hi: "ये था हिरण्यकशिपु। ब्रह्मा से ऐसा वरदान पाकर, उसने खुद को ही भगवान घोषित कर दिया।"
-        kn: "ಅವನೇ ಹಿರಣ್ಯಕಶಿಪು. ಬ್ರಹ್ಮನಿಂದ ಇಂತಹ ವರ ಪಡೆದು, ತಾನೇ ದೇವರು ಎಂದು ಘೋಷಿಸಿಕೊಂಡ."
+        hi: "ये था हिरण्यकशिपु… जो खुद को भगवान कहता था।"
+        kn: "ಅವನೇ ಹಿರಣ್ಯಕಶಿಪು… ತಾನೇ ದೇವರೆಂದು ಹೇಳಿಕೊಳ್ಳುತ್ತಿದ್ದ."
 
   - id: S04
     beat: setup
@@ -89,12 +89,8 @@ scenes:
     sfx: [distant_bell]
     lines:
       - speaker: narrator
-        hi: "पर उसके अपने महल में… एक आवाज़ उसकी बात नहीं मानती थी।"
-        kn: "ಆದರೆ ಅವನ ಅರಮನೆಯಲ್ಲೇ… ಒಂದು ಧ್ವನಿ ಅವನ ಮಾತು ಕೇಳುತ್ತಿರಲಿಲ್ಲ."
-      - speaker: prahlada
-        style: soft_chant
-        hi: "नारायण… नारायण…"
-        kn: "ನಾರಾಯಣ… ನಾರಾಯಣ…"
+        hi: "पर उसका अपना बेटा, प्रह्लाद… सिर्फ़ विष्णु को मानता था।"
+        kn: "ಆದರೆ ಅವನ ಸ್ವಂತ ಮಗ ಪ್ರಹ್ಲಾದ… ವಿಷ್ಣುವನ್ನು ಮಾತ್ರ ನಂಬಿದ."
 
   - id: S05
     beat: setup
@@ -104,9 +100,10 @@ scenes:
     action:
       - prahlada: {expression: serene, do: eyes_closed_smile}
     lines:
-      - speaker: narrator
-        hi: "उसका नन्हा बेटा… प्रह्लाद।"
-        kn: "ಅವನ ಪುಟ್ಟ ಮಗ… ಪ್ರಹ್ಲಾದ."
+      - speaker: prahlada
+        style: soft_chant
+        hi: "नारायण… नारायण…"
+        kn: "ನಾರಾಯಣ… ನಾರಾಯಣ…"
 
   - id: S06
     beat: conflict
@@ -123,18 +120,21 @@ scenes:
     lines:
       - speaker: narrator
         style: building
-        hi: "राजा ने आदेश दिया, इसे मार डालो! ज़हर दिया… हाथियों के आगे फेंका… पहाड़ से गिराया… आग में डाला…"
-        kn: "ರಾಜ ಆಜ್ಞೆ ಮಾಡಿದ, ಇವನನ್ನು ಕೊಲ್ಲಿ! ವಿಷ ಕೊಟ್ಟರು… ಆನೆಗಳ ಮುಂದೆ ಎಸೆದರು… ಬೆಟ್ಟದಿಂದ ತಳ್ಳಿದರು… ಬೆಂಕಿಗೆ ಹಾಕಿದರು…"
+        hi: "राजा ने उसे मरवाना चाहा। ज़हर… हाथी… पहाड़… आग…"
+        kn: "ರಾಜ ಅವನನ್ನು ಕೊಲ್ಲಿಸಲು ಯತ್ನಿಸಿದ. ವಿಷ… ಆನೆ… ಬೆಟ್ಟ… ಬೆಂಕಿ…"
       - speaker: narrator
         style: soft
-        hi: "पर हर बार… प्रह्लाद बस मुस्कुराता रहा।"
-        kn: "ಆದರೆ ಪ್ರತಿ ಬಾರಿಯೂ… ಪ್ರಹ್ಲಾದ ನಗುತ್ತಲೇ ಇದ್ದ."
+        hi: "पर प्रह्लाद… बस मुस्कुराता रहा।"
+        kn: "ಆದರೆ ಪ್ರಹ್ಲಾದ… ನಗುತ್ತಲೇ ಇದ್ದ."
 
   - id: S07
     beat: confrontation
     location: sabha_hall_dusk
     grade: dusk
     shot: {type: two_shot_low_angle, camera: [push_in], cut_to: [close_up.hiranyakashipu, close_up.prahlada]}
+    stage:                          # world units; x across, y depth (negative = nearer camera)
+      hiranyakashipu: {x: -0.35, y: 0.0}
+      prahlada: {x: 0.62, y: -0.6}
     action:
       - hiranyakashipu: {expression: anger, pose: point, do: shout}
       - prahlada: {expression: serene, pose: stand_folded_hands}
@@ -172,8 +172,8 @@ scenes:
     lines:
       - speaker: narrator
         style: epic
-        hi: "खंभा फटा… और प्रकट हुए भगवान नरसिंह! न इंसान, न जानवर। न दिन, न रात: संध्या। न अंदर, न बाहर: दहलीज़। न धरती, न आकाश: उनकी गोद। और कोई अस्त्र नहीं: केवल नाखून।"
-        kn: "ಕಂಬ ಸೀಳಿತು… ಪ್ರತ್ಯಕ್ಷನಾದ ನರಸಿಂಹ! ಮನುಷ್ಯನೂ ಅಲ್ಲ, ಪ್ರಾಣಿಯೂ ಅಲ್ಲ. ಹಗಲೂ ಅಲ್ಲ, ರಾತ್ರಿಯೂ ಅಲ್ಲ: ಸಂಜೆ. ಒಳಗೂ ಅಲ್ಲ, ಹೊರಗೂ ಅಲ್ಲ: ಹೊಸ್ತಿಲು. ನೆಲವೂ ಅಲ್ಲ, ಆಕಾಶವೂ ಅಲ್ಲ: ತೊಡೆ. ಯಾವ ಆಯುಧವೂ ಇಲ್ಲ: ಕೇವಲ ಉಗುರು."
+        hi: "खंभा फटा… प्रकट हुए भगवान नरसिंह! न इंसान, न जानवर। संध्या की घड़ी… दहलीज़ पर… अपनी गोद में… सिर्फ़ नाखूनों से।"
+        kn: "ಕಂಬ ಸೀಳಿತು… ಪ್ರತ್ಯಕ್ಷನಾದ ನರಸಿಂಹ! ಮನುಷ್ಯನೂ ಅಲ್ಲ, ಪ್ರಾಣಿಯೂ ಅಲ್ಲ. ಸಂಜೆಯ ಹೊತ್ತು… ಹೊಸ್ತಿಲಿನ ಮೇಲೆ… ತನ್ನ ತೊಡೆಯ ಮೇಲೆ… ಕೇವಲ ಉಗುರುಗಳಿಂದ."
 
   - id: S10
     beat: resolution
@@ -187,8 +187,8 @@ scenes:
     lines:
       - speaker: narrator
         style: warm
-        hi: "ब्रह्मा के वरदान का एक भी शब्द नहीं टूटा… फिर भी, भक्त की रक्षा हुई।"
-        kn: "ಬ್ರಹ್ಮನ ವರದ ಒಂದು ಪದವೂ ಮುರಿಯಲಿಲ್ಲ… ಆದರೂ, ಭಕ್ತನ ರಕ್ಷಣೆಯಾಯಿತು."
+        hi: "वरदान का एक शब्द नहीं टूटा… और भक्त बच गया।"
+        kn: "ವರದ ಒಂದು ಪದವೂ ಮುರಿಯಲಿಲ್ಲ… ಭಕ್ತ ಉಳಿದ."
 
   - id: S11
     beat: cliffhanger

@@ -1,0 +1,20 @@
+{
+ "id": "prahlada", "version": 1, "image": "base.png",
+ "height": 1.04,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (concept seed 202).",
+ "bones": {
+  "root":  {"head": [200, 1215], "tail": [200, 700], "parent": null},
+  "torso": {"head": [200, 700],  "tail": [200, 388], "parent": "root"},
+  "head":  {"head": [200, 388],  "tail": [200, 40],  "parent": "torso"}
+ },
+ "weights": {
+  "head":  {"type": "above", "y": 388, "band": 18},
+  "torso": {"type": "above", "y": 700, "band": 120}
+ },
+ "face": {
+  "eyes": [{"c": [132, 275], "rx": 37, "ry": 27}, {"c": [262, 273], "rx": 37, "ry": 27}],
+  "lid_line": "#2a1710",
+  "mouth": {"c": [197, 339], "w": 76, "erase": [[158, 328], [240, 350]]},
+  "mouth_palette": {"line": "#3b1f14", "inside": "#6b2324", "tongue": "#c8504a", "teeth": "#fbf4ea"}
+ }
+}

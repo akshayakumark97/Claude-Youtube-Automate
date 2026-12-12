@@ -48,12 +48,12 @@ Goal: `output/anim_prahlada_narasimha_hi.mp4`, then `_kn`, at 1080×1920/24 fps,
 |---|---|---|
 | 4.0 | ✅ Shaping fix: `libraqm` + skia | done: `make_short.py` now picks a correct bold face per Indic script (Kannada Sangam MN, Kohinoor Devanagari/Telugu, Tamil Sangam MN); verified on a real render |
 | 4.1 | ✅ Install Blender LTS, Rhubarb (arm64 build), `.venv-tts`, `.venv-mio`, `.venv-img`, `.venv-seg` | done; only Parler is waiting on your Hugging Face licence acceptance and login |
-| 4.2 | **Voice test**: 5 lines × (Parler Rohit/Divya, Suresh/Anu, Indic-Mio) | user/native speaker picks the narrator voice |
-| 4.3 | **Style test**: 3 concept frames in the house style (Mysore flat 2D) | user approves the look |
-| 4.4 | Rigs: Prahlada, Hiranyakashipu, Narasimha (front + 3/4, 8 expressions, 9 visemes, 6 poses) | model sheets approved |
-| 4.5 | Backgrounds: throne room, gurukul, corridor, sabha at dusk/threshold, cliff, pyre, Vaikuntha gates | parallax layers + `bg.json` |
-| 4.6 | `blender/rig_builder.py`, `camera.py`, `actions.py`, `fx.py`, `build_scene.py` | S01 renders correctly in isolation |
-| 4.7 | `studio/` tts → timeline → lipsync → overlays → mix; `scripts/make_animation.py --analyze` | dry run prints a timeline with all scenes, no missing assets |
+| 4.2 ✅ | **Voice test** (2026-12-12: Indic-Mio `storyteller_female_warm` approved by user (first mislabelled "male"; measured 280 Hz); `king_deep` = same reference lowered 21 semitones, 116 Hz, plus the `giant` voice FX (studio/media.py; bass approved by user 2026-12-12: 56% of energy at 60–120 Hz); lexicon `assets/lexicon/hi.tsv`; Whisper round-trip QA) : 5 lines × (Parler Rohit/Divya, Suresh/Anu, Indic-Mio) | user/native speaker picks the narrator voice |
+| 4.3 ✅ | **Style test** (2026-12-12: designs approved; reads as clean devotional cartoon with gold ornament rather than true Mysore painting) : 3 concept frames in the house style (Mysore flat 2D) | user approves the look |
+| 4.4 ◐ | Rigs (2026-12-12: Prahlada + Hiranyakashipu built as mesh-warp puppets with cut-out arm parts, blink + 8 visemes; Narasimha designed, not rigged; 3/4 views and extra expressions not started) — originally:  Prahlada, Hiranyakashipu, Narasimha (front + 3/4, 8 expressions, 9 visemes, 6 poses) | model sheets approved |
+| 4.5 ◐ | Backgrounds (2026-12-12: sabha at dusk done, single layer, 2x upscaled) — originally:  throne room, gurukul, corridor, sabha at dusk/threshold, cliff, pyre, Vaikuntha gates | parallax layers + `bg.json` |
+| 4.6 ◐ | (2026-12-12: one `blender/build_scene.py` plays baked tracks; direction lives in `studio/render_scene.py`) — originally: `blender/rig_builder.py`, `camera.py`, `actions.py`, `fx.py`, `build_scene.py` | S01 renders correctly in isolation |
+| 4.7 ◐ | (2026-12-12: narrate, timeline, rig_prep, upscale, media, render_scene exist; S07 renders end to end in ~30 s; `make_animation.py` not yet) — originally: `studio/` tts → timeline → lipsync → overlays → mix; `scripts/make_animation.py --analyze` | dry run prints a timeline with all scenes, no missing assets |
 | 4.8 | Full render + QA report | QA passes; render time per frame measured |
 | 4.9 | Review with the user → iterate → Kannada version | approved for private upload |
 
