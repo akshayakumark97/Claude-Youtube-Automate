@@ -54,13 +54,24 @@ def ellipse_mask(shape, cx, cy, rx, ry):
     return ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1
 
 
-def patch(base, box, mask_fn, feather=2.0):
-    """Inpainted skin patch over box: returns RGBA crop whose alpha is the feathered mask."""
+def patch(base, box, mask_fn, feather=2.0, dark=None, light=None, reach=None):
+    """Inpainted skin patch over box: returns RGBA crop whose alpha is the feathered mask.
+    dark: also refill pixels darker than this luma (e.g. a moustache touching the mouth),
+    so the fill is drawn from skin only; the `front` layer restores the moustache on top."""
     x0, y0, x1, y1 = box
     pad = 6
     X0, Y0, X1, Y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad
     crop = np.asarray(base.crop((X0, Y0, X1, Y1)).convert("RGBA")).astype(np.float32)
     m = mask_fn(crop.shape[:2], X0, Y0)
+    near = np.ones_like(m)
+    if reach:                                # refill dark/light pixels only this close to the mouth
+        grown = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * int(reach) + 1))
+        near = np.asarray(grown) > 0
+    luma = crop[..., :3] @ np.array([0.299, 0.587, 0.114])
+    if dark is not None:
+        m = m | ((luma < dark) & near)
+    if light is not None:                    # a white moustache: fill from skin only
+        m = m | ((luma > light) & near)
     filled = harmonic_fill(crop[..., :3], m)
     alpha = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(feather))
     a = np.asarray(alpha).astype(np.float32)
@@ -114,10 +125,82 @@ def draw_viseme(v, w, pal):
     return im.resize((2 * half, 2 * half), Image.LANCZOS), half
 
 
+PAINTED_DIMS = {"A": (0.0, 0.0), "B": (0.30, 0.07), "C": (0.32, 0.13), "D": (0.34, 0.20),
+                "E": (0.22, 0.16), "F": (0.15, 0.09), "G": (0.28, 0.06), "H": (0.30, 0.13)}
+
+
+def painted_visemes(base, mo, skin, sbox, f, odir, overlays):
+    """Mouths for detailed painted faces (mouth.style = "painted"): the design's own lips
+    are kept and part when speaking. The upper lip stays, the lower lip drops by the
+    viseme's opening, and a soft dark mouth (teeth / tongue hints, no outline) shows
+    between them. A cartoon mouth pasted on a painted face reads as a sticker."""
+    (ex0, ey0), (ex1, ey1) = mo["erase"]
+    cx, cy = mo["c"]
+    W = mo["w"]
+    maxdy = int(max(d[1] for d in PAINTED_DIMS.values()) * W) + 2
+    pad = int(3 * f)
+    X0, Y0 = min(sbox[0], int(ex0) - pad), min(sbox[1], int(ey0) - pad)
+    X1, Y1 = max(sbox[2], int(ex1) + pad), max(sbox[3], int(ey1) + pad + maxdy)
+    orig = np.asarray(base.crop((X0, Y0, X1, Y1))).astype(np.float32)
+    h, w = orig.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    lips = ellipse_mask((h, w), (ex0 + ex1) / 2 - X0, (ey0 + ey1) / 2 - Y0,
+                        (ex1 - ex0) / 2 + 1, (ey1 - ey0) / 2 + 1)
+    lips = np.asarray(Image.fromarray((lips * 255).astype(np.uint8))
+                      .filter(ImageFilter.GaussianBlur(1.2 * f))).astype(np.float32) / 255
+    split = np.clip((cy - Y0 - yy) / (1.5 * f) + 0.5, 0, 1)       # 1 above the lip line
+    up_a, lo_a = lips * split, lips * (1 - split)
+    pal = mo.get("painted", {})
+    inside = hex_rgb(pal.get("inside", "#2a100e"))
+    teeth = hex_rgb(pal.get("teeth", "#e4d8c6"))
+    tongue = hex_rgb(pal.get("tongue", "#8e443c"))
+
+    def layer(rgb_src, a, dy):
+        out = np.zeros((h, w, 4), np.float32)
+        if dy:
+            out[dy:, :, :3] = rgb_src[:-dy, :, :3]
+            out[dy:, :, 3] = a[:-dy] * rgb_src[:-dy, :, 3] / 255 * 255
+        else:
+            out[..., :3] = rgb_src[..., :3]
+            out[..., 3] = a * rgb_src[..., 3]
+        return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
+
+    for v in VISEMES:
+        da, dh = PAINTED_DIMS[v]
+        dy = int(round(dh * W))
+        canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        canvas.alpha_composite(skin, (sbox[0] - X0, sbox[1] - Y0))
+        if dy > 0:
+            a = da * W
+            ocx, ocy = (cx - X0) * SS, (cy - Y0 + dy / 2) * SS
+            hh = (dy / 2 + 1.2 * f) * SS
+            big = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+            d = ImageDraw.Draw(big)
+            box = [ocx - a * SS, ocy - hh, ocx + a * SS, ocy + hh]
+            d.ellipse(box, fill=inside + (255,))
+            inner = Image.new("L", big.size, 0)
+            ImageDraw.Draw(inner).ellipse(box, fill=255)
+            deco = Image.new("RGBA", big.size, (0, 0, 0, 0))
+            dd = ImageDraw.Draw(deco)
+            if v in "BCDGH":                                    # upper teeth edge
+                dd.rectangle([box[0], box[1], box[2], ocy - hh + 0.55 * hh], fill=teeth + (225,))
+            if v in "CDH":                                      # tongue low in the mouth
+                dd.ellipse([ocx - a * SS * 0.55, ocy + 0.25 * hh, ocx + a * SS * 0.55, ocy + 1.6 * hh],
+                           fill=tongue + (200,))
+            big.paste(deco, (0, 0), Image.composite(deco, Image.new("RGBA", big.size), inner).split()[3])
+            sm = big.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.5 * f))
+            canvas.alpha_composite(sm)
+        canvas.alpha_composite(layer(orig, up_a, 0))
+        canvas.alpha_composite(layer(orig, lo_a, dy))
+        canvas.save(os.path.join(odir, f"mouth_{v}.png"))
+        overlays.append({"name": f"mouth_{v}", "file": f"overlays/mouth_{v}.png",
+                         "box": [X0, Y0, X1, Y1], "z": 1})
+
+
 def scale_face(face, f):
     """Face landmarks are in design pixels; scale them to the texture actually used."""
     def sc(v, k):
-        if k in ("lid_line", "mouth_palette", "name", "max_luma"):
+        if k in ("lid_line", "mouth_palette", "name", "max_luma", "min_luma", "dark", "light"):
             return v
         if isinstance(v, dict):
             return {kk: sc(vv, kk) for kk, vv in v.items()}
@@ -220,7 +303,11 @@ def build(cid):
     def mouth_mask(shape, X0, Y0):
         return ellipse_mask(shape, (ex0 + ex1) / 2 - X0, (ey0 + ey1) / 2 - Y0,
                             (ex1 - ex0) / 2 + 2, (ey1 - ey0) / 2 + 2)
-    skin, sbox = patch(base, (ex0, ey0, ex1, ey1), mouth_mask)
+    skin, sbox = patch(base, (ex0, ey0, ex1, ey1), mouth_mask, dark=mo.get("dark"),
+                       light=mo.get("light"), reach=mo.get("reach"))
+    if mo.get("style") == "painted":
+        painted_visemes(base, mo, skin, sbox, f, odir, overlays)
+        return finish(cid, cdir, spec, base, design_w, f, odir, overlays)
     for v in VISEMES:
         shape, half = draw_viseme(v, mo["w"], face["mouth_palette"])
         cx, cy = mo["c"]
@@ -277,7 +364,10 @@ def finish(cid, cdir, spec, base, design_w, f, odir, overlays):
         (fx0, fy0), (fx1, fy1) = fr["box"]
         crop = np.asarray(base.crop((fx0, fy0, fx1, fy1))).astype(np.float32)
         luma = crop[..., :3] @ np.array([0.299, 0.587, 0.114])
-        a = np.clip((fr["max_luma"] + 25 - luma) / 25, 0, 1) * (crop[..., 3] / 255)
+        if "min_luma" in fr:                     # a light moustache/beard (e.g. Varuna's white)
+            a = np.clip((luma - fr["min_luma"] + 25) / 25, 0, 1) * (crop[..., 3] / 255)
+        else:
+            a = np.clip((fr["max_luma"] + 25 - luma) / 25, 0, 1) * (crop[..., 3] / 255)
         crop[..., 3] = a * 255
         Image.fromarray(crop.astype(np.uint8), "RGBA").save(
             os.path.join(odir, f"front_{fr['name']}.png"))

@@ -1,0 +1,130 @@
+{
+ "id": "hiranyaksha",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.6,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Golden-eyed (his name) to tell him from Hiranyakashipu. The mace stays in the body texture and moves with the torso; the head weight is limited to the face so the shaft behind it barely warps.",
+ "bones": {
+  "root": {
+   "head": [
+    405,
+    1232
+   ],
+   "tail": [
+    405,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    405,
+    600
+   ],
+   "tail": [
+    408,
+    290
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    408,
+    290
+   ],
+   "tail": [
+    408,
+    30
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 290,
+   "band": 16,
+   "x": [
+    335,
+    485
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     384,
+     203
+    ],
+    "rx": 14,
+    "ry": 8
+   },
+   {
+    "c": [
+     434,
+     203
+    ],
+    "rx": 14,
+    "ry": 8
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    384,
+    216
+   ],
+   [
+    434,
+    216
+   ]
+  ],
+  "mouth": {
+   "c": [
+    410,
+    247
+   ],
+   "w": 46,
+   "erase": [
+    [
+     379,
+     233
+    ],
+    [
+     441,
+     259
+    ]
+   ],
+   "dark": 70,
+   "reach": 7,
+   "light": 185
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     350,
+     222
+    ],
+    [
+     470,
+     249
+    ]
+   ],
+   "max_luma": 55
+  }
+ }
+}

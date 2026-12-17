@@ -1,0 +1,248 @@
+{
+ "id": "hiranyaksha",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.6,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Golden-eyed (his name) to tell him from Hiranyakashipu. The mace stays in the body texture and moves with the torso; the head weight is limited to the face so the shaft behind it barely warps.",
+ "bones": {
+  "root": {
+   "head": [
+    405,
+    1232
+   ],
+   "tail": [
+    405,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    405,
+    600
+   ],
+   "tail": [
+    408,
+    290
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    408,
+    290
+   ],
+   "tail": [
+    408,
+    30
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 290,
+   "band": 16,
+   "x": [
+    335,
+    485
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     384,
+     203
+    ],
+    "rx": 14,
+    "ry": 8
+   },
+   {
+    "c": [
+     434,
+     203
+    ],
+    "rx": 14,
+    "ry": 8
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    384,
+    216
+   ],
+   [
+    434,
+    216
+   ]
+  ],
+  "mouth": {
+   "c": [
+    410,
+    247
+   ],
+   "w": 46,
+   "erase": [
+    [
+     379,
+     233
+    ],
+    [
+     441,
+     259
+    ]
+   ],
+   "dark": 70,
+   "reach": 7,
+   "light": 185
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     350,
+     222
+    ],
+    [
+     470,
+     249
+    ]
+   ],
+   "max_luma": 55
+  }
+ },
+ "size": [
+  748,
+  1242
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    366.667,
+    191.667,
+    451.333,
+    214.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    377.0,
+    218.333,
+    443.0,
+    275.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    377.0,
+    218.333,
+    443.0,
+    275.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    377.0,
+    218.333,
+    443.0,
+    275.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    377.0,
+    218.333,
+    443.0,
+    275.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    377.0,
+    218.333,
+    443.0,
+    275.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    377.0,
+    218.333,
+    443.0,
+    275.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    377.0,
+    218.333,
+    443.0,
+    275.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    377.0,
+    218.333,
+    443.0,
+    275.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "front_moustache",
+   "file": "overlays/front_moustache.png",
+   "box": [
+    350.0,
+    222.0,
+    470.0,
+    249.0
+   ],
+   "z": 2
+  }
+ ]
+}

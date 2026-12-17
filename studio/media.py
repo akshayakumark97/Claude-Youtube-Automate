@@ -54,6 +54,11 @@ VOICE_FX = {
     # pitch toward the middle, so speakers are separated here, measured with studio/pitch.py
     "down2": "asetrate={sr}*0.8909,aresample={sr},atempo=1.1225",
     "down3": "asetrate={sr}*0.8409,aresample={sr},atempo=1.1892",
+    "down4": "asetrate={sr}*0.7937,aresample={sr},atempo=1.2599",   # Ramayana narrator
+    # Rama: two semitones down, then the gentle EQ so the drop doesn't turn bassy
+    "down2_soft": ("asetrate={sr}*0.8909,aresample={sr},atempo=1.1225,"
+                   "highpass=f=115,lowshelf=f=240:g=-4,equalizer=f=3200:t=q:w=1.2:g=2,"
+                   "acompressor=threshold=-22dB:ratio=2:attack=20:release=200"),
     # gentle, unforced voice: trims the chest boom, a little air on top (Vishnu)
     "soft": "highpass=f=115,lowshelf=f=240:g=-4,equalizer=f=3200:t=q:w=1.2:g=2,"
             "acompressor=threshold=-22dB:ratio=2:attack=20:release=200",
@@ -141,34 +146,91 @@ def phrase_pause(wav, lo=0.25, hi=0.8):
 def caption_chunks(text, max_words=4):
     """Split on punctuation first, then at most max_words per chunk."""
     import re
-    parts = [p.strip() for p in re.split(r"(?<=[,।?!…])\s+", text) if p.strip()]
+    parts = [p.strip() for p in re.split(r"(?<=[,.।?!…])\s+", text) if p.strip()]
     chunks = []
     for p in parts:                               # balanced: 5 words → 3 + 2, not 4 + 1
         w = p.split()
         k = math.ceil(len(w) / max_words)
         size = math.ceil(len(w) / k)
         for i in range(0, len(w), size):
-            chunks.append(" ".join(w[i:i + size]))
+            chunks.extend(_fit_width(w[i:i + size]))
     return chunks
 
 
-def render_caption(text, path, width=1080, font_size=84):
+def _text_width(text, font_size=84):
+    ms = _make_short()
+    fp, idx = ms.pick_font(text)
+    font = ImageFont.truetype(fp, font_size, index=idx)
+    return ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(text, font=font)
+
+
+def _fit_width(words, limit=0.9 * 1080):
+    """Halve a chunk until each piece fits one caption line (Telugu words run long)."""
+    if len(words) < 2 or _text_width(" ".join(words)) <= limit:
+        return [" ".join(words)]
+    h = math.ceil(len(words) / 2)
+    return _fit_width(words[:h], limit) + _fit_width(words[h:], limit)
+
+
+GOLD = (255, 200, 72, 255)          # the caption key word (storytelling rule 7)
+CREAM = (255, 246, 222, 255)
+
+
+def render_caption(text, path, width=1080, font_size=84, marks=None):
+    """marks: one bool per space-separated word; marked words are drawn in gold. Words
+    are drawn in runs split only at spaces, so Indic shaping inside a word is untouched."""
     ms = _make_short()
     font_path, idx = ms.pick_font(text)
     font = ImageFont.truetype(font_path, font_size, index=idx)
+    while font_size > 56 and ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(
+            text, font=font) > width * 0.92:            # one long word: shrink, never clip
+        font_size -= 4
+        font = ImageFont.truetype(font_path, font_size, index=idx)
     stroke = max(4, font_size // 12)
     h = int(font_size * 2.2)
+    words = text.split()
+    marks = list(marks or [False] * len(words))
+    if len(marks) != len(words):
+        marks = [False] * len(words)
+    runs = []
+    for w, m in zip(words, marks):
+        if runs and runs[-1][1] == m:
+            runs[-1][0].append(w)
+        else:
+            runs.append([[w], m])
+    meas = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    gap = meas.textlength(" ", font=font)
+    widths = [meas.textlength(" ".join(r[0]), font=font) for r in runs]
+    x = (width - (sum(widths) + gap * (len(runs) - 1))) / 2
     im = Image.new("RGBA", (width, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).text((width / 2 + 4, h / 2 + 6), text, font=font, anchor="mm",
-                                fill=(0, 0, 0, 160), stroke_width=stroke,
-                                stroke_fill=(0, 0, 0, 160))
-    im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(5)))
-    d.text((width / 2, h / 2), text, font=font, anchor="mm", fill=(255, 246, 222, 255),
-           stroke_width=stroke, stroke_fill=(30, 12, 6, 255))
-    im.save(path)
+    sd = ImageDraw.Draw(shadow)
+    for (ws, m), w in zip(runs, widths):
+        t = " ".join(ws)
+        sd.text((x + 4, h / 2 + 6), t, font=font, anchor="lm", fill=(0, 0, 0, 160),
+                stroke_width=stroke, stroke_fill=(0, 0, 0, 160))
+        d.text((x, h / 2), t, font=font, anchor="lm", fill=GOLD if m else CREAM,
+               stroke_width=stroke, stroke_fill=(30, 12, 6, 255))
+        x += w + gap
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    out.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(5)))
+    out.alpha_composite(im)
+    out.save(path)
     return h / 1920
+
+
+def highlight_marks(text, phrase):
+    """One bool per word of `text`: True on the first run of words containing `phrase`."""
+    words = text.split()
+    pw = (phrase or "").split()
+    marks = [False] * len(words)
+    for i in range(len(words) - len(pw) + 1 if pw else 0):
+        if all(pw[j] in words[i + j] for j in range(len(pw))):
+            for j in range(len(pw)):
+                marks[i + j] = True
+            break
+    return marks
 
 
 def fx_art():

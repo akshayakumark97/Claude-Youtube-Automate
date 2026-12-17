@@ -1,0 +1,113 @@
+{
+ "id": "prahlada",
+ "version": 2,
+ "image": "base.png",
+ "height": 1.04,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Namaste pose; white U-shaped Vaishnava tilak with red centre line.",
+ "bones": {
+  "root": {
+   "head": [
+    218,
+    1195
+   ],
+   "tail": [
+    218,
+    720
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    218,
+    720
+   ],
+   "tail": [
+    218,
+    465
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    218,
+    465
+   ],
+   "tail": [
+    218,
+    20
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 465,
+   "band": 16,
+   "x": [
+    20,
+    420
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 720,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     156,
+     349
+    ],
+    "rx": 39,
+    "ry": 35
+   },
+   {
+    "c": [
+     305,
+     346
+    ],
+    "rx": 40,
+    "ry": 35
+   }
+  ],
+  "lid_line": "#2a1710",
+  "mouth": {
+   "c": [
+    234,
+    418
+   ],
+   "w": 48,
+   "erase": [
+    [
+     192,
+     408
+    ],
+    [
+     276,
+     428
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#3b1f14",
+   "inside": "#6b2324",
+   "tongue": "#c8504a",
+   "teeth": "#fbf4ea"
+  },
+  "lid_fill": [
+   [
+    156,
+    392
+   ],
+   [
+    305,
+    389
+   ]
+  ]
+ }
+}

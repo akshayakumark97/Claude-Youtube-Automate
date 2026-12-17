@@ -38,18 +38,16 @@ def ease_out_back(x, s=1.6):
     return 1 + (s + 1) * x ** 3 + s * x ** 2
 
 
-def rig_of(cid):
-    d = os.path.join(BASE, "assets", "characters", cid)
-    v = max(int(n[1:]) for n in os.listdir(d) if n[1:].isdigit())
-    d = os.path.join(d, f"v{v}")
+def rig_of(cid, story=None):
+    d = story_mod.asset_dir("characters", cid, story)
     return d, json.load(open(os.path.join(d, "rig.json")))
 
 
 class Cast:
-    def __init__(self, stage):
+    def __init__(self, stage, story=None):
         self.c = {}
         for cid, pos in stage.items():
-            d, rig = rig_of(cid)
+            d, rig = rig_of(cid, story)
             W, H = rig["size"]
             k = rig["height"] / H
             ry = rig["bones"]["root"]["head"][1]
@@ -88,7 +86,7 @@ def main():
     ap.add_argument("--frames", help="comma list: render only these frames (preview)")
     args = ap.parse_args()
 
-    st = story_mod.load(args.story)
+    st = story_mod.for_lang(story_mod.load(args.story), args.lang)
     root = os.path.join(BASE, "work", "anim", st["id"], args.lang)
     tl = json.load(open(os.path.join(root, "timeline.json")))
     narration = json.load(open(os.path.join(root, "narration.json")))
@@ -104,7 +102,7 @@ def main():
     dur = sc["end"] - t0 + tail
     n = int(math.ceil(dur * fps))
     T = np.arange(n) / fps                                  # scene-local time per frame
-    cast = Cast(spec["stage"])
+    cast = Cast(spec["stage"], st)
     rng = np.random.default_rng(7)
 
     # ---- lines: tempo audio, visemes, loudness, pauses
@@ -237,7 +235,7 @@ def main():
                            "cy": 0.74, "visible": [[a, b]]})
             ci += 1
 
-    bg_dir = os.path.join(BASE, "assets", "backgrounds", spec["location"], "v1")
+    bg_dir = story_mod.asset_dir("backgrounds", spec["location"], st)
     bg = os.path.join(bg_dir, "bg_hd.png") if os.path.exists(os.path.join(bg_dir, "bg_hd.png")) \
         else os.path.join(bg_dir, "bg.png")
     scene_json = {

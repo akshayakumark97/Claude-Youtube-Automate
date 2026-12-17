@@ -70,7 +70,7 @@ youtube-automation/
 │   └── fx.py                  light burst, embers, dust, fire, divine glow, debris
 ├── stories/<id>.yaml          story specs (the unit of work)
 ├── assets/                    characters, backgrounds, props, fx, audio, lexicons
-│   ├── characters/<id>/v<N>/  character.json, rig.blend, parts/, face/, mouth/, sheet.png
+│   ├── characters/<id>/v<N>/  character.json, base(_hd).png, overlays/, rig.json (version: story cast pin > style > newest)
 │   ├── backgrounds/<id>/      layered parallax PNGs + bg.json (depths, light, grade)
 │   ├── audio/{music,sfx}/     + licences.csv (one row per file: source, licence, URL)
 │   └── lexicon/{hi,kn}.tsv    pronunciation respellings for TTS (Sanskrit names)
@@ -166,11 +166,52 @@ shake, parallax, slow_motion, freeze_Ns`.
   breath, cloth, particles) is always on.
 - The hook shot starts mid-motion on frame 1. No black, logo or title card first.
 - Wide shot to establish each new location, then close-ups for emotion.
-- Low angle for power (Hiranyakashipu), high angle for vulnerability (Prahlada),
-  eye-level for intimacy.
+- Camera at eye level only: no low, high, worm's-eye or dutch angles (user rule,
+  2026-12-17). Power and vulnerability come from scale, framing and lighting instead.
 - A 0.3–0.6 s silence before the biggest hit. Slow motion only at the climax.
 - Every line's emotional style maps to an expression preset and a camera energy level.
 - Violence: cut away or silhouette. Never on-screen gore.
+
+### Action scenes: limited animation (adopted 2026-12-17)
+
+Action is built the way TV anime builds it, all in Blender, no AI video: **strong key
+poses, cut sharply, sold by effects and sound.** Approved by the user on the arrow-shot test
+(`work/ai_test/arrow_shot/`, see `AI_VIDEO_EVALUATION.md`).
+
+- Every action beat runs wind-up, then impact, then aftermath. Each beat is one key-pose
+  drawing of the frozen design (generated once, cut out, upscaled, QA'd, approved), swapped
+  on a cut, never morphed.
+- Tension: a slow push-in, a glow gathering, camera shake rising, a sound building.
+- Impact: 1–2 white flash frames, then the new pose, a light streak or speed lines, a
+  shake that decays over ~0.5 s, and a hit.
+- Fast travel: a tracking camera, a glowing trail and speed lines. No motion blur (Eevee
+  smears it across cuts).
+- A close-up of the eyes just before the strike.
+- The camera only translates. It never tilts or rolls, shake included.
+- Hits land on distant things (rock, ground, the sky), never on a body in close-up.
+- If the image model won't draw an in-between pose (the post-release moment failed twice),
+  derive it from the nearest key pose (for example, erase the arrow) and hide the swap
+  behind the flash.
+
+**The kit (in the pipeline since 2026-12-17).** Recipes call these on the `Scene`
+(`studio/director.py`). Textures are procedural in `studio/fxart.py`, sounds are in
+`studio/sound.SFX`:
+
+| Call | What it does |
+|---|---|
+| `pose(name, png, x, height, t0, t1, figure_px=)` | shows a key-pose drawing as one plane, feet on the ground; returns a pixel→world mapper for aiming effects (bow tip, fist). Pair it with `visible()` to hide the rig. |
+| `gather(name, pos, t0, t1)` | energy gathering: glow and turning rays grow with a flicker, then die in 3 frames |
+| `shake(t, dur, amp, build=True)` | rising tension shake; without `build`, the usual decaying hit shake. `roll` now defaults to 0 (the camera stays level). Calls made before this date pin `roll=0.6`, so published episodes render unchanged. |
+| `flash(t, hold, fade)` | white impact frame(s): use `hold=2/24` for the release flash |
+| `streak(name, start, t, travel=, dur=)` | a light streak leaving a point (a released arrow, a thrown weapon) |
+| `speed_lines(name, t0, t1, opacity)` | full-frame jittering speed lines (0.4 over a character, 0.8 in travel shots) |
+| `projectile(name, p0, p1, t0, t1)` | an arrow (or any PNG) flying with a trail and a head glow; pair it with a tracking camera |
+| `impact(name, pos, t, size=)` | burst, rays, shock ring, dust and debris arcs, plus `impact_heavy` and `stone_crack` |
+| `embers(name, n=)` | embers drifting up through the scene |
+
+SFX added: `bow_creak`, `bow_twang`, `arrow_whoosh`. A worked example is
+`work/ai_test/arrow_shot/pipeline_demo.py`: the arrow shot rebuilt purely from these
+calls, about 45 s to render.
 
 ## 6. QA (automated checks, run before any upload)
 

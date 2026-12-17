@@ -29,6 +29,26 @@ def chunk_index(sc, word, line=0):
     return len(ch) // 2
 
 
+# Cue words per language: the Hindi word a beat is timed on, and its Telugu counterpart.
+CUES = {"जय": "జయుడు", "ज्ञान": "జ్ఞానం", "जाओ": "వెళ్ళండి", "शत्रु": "శత్రువులుగా",
+        "लौट": "తిరిగి", "दिति": "దితి", "हिरण्याक्ष": "హిరణ్యాక్షుడు"}
+
+
+def cue_at(sc, hi_word, fallback, line=0):
+    """Chunk index of a beat's cue word in whichever language is being rendered."""
+    text = sc.lines[line]["text"]
+    for w in (hi_word, CUES.get(hi_word)):
+        if w and w in text:
+            return chunk_index(sc, w, line)
+    return fallback
+
+
+def eye_row(c):
+    """Design-pixel row of a rig's eyes (206 on the v1 Hiranyakashipu)."""
+    eyes = c["rig"]["face"]["eyes"]
+    return sum(e["c"][1] for e in eyes) / len(eyes)
+
+
 def guards(sc, sink=None, x=0.72, y=0.4):
     """Vijaya stage-left, Jaya stage-right: their staffs sit on the gate side."""
     sc.char("vijaya", -x, y)
@@ -61,7 +81,7 @@ def S01(sc):
     bg_plane(sc, GATE, tc, sc.dur)
     h = sc.char("hiranyakashipu", 0.0, 0.0)
     sc.visible("hiranyakashipu", 0, tc)
-    eyes_z = (h["ry"] - 206) * h["k"]
+    eyes_z = (h["ry"] - eye_row(h)) * h["k"]
     sc.camera(0, tc, lambda p: sc.frame_on(0.0, eyes_z - 0.12, 1.05 - 0.2 * ease(p), 0.0))
     j = sc.char("jaya", 0.0, 0.0)
     sc.visible("jaya", tc, sc.dur)
@@ -75,7 +95,7 @@ def S01(sc):
 # ------------------------------------------------------------------------- S02
 def S02(sc):
     guards(sc)
-    ts = sc.chunk_time(0, chunk_index(sc, "जय") if "जय" in sc.lines[0]["text"] else len(sc.lines[0]["chunks"]) - 1)
+    ts = sc.chunk_time(0, cue_at(sc, "जय", len(sc.lines[0]["chunks"]) - 1))
     sc.camera(0, ts, lambda p: sc.frame_on(0.0, 4.2 - 3.0 * ease(p), 5.5 - 2.3 * ease(p), 0.4))
     sc.camera(ts, sc.dur, lambda p: sc.frame_on(0.0, 1.15, 3.1 - 0.25 * ease(p), 0.4))
     aura(sc, "gate_glow", 0, 1.6, 1.6, 4.5, op=0.3)
@@ -85,7 +105,7 @@ def S02(sc):
 # ------------------------------------------------------------------------- S03
 def S03(sc):
     """Four Kumaras walk to the gate; then a close-up of the eldest."""
-    tsplit = sc.chunk_time(0, chunk_index(sc, "ज्ञान") if "ज्ञान" in sc.lines[0]["text"] else 2)
+    tsplit = sc.chunk_time(0, cue_at(sc, "ज्ञान", 2))
     xs = [-1.95, -1.4, -0.85, -0.3]
     for i, x0 in enumerate(xs):
         cid = f"kumara_{i}"
@@ -113,7 +133,7 @@ def S04(sc):
     tx = 0.25
     staffs_crossed(sc, tx)
     sc.camera(0, 0.9, lambda p: two_shot(sc, ["vijaya", "jaya"], 0.3 + 0.7 * float(ease(p)), low=True))
-    sc.shake(tx + 0.2, 0.45, amp=0.03)
+    sc.shake(tx + 0.2, 0.45, amp=0.03, roll=0.6)
     sc.sfx_at("whoosh", tx - 0.1, -14)
     sc.sfx_at("impact_heavy", tx + 0.2, -8)
     sc.close_up("jaya", 0.9, sc.dur, frac=0.55, push=0.08)
@@ -123,10 +143,11 @@ def S04(sc):
 def S05(sc):
     """The eldest Kumara's eyes flash: wind and light."""
     c = sc.char("kumara", 0.0, 0.0)
-    tg = sc.chunk_time(0, chunk_index(sc, "जाओ") if "जाओ" in sc.lines[0]["text"] else 1)
+    tg = sc.chunk_time(0, cue_at(sc, "जाओ", 1))
     sc.close_up("kumara", 0, tg, frac=0.62, push=0.1)
     sc.camera(tg, sc.dur, lambda p: sc.frame_on(0.0, 0.62, 1.35 - 0.15 * ease(p), 0.0, tilt=3))
-    sc.bone("kumara", "arm_r", [float(-35 * ease((t - tg + 0.2) / 0.35)) for t in sc.T])
+    if "arm_r" in c["rig"]["bones"]:                # v2 Kumara has no cut-out arm
+        sc.bone("kumara", "arm_r", [float(-35 * ease((t - tg + 0.2) / 0.35)) for t in sc.T])
     glow, (x0, y0, x1, y1) = fxart.eye_glow(c["rig"], "eyes_kumara")
     gx, gz = sc.world("kumara", (x0 + x1) / 2, (y0 + y1) / 2)
     op = [0.0 if t < tg else float(min(1, (t - tg) / 0.25)) * (0.7 + 0.3 * math.sin(9 * t)) for t in sc.T]
@@ -184,8 +205,8 @@ def S09(sc):
     if "chakra" in v["rig"]["bones"]:
         spin(sc, "vishnu", 0.3)
     aura(sc, "v_aura", 0.0, 1.8, 1.4, 3.6, op=0.4)
-    t1 = sc.chunk_time(0, chunk_index(sc, "शत्रु") if "शत्रु" in sc.lines[0]["text"] else 1)
-    t2 = sc.chunk_time(0, chunk_index(sc, "लौट") if "लौट" in sc.lines[0]["text"] else 2)
+    t1 = sc.chunk_time(0, cue_at(sc, "शत्रु", 1))
+    t2 = sc.chunk_time(0, cue_at(sc, "लौट", 2))
     sc.close_up("vishnu", 0, t1, frac=0.5, push=0.05)
     sc.camera(t1, t2, lambda p: two_shot(sc, ["vijaya", "jaya"], float(ease(p)), low=False))
     sc.camera(t2, sc.dur, lambda p: sc.frame_on(0.0, 1.3, 3.0 + 0.9 * ease(p), 0.6))
@@ -195,8 +216,8 @@ def S09(sc):
 def S10(sc):
     """Two streaks of light fall from Vaikuntha; storm over Diti's hermitage."""
     sc.bg = None
-    tb = sc.chunk_time(0, chunk_index(sc, "दिति") if "दिति" in sc.lines[0]["text"] else 1)
-    tn = sc.chunk_time(0, chunk_index(sc, "हिरण्याक्ष") if "हिरण्याक्ष" in sc.lines[0]["text"] else 2)
+    tb = sc.chunk_time(0, cue_at(sc, "दिति", 1))
+    tn = sc.chunk_time(0, cue_at(sc, "हिरण्याक्ष", 2))
     bg_plane(sc, GATE, 0, tb, tint=[0.55, 0.5, 0.6])
     streak = fxart.radial_glow("glow_white", (1.0, 0.95, 0.8))
     for i, x in enumerate((-0.35, 0.35)):
@@ -222,13 +243,13 @@ def S10(sc):
     for k, tl in enumerate((tb + 0.1, tn - 0.15)):
         sc.flash(tl, hold=0.05, fade=0.25, name=f"lightning_{k}")
         sc.sfx_at("impact_heavy", tl, -10)
-    sc.shake(tn, 0.5, amp=0.03)
+    sc.shake(tn, 0.5, amp=0.03, roll=0.6)
 
 
 # ------------------------------------------------------------------------- S11
 def S11(sc):
     c = sc.char("hiranyakashipu", 0.0, 0.0)
-    eyes_z = (c["ry"] - 206) * c["k"]
+    eyes_z = (c["ry"] - eye_row(c)) * c["k"]
     sc.camera(0, sc.dur, lambda p: sc.frame_on(0.0, eyes_z - 0.1, 0.98 - 0.25 * ease(p), 0.0))
     t_open = 0.6
     sc.eyes_closed("hiranyakashipu", 0, t_open)

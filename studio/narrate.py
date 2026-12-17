@@ -24,7 +24,7 @@ STYLE_TAGS = {
     "hushed_intense": "fear", "slow_whisper": "fear", "mysterious": "fear",
     "roar": "angry", "building": "angry", "epic": "surprise",
     "warm": "happy", "soft": "sad", "calm": None, "soft_chant": None,
-    "stern": "angry",
+    "stern": "angry", "mocking": "happy", "laugh": "happy", "awe": "surprise",
 }
 
 
@@ -75,8 +75,9 @@ def main():
             spoken = spoken.replace(written, said)
         tag = STYLE_TAGS.get(line.get("style"))
         ref = voice_for(st, line["speaker"], args.lang)
+        seed = int(line.get(f"seed_{args.lang}", args.seed))    # a chosen take for this line
         key = hashlib.sha1(json.dumps(
-            [spoken, tag, args.seed, os.path.basename(ref),
+            [spoken, tag, seed, os.path.basename(ref),
              os.path.getsize(ref)]).encode()).hexdigest()[:12]
         entries[lid] = {"scene": scene["id"], "speaker": line["speaker"],
                         "text": text, "spoken": spoken, "tag": tag, "key": key}
@@ -85,7 +86,7 @@ def main():
             entries[lid]["seconds"] = old[lid]["seconds"]
             continue
         by_voice.setdefault(ref, []).append(
-            {"id": lid, "text": spoken, "tag": tag, "seed": args.seed})
+            {"id": lid, "text": spoken, "tag": tag, "seed": seed})
 
     for ref, jobs in by_voice.items():
         job_file = os.path.join(out, "tts_jobs.json")

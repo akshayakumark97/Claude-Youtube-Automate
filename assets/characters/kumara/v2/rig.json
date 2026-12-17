@@ -1,0 +1,210 @@
+{
+ "id": "kumara",
+ "version": 2,
+ "image": "base.png",
+ "height": 1.0,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Saffron cloth is a depiction choice (the text: unclothed). One rig for all four Kumaras. Arms down; a raised blessing hand is not rigged yet.",
+ "bones": {
+  "root": {
+   "head": [
+    248,
+    1179
+   ],
+   "tail": [
+    248,
+    680
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    248,
+    680
+   ],
+   "tail": [
+    248,
+    430
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    248,
+    430
+   ],
+   "tail": [
+    248,
+    20
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 430,
+   "band": 16,
+   "x": [
+    20,
+    420
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 680,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     183,
+     304
+    ],
+    "rx": 37,
+    "ry": 28
+   },
+   {
+    "c": [
+     314,
+     303
+    ],
+    "rx": 32,
+    "ry": 26
+   }
+  ],
+  "lid_line": "#2a1710",
+  "mouth": {
+   "c": [
+    258,
+    378
+   ],
+   "w": 40,
+   "erase": [
+    [
+     232,
+     367
+    ],
+    [
+     286,
+     392
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#3b1f14",
+   "inside": "#6b2324",
+   "tongue": "#c8504a",
+   "teeth": "#fbf4ea"
+  }
+ },
+ "size": [
+  436,
+  1190
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    142.667,
+    272.667,
+    349.333,
+    335.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    230.0,
+    352.667,
+    288.0,
+    403.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    230.0,
+    352.667,
+    288.0,
+    403.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    230.0,
+    352.667,
+    288.0,
+    403.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    230.0,
+    352.667,
+    288.0,
+    403.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    230.0,
+    352.667,
+    288.0,
+    403.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    230.0,
+    352.667,
+    288.0,
+    403.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    230.0,
+    352.667,
+    288.0,
+    403.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    230.0,
+    352.667,
+    288.0,
+    403.333
+   ],
+   "z": 1
+  }
+ ]
+}

@@ -19,6 +19,7 @@ GAP_IN_SCENE = 0.22     # between two lines of the same scene
 GAP_SCENE = 0.35        # breath at a scene change
 SILENT_SCENE = 1.6      # a scene with no lines (e.g. the pillar strike)
 TAIL = 1.0              # hold after the last line (end card / loop point)
+SIGNOFF_TAIL = 2.9      # quiet hold + the Wonderframe sign-off (CONTENT_STRATEGY §3a rule 6)
 MAX_TEMPO = 1.08        # speed-up still inaudible on narration
 TOLERANCE = 2.0         # seconds over target_seconds accepted without tempo
 
@@ -39,7 +40,7 @@ def build(st, narration, tempo=1.0):
                           "start": round(t, 3), "end": round(t + dur, 3)})
             t += dur
         if not ids:
-            t += SILENT_SCENE
+            t += float(sc.get("hold", SILENT_SCENE))   # a silent scene may set its own length
         end = t
         shots = sc.get("shots") if sc.get("montage") else [sc.get("shot", {})]
         n = max(1, len(shots))
@@ -51,7 +52,7 @@ def build(st, narration, tempo=1.0):
                        "end": round(start + (k + 1) * span, 3), **(shots[k] or {})}
                       for k in range(n)],
         })
-    total = t + TAIL
+    total = t + (SIGNOFF_TAIL if st["scenes"][-1].get("signoff") else TAIL)
     return scenes, round(total, 3)
 
 
@@ -64,7 +65,10 @@ def main():
     st = story_mod.load(args.story)
     out = os.path.join(story_mod.BASE_DIR, "work", "anim", st["id"], args.lang)
     narration = json.load(open(os.path.join(out, "narration.json")))
-    target = float(st.get("target_seconds", 58))
+    target = st.get("target_seconds", 58)
+    if isinstance(target, dict):               # per language: some run longer for the same lines
+        target = target.get(args.lang, target.get("default", 58))
+    target = float(target)
 
     tempo = 1.0
     scenes, total = build(st, narration, tempo)

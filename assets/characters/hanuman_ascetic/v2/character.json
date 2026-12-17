@@ -1,0 +1,129 @@
+{
+ "id": "hanuman_ascetic",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.15,
+ "note": "Hanuman disguised as a bhikshu (Valmiki, Kishkindha 3): saffron dhoti and shawl, hands joined in namaste. Z-Image-Turbo Q8 seed 606, first try; approved by user 2026-12-17. Dark moustache and beard: dark pixels near the mouth are refilled from skin and the front layer restores them.",
+ "bones": {
+  "root": {
+   "head": [
+    234,
+    1232
+   ],
+   "tail": [
+    234,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    234,
+    600
+   ],
+   "tail": [
+    234,
+    285
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    234,
+    285
+   ],
+   "tail": [
+    234,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 285,
+   "band": 16,
+   "x": [
+    150,
+    320
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     198,
+     156
+    ],
+    "rx": 19,
+    "ry": 14
+   },
+   {
+    "c": [
+     270,
+     156
+    ],
+    "rx": 19,
+    "ry": 14
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    198,
+    178
+   ],
+   [
+    270,
+    178
+   ]
+  ],
+  "mouth": {
+   "c": [
+    235,
+    226
+   ],
+   "w": 36,
+   "erase": [
+    [
+     214,
+     215
+    ],
+    [
+     257,
+     238
+    ]
+   ],
+   "dark": 70,
+   "reach": 7
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     180,
+     198
+    ],
+    [
+     292,
+     240
+    ]
+   ],
+   "max_luma": 60
+  }
+ }
+}

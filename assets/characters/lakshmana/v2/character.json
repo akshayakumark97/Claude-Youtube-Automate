@@ -1,0 +1,113 @@
+{
+ "id": "lakshmana",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.25,
+ "note": "Lakshmana in forest exile, adult. Z-Image-Turbo Q8 seed 606, second try (the first looked like a child); approved by user 2026-12-17. The bow crosses the torso band: never rotate the torso.",
+ "bones": {
+  "root": {
+   "head": [
+    312,
+    1282
+   ],
+   "tail": [
+    312,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    312,
+    600
+   ],
+   "tail": [
+    312,
+    345
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    312,
+    345
+   ],
+   "tail": [
+    312,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 345,
+   "band": 16,
+   "x": [
+    222,
+    400
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     279,
+     240
+    ],
+    "rx": 21,
+    "ry": 12
+   },
+   {
+    "c": [
+     345,
+     239
+    ],
+    "rx": 21,
+    "ry": 12
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    279,
+    258
+   ],
+   [
+    345,
+    257
+   ]
+  ],
+  "mouth": {
+   "c": [
+    312,
+    296
+   ],
+   "w": 40,
+   "erase": [
+    [
+     290,
+     286
+    ],
+    [
+     336,
+     306
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  }
+ }
+}

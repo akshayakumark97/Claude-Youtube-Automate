@@ -10,7 +10,7 @@ import numpy as np
 
 from .. import fxart
 from ..director import BG_PLACE, ease, ease_out_back
-from ..story import BASE_DIR
+from ..story import BASE_DIR, asset_dir
 
 import os
 
@@ -19,8 +19,10 @@ PILLAR = (3.35, 5.85, 1.88)          # where the fist meets the painted sabha pi
 
 
 def bg_plane(sc, location, t0, t1, tint=None):
-    d = os.path.join(BASE_DIR, "assets", "backgrounds", location, "v1")
+    d = asset_dir("backgrounds", location, sc.story)     # the story's art version, not always v1
     img = os.path.join(d, "bg_hd.png")
+    if not os.path.exists(img):
+        img = os.path.join(d, "bg.png")
     sc.plane(f"bg_{location}_{int(t0 * 100)}", img, BG_PLACE["width"], BG_PLACE["height"],
              (BG_PLACE["x"], BG_PLACE["y"], BG_PLACE["z"]), t0, t1, tint=tint)
 
@@ -177,7 +179,7 @@ def S07(sc):
     sc.camera(g - 0.25, l1["s"] - 0.15, lambda p: two_shot(sc, list(st), float(ease(p))))
     sc.close_up("prahlada", l1["s"] - 0.15, sc.dur)
     sc.gesture_point("hiranyakashipu", g)
-    sc.shake(g, 0.5, amp=0.03)
+    sc.shake(g, 0.5, amp=0.03, roll=0.6)
     sc.sfx_at("impact_heavy", g - 0.02, -9)
     sc.sfx_at("whoosh", g - 0.45, -20)
 

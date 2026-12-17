@@ -1,0 +1,220 @@
+{
+ "id": "lakshmi",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.15,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 707; approved by user 2026-12-13. Two arms like a queen, lotus in her right hand.",
+ "bones": {
+  "root": {
+   "head": [
+    318,
+    1214
+   ],
+   "tail": [
+    318,
+    560
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    318,
+    560
+   ],
+   "tail": [
+    318,
+    270
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    318,
+    270
+   ],
+   "tail": [
+    318,
+    20
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 270,
+   "band": 16,
+   "x": [
+    200,
+    440
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 560,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     285,
+     176
+    ],
+    "rx": 17,
+    "ry": 10
+   },
+   {
+    "c": [
+     351,
+     176
+    ],
+    "rx": 17,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#1c120c",
+  "mouth": {
+   "c": [
+    318,
+    224
+   ],
+   "w": 34,
+   "erase": [
+    [
+     295,
+     214
+    ],
+    [
+     342,
+     235
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "lid_fill": [
+   [
+    285,
+    191
+   ],
+   [
+    351,
+    191
+   ]
+  ]
+ },
+ "size": [
+  614,
+  1226
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    264.667,
+    162.667,
+    371.333,
+    189.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    293.0,
+    202.333,
+    344.0,
+    245.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    293.0,
+    202.333,
+    344.0,
+    245.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    293.0,
+    202.333,
+    344.0,
+    245.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    293.0,
+    202.333,
+    344.0,
+    245.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    293.0,
+    202.333,
+    344.0,
+    245.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    293.0,
+    202.333,
+    344.0,
+    245.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    293.0,
+    202.333,
+    344.0,
+    245.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    293.0,
+    202.333,
+    344.0,
+    245.667
+   ],
+   "z": 1
+  }
+ ]
+}

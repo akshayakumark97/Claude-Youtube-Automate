@@ -44,7 +44,7 @@ def main():
     ap.add_argument("story")
     ap.add_argument("--lang", required=True)
     a = ap.parse_args()
-    st = story_mod.load(a.story)
+    st = story_mod.for_lang(story_mod.load(a.story), a.lang)
     root = os.path.join(story_mod.BASE_DIR, "work", "anim", st["id"], a.lang)
     mp4 = os.path.join(story_mod.BASE_DIR, "output", f"anim_{st['id']}_{a.lang}.mp4")
     tl = json.load(open(os.path.join(root, "timeline.json")))

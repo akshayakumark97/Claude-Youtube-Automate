@@ -1,0 +1,247 @@
+{
+ "id": "varuna",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.25,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606, second try (the first wore East-Asian robes); approved by user 2026-12-13. Holds the pasha (noose) in his left hand. White moustache: the mouth patch refills light pixels from skin and the front layer restores the moustache (min_luma).",
+ "bones": {
+  "root": {
+   "head": [
+    290,
+    1240
+   ],
+   "tail": [
+    290,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    290,
+    600
+   ],
+   "tail": [
+    300,
+    300
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    300,
+    300
+   ],
+   "tail": [
+    300,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 300,
+   "band": 16,
+   "x": [
+    215,
+    385
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     273,
+     207
+    ],
+    "rx": 16,
+    "ry": 6
+   },
+   {
+    "c": [
+     330,
+     207
+    ],
+    "rx": 16,
+    "ry": 6
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    273,
+    218
+   ],
+   [
+    330,
+    218
+   ]
+  ],
+  "mouth": {
+   "c": [
+    301,
+    261
+   ],
+   "w": 28,
+   "erase": [
+    [
+     282,
+     251
+    ],
+    [
+     320,
+     271
+    ]
+   ],
+   "light": 200,
+   "reach": 6
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     250,
+     240
+    ],
+    [
+     353,
+     262
+    ]
+   ],
+   "min_luma": 205
+  }
+ },
+ "size": [
+  567,
+  1257
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    253.667,
+    197.667,
+    349.333,
+    216.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    280.0,
+    243.0,
+    322.0,
+    279.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    280.0,
+    243.0,
+    322.0,
+    279.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    280.0,
+    243.0,
+    322.0,
+    279.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    280.0,
+    243.0,
+    322.0,
+    279.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    280.0,
+    243.0,
+    322.0,
+    279.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    280.0,
+    243.0,
+    322.0,
+    279.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    280.0,
+    243.0,
+    322.0,
+    279.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    280.0,
+    243.0,
+    322.0,
+    279.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "front_moustache",
+   "file": "overlays/front_moustache.png",
+   "box": [
+    250.0,
+    240.0,
+    353.0,
+    262.0
+   ],
+   "z": 2
+  }
+ ]
+}

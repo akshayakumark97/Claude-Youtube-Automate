@@ -1,0 +1,220 @@
+{
+ "id": "prahlada",
+ "version": 2,
+ "image": "base.png",
+ "height": 1.04,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Namaste pose; white U-shaped Vaishnava tilak with red centre line.",
+ "bones": {
+  "root": {
+   "head": [
+    218,
+    1195
+   ],
+   "tail": [
+    218,
+    720
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    218,
+    720
+   ],
+   "tail": [
+    218,
+    465
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    218,
+    465
+   ],
+   "tail": [
+    218,
+    20
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 465,
+   "band": 16,
+   "x": [
+    20,
+    420
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 720,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     156,
+     349
+    ],
+    "rx": 39,
+    "ry": 35
+   },
+   {
+    "c": [
+     305,
+     346
+    ],
+    "rx": 40,
+    "ry": 35
+   }
+  ],
+  "lid_line": "#2a1710",
+  "mouth": {
+   "c": [
+    234,
+    418
+   ],
+   "w": 48,
+   "erase": [
+    [
+     192,
+     408
+    ],
+    [
+     276,
+     428
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#3b1f14",
+   "inside": "#6b2324",
+   "tongue": "#c8504a",
+   "teeth": "#fbf4ea"
+  },
+  "lid_fill": [
+   [
+    156,
+    392
+   ],
+   [
+    305,
+    389
+   ]
+  ]
+ },
+ "size": [
+  437,
+  1207
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    113.667,
+    307.667,
+    348.333,
+    387.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    190.0,
+    388.0,
+    278.0,
+    448.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    190.0,
+    388.0,
+    278.0,
+    448.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    190.0,
+    388.0,
+    278.0,
+    448.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    190.0,
+    388.0,
+    278.0,
+    448.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    190.0,
+    388.0,
+    278.0,
+    448.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    190.0,
+    388.0,
+    278.0,
+    448.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    190.0,
+    388.0,
+    278.0,
+    448.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    190.0,
+    388.0,
+    278.0,
+    448.0
+   ],
+   "z": 1
+  }
+ ]
+}

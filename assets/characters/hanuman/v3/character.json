@@ -1,0 +1,114 @@
+{
+ "id": "hanuman",
+ "version": 3,
+ "image": "base.png",
+ "height": 2.4,
+ "note": "Hanuman true form: golden fur, crown, gada carried on the right shoulder (design A, seed 707), tail. Gada sits beside the head: keep head and torso still. Z-Image-Turbo Q8, Ramayana style (user reference 2026-12-17); approved 2026-12-17. Long props cross the torso band: never rotate the torso.",
+ "bones": {
+  "root": {
+   "head": [
+    316,
+    1234
+   ],
+   "tail": [
+    316,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    316,
+    600
+   ],
+   "tail": [
+    316,
+    320
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    316,
+    320
+   ],
+   "tail": [
+    316,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 320,
+   "band": 16,
+   "x": [
+    240,
+    400
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     289,
+     205
+    ],
+    "rx": 18,
+    "ry": 10
+   },
+   {
+    "c": [
+     340,
+     205
+    ],
+    "rx": 18,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    289,
+    221
+   ],
+   [
+    340,
+    221
+   ]
+  ],
+  "mouth": {
+   "c": [
+    315,
+    266
+   ],
+   "w": 58,
+   "erase": [
+    [
+     287,
+     258
+    ],
+    [
+     345,
+     276
+    ]
+   ],
+   "style": "painted"
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  }
+ }
+}

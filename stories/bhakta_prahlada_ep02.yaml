@@ -1,0 +1,266 @@
+# Story spec: Bhakta Prahlada, Episode 2.
+# Schema: docs/ANIMATION_PIPELINE.md, section "Story spec".
+# Status: SCRIPT APPROVED by user 2026-12-13, revision 2 (storytelling rules,
+# docs/CONTENT_STRATEGY.md §3a), all three languages approved together
+# (stories/drafts/bhakta_prahlada_ep02.md). Line wording is final: do not edit.
+
+id: bhakta_prahlada_ep02
+title:
+  en: "Bhakta Prahlada Ep 2: The Hunger for a Fight"
+  hi: "भक्त प्रह्लाद · भाग 2: युद्ध की भूख"
+  kn: "ಭಕ್ತ ಪ್ರಹ್ಲಾದ · ಭಾಗ 2: ಯುದ್ಧದ ಹಸಿವು"
+  te: "భక్త ప్రహ్లాద · భాగం 2: యుద్ధపు ఆకలి"
+series: {name: "Bhakta Prahlada", episode: 2}
+sources:
+  - "Bhagavata Purana 3.17.20-31 (Hiranyaksha roams with his mace, the gods hide, Varuna's city Vibhavari, Varuna's answer)"
+  - "Bhagavata Purana 3.18.1-8 (Narada tells him where the Lord is; Varaha lifting the earth; the taunt; the earth set on the water)"
+  - "Bhagavata Purana 3.13.18-19 (Varaha appears from Brahma's nostril and grows vast)"
+tradition_notes:
+  - "Not used: that Hiranyaksha stole or sank the earth. That is a later popular telling; in the Bhagavata the earth had sunk into the waters (3.13.16-17) and he only claims it (3.18.3)."
+  - "Softened: Varuna's prediction that Hiranyaksha would lie dead surrounded by dogs (3.17.31) is carried only by the narration ('sent to his death'); the image is left out."
+  - "Framing (storytelling rule 2): told through Varuna, who sends the asura to the Lord (3.17.30-31); nothing is added to what the text says he did."
+  - "Depiction choice: Varaha as a colossal boar (BhP 3.13); the earth as a small globe on his tusks, not as the goddess Bhudevi; Hiranyaksha drawn golden-eyed."
+target_seconds: {hi: 62, kn: 68, te: 70}   # ~60 s of story + the 2.9 s sign-off; kn and te speech runs longer (measured 2026-12-13)
+fps: 24
+size: [1080, 1920]
+style: painted_cel
+languages: [hi, kn, te]
+kn_review: approved         # user approved all three languages together 2026-12-13
+te_review: approved
+
+camera_style: cinematic      # user 2026-12-13: cinematic angles (low/high, OTS, long-lens close-ups, dutch, scale reveals, foreground parallax)
+
+cast:
+  narrator: {voice: narrator_male_bold}   # ~140 Hz
+  hiranyaksha: {rig: hiranyaksha/v2, voice: asura_brash}   # ref narrator +5 st; loud, mocking; must sit >=2-3 st from narrator and Varuna
+  varuna: {rig: varuna/v2, voice: varuna_elder, fx: soft}  # ref narrator -8 st, soft EQ; dignified, restrained (never called "old" on screen)
+  varaha: {rig: varaha/v2, voice: null}                    # never speaks
+
+music:
+  - {cue: dread_drone_tanpura, from: S01, to: S02, gain_db: -18}
+  - {cue: percussion_build_mridanga, from: S03, to: S07, gain_db: -19}
+  - {cue: divine_choir_shankha, from: S08, to: S10, gain_db: -20}
+  - {cue: soft_flute_resolve, from: S11, to: S11, gain_db: -20}   # quiet end, not a loud climax
+
+scenes:
+  - id: S01
+    beat: hook
+    location: vibhavari_city
+    grade: night
+    shot: {type: medium_wide, subject: varuna, lens: 85, camera: [slow_push_in, foreground_pillar_parallax]}   # long lens, Varuna small and alone between pillars
+    action:
+      - varuna: {pose: stand, expression: calm}
+    staging: "Varuna alone before his throne in dim blue light, the water still. We do not yet know why he matters."
+    lines:
+      - speaker: narrator
+        style: hushed_intense
+        source: "BhP 3.17.22, 3.17.30–31"
+        hi: "स्वर्ग जिस असुर से छिप गया… उसे मौत तक एक देवता ने भेजा। बिना एक भी वार किए।"
+        kn: "ಇಡೀ ಸ್ವರ್ಗವೇ ಹೆದರಿ ಅಡಗಿದ ಅಸುರನನ್ನು… ಸಾವಿನತ್ತ ಕಳುಹಿಸಿದವರು ಒಬ್ಬ ದೇವರು. ಒಂದೇ ಒಂದು ಏಟೂ ಕೊಡದೆ."
+        te: "స్వర్గమంతా భయపడి దాక్కున్న అసురుడిని… మృత్యువు వైపు పంపింది ఒక దేవుడు. ఒక్క దెబ్బ కూడా వేయకుండా."
+        highlight: {hi: "देवता", kn: "ದೇವರು", te: "దేవుడు"}
+
+  - id: S02
+    beat: setup
+    location: svarga_court_empty
+    grade: asura-court
+    shot: {type: hero_low_angle, subject: hiranyaksha, lens: 24, camera: [worm_eye, push_in, tilt_up]}   # wide lens from the floor: he towers
+    action:
+      - hiranyaksha: {expression: anger, pose: stand, do: stride_in}
+    staging: "The gods' thrones stand empty; Hiranyaksha strides in, mace on his shoulder."
+    sfx: [impact_heavy]
+    lines:
+      - speaker: narrator
+        style: bold
+        source: "BhP 3.17.20–23"
+        hi: "स्वर्ग खाली था। हिरण्यकशिपु का भाई, हिरण्याक्ष… बस युद्ध का भूखा।"
+        kn: "ಸ್ವರ್ಗ ಖಾಲಿಯಾಗಿತ್ತು. ಹಿರಣ್ಯಕಶಿಪುವಿನ ಸಹೋದರ, ಹಿರಣ್ಯಾಕ್ಷ… ಯುದ್ಧಕ್ಕೆ ಮಾತ್ರ ಹಸಿದವನು."
+        te: "స్వర్గం ఖాళీగా ఉంది. హిరణ్యకశిపుడి సోదరుడు, హిరణ్యాక్షుడు… యుద్ధం కోసమే తహతహలాడేవాడు."
+        highlight: {hi: "हिरण्याक्ष", kn: "ಹಿರಣ್ಯಾಕ್ಷ", te: "హిరణ్యాక్షుడు"}
+
+  - id: S03
+    beat: setup
+    location: vibhavari_city
+    grade: day
+    shot: {type: top_down, camera: [crane_down_follow_dive, tilt_to_horizon]}   # bird's eye on the dive, then down to the city
+    action:
+      - hiranyaksha: {pose: stand, do: dive_in}
+    sfx: [splash_dive, underwater_rumble]
+    lines:
+      - speaker: narrator
+        source: "BhP 3.17.24–26"
+        hi: "समुद्र की गहराई में… वह पहुँचा वरुण देव की नगरी, विभावरी।"
+        kn: "ಸಮುದ್ರದ ಆಳದಲ್ಲಿ… ಅವನು ತಲುಪಿದ ವರುಣದೇವನ ನಗರಿ, ವಿಭಾವರಿ."
+        te: "సముద్రపు లోతుల్లో… అతను చేరుకున్నాడు వరుణదేవుని నగరం, విభావరి."
+        highlight: {hi: "विभावरी", kn: "ವಿಭಾವರಿ", te: "విభావరి"}
+
+  - id: S04
+    beat: conflict
+    location: vibhavari_city
+    grade: day
+    shot: {type: over_the_shoulder, camera: [ots_from_behind_hiranyaksha, snap_zoom]}   # his shoulder and mace in the foreground, Varuna beyond
+    action:
+      - hiranyaksha: {expression: smirk, pose: bow_mock}
+      - varuna: {pose: stand}
+    lines:
+      - speaker: hiranyaksha
+        style: mocking
+        source: "BhP 3.17.27–28"
+        hi: "वरुण देव! सुना है आप बड़े योद्धा हैं। आइए… मुझसे लड़िए!"
+        seed_hi: 11              # 5.8 s take; the default ran 9.2 s with long pauses (2026-12-13)
+        kn: "ವರುಣದೇವಾ! ನೀವು ಮಹಾ ಯೋಧರಂತೆ. ಬನ್ನಿ… ನನ್ನೊಡನೆ ಯುದ್ಧ ಮಾಡಿ!"
+        te: "వరుణదేవా! మీరు గొప్ప యోధులని విన్నాను. రండి… నాతో యుద్ధం చేయండి!"
+        highlight: {hi: "लड़िए", kn: "ಯುದ್ಧ", te: "యుద్ధం"}
+
+  - id: S05
+    beat: turn
+    location: vibhavari_city
+    grade: day
+    shot: {type: extreme_close_up, subject: varuna.eyes, lens: 100, camera: [slow_push_in]}   # the anger held in the eyes
+    action:
+      - varuna: {expression: anger_held, do: grip_then_ease}
+    staging: "Close on Varuna: his anger rises, then he masters it."
+    lines:
+      - speaker: narrator
+        style: hushed_intense
+        source: "BhP 3.17.29"
+        hi: "वरुण को क्रोध आया… पर उन्होंने उसे भीतर ही रोक लिया।"
+        kn: "ವರುಣದೇವರಿಗೆ ಕೋಪ ಬಂತು… ಆದರೆ ಅದನ್ನು ಒಳಗೇ ತಡೆದುಕೊಂಡರು."
+        te: "వరుణదేవుడికి కోపం వచ్చింది… కానీ ఆయన దాన్ని లోపలే అణచుకున్నారు."
+        highlight: {hi: "क्रोध", kn: "ಕೋಪ", te: "కోపం"}
+
+  - id: S06
+    beat: turn
+    location: vibhavari_city
+    grade: day
+    shot: {type: medium_close, subject: varuna, lens: 70, camera: [reverse_ots_from_behind_varuna, slow_push_in]}
+    action:
+      - varuna: {expression: calm, do: speak_gently}
+    lines:
+      - speaker: varuna
+        style: calm
+        source: "BhP 3.17.30–31"
+        hi: "मेरी लड़ने की उम्र अब नहीं रही। तुमसे बस भगवान विष्णु लड़ सकते हैं।"
+        kn: "ನನಗೀಗ ಯುದ್ಧದ ವಯಸ್ಸಿಲ್ಲ. ನಿನ್ನೊಡನೆ ಹೋರಾಡಬಲ್ಲವನು ಭಗವಾನ್ ವಿಷ್ಣು ಮಾತ್ರ."
+        seed_kn: 23              # 4.9 s take; the default ran 7.8 s (2026-12-13)
+        te: "ఇప్పుడు నాకు యుద్ధం చేసే వయసు లేదు. నీతో పోరాడగలవాడు భగవాన్ విష్ణువు ఒక్కడే."
+        highlight: {hi: "विष्णु", kn: "ವಿಷ್ಣು", te: "విష్ణువు"}
+
+  - id: S07
+    beat: rising
+    location: ocean_deep
+    grade: day
+    shot: {type: tracking, subject: hiranyaksha, lens: 35, camera: [truck_right, foreground_parallax, slight_dutch]}
+    action:
+      - hiranyaksha: {expression: anger, pose: stand, do: race}
+    sfx: [whoosh, underwater_rumble]
+    lines:
+      - speaker: narrator
+        style: urgent
+        source: "BhP 3.18.1"
+        hi: "नारद मुनि ने उसे बताया… भगवान रसातल में हैं।"
+        kn: "ನಾರದ ಮುನಿಗಳು ಅವನಿಗೆ ಹೇಳಿದರು… ಭಗವಂತ ರಸಾತಳದಲ್ಲಿದ್ದಾನೆ."
+        te: "నారద ముని అతనికి చెప్పారు… భగవంతుడు రసాతలంలో ఉన్నాడు."
+        highlight: {hi: "रसातल", kn: "ರಸಾತಳ", te: "రసాతలం"}
+
+  - id: S08
+    beat: reveal
+    location: ocean_deep
+    grade: divine
+    shot: {type: scale_reveal, subject: varaha, lens: 24, camera: [low_angle_behind_hiranyaksha, crane_up, slow_push_in]}   # tiny asura in the foreground, colossal Varaha rising
+    action:
+      - varaha: {pose: rise, prop: earth_globe_on_tusks, fx: [aura]}
+      - hiranyaksha: {pose: stand}
+    sfx: [low_boom_hit, gold_shimmer]
+    lines:
+      - speaker: narrator
+        style: awe
+        source: "BhP 3.18.2"
+        hi: "वहाँ था एक विशाल वराह… दाँतों की नोक पर पूरी पृथ्वी उठाए।"
+        kn: "ಅಲ್ಲಿತ್ತು ಒಂದು ಮಹಾ ವರಾಹ… ದಾಡೆಗಳ ತುದಿಯಲ್ಲಿ ಇಡೀ ಭೂಮಿಯನ್ನು ಎತ್ತಿಕೊಂಡು."
+        te: "అక్కడ ఉంది ఒక మహా వరాహం… కోరల చివర్లపై భూమి మొత్తాన్నీ ఎత్తి పట్టుకుని."
+        highlight: {hi: "वराह", kn: "ವರಾಹ", te: "వరాహం"}
+
+  - id: S09
+    beat: conflict
+    location: ocean_deep
+    grade: asura-court
+    shot: {type: close_up, subject: hiranyaksha, lens: 50, camera: [dutch_tilt, push_in]}   # tilted frame on the laugh
+    action:
+      - hiranyaksha: {expression: laugh, do: laugh_head_back}
+    lines:
+      - speaker: hiranyaksha
+        style: laugh
+        source: "BhP 3.18.2–3"
+        hi: "हा हा हा! पानी का एक जंगली पशु! यह धरती हमारी है… छोड़ इसे!"
+        kn: "ಹಹ್ಹಹ್ಹಾ! ನೀರಿನ ಒಂದು ಕಾಡುಪ್ರಾಣಿ! ಈ ಭೂಮಿ ನಮ್ಮದು… ಬಿಡು ಅದನ್ನು!"
+        te: "హహ్హహ్హా! నీటిలో తిరిగే ఒక అడవి జంతువు! ఈ భూమి మాది… దాన్ని వదిలేయ్!"
+        highlight: {hi: "पशु", kn: "ಕಾಡುಪ್ರಾಣಿ", te: "జంతువు"}
+
+  - id: S10
+    beat: climax
+    location: ocean_surface_earth
+    grade: divine
+    shot: {type: high_wide, lens: 28, camera: [slow_pull_out, rise]}   # the Earth floating on the water, seen from above
+    action:
+      - varaha: {do: set_earth_on_water, then: turn_to_asura}
+    sfx: [water_lap, gold_shimmer]
+    lines:
+      - speaker: narrator
+        style: warm
+        source: "BhP 3.18.8"
+        hi: "भगवान ने पृथ्वी को धीरे से जल पर रखा… और असुर की ओर मुड़े।"
+        kn: "ಭಗವಂತ ಭೂಮಿಯನ್ನು ಮೆಲ್ಲನೆ ನೀರಿನ ಮೇಲೆ ಇಟ್ಟ… ಮತ್ತು ಅಸುರನತ್ತ ತಿರುಗಿದ."
+        te: "భగవంతుడు భూమిని మెల్లగా నీటిపై ఉంచాడు… అసురుడి వైపు తిరిగాడు."
+        highlight: {hi: "मुड़े", kn: "ತಿರುಗಿದ", te: "తిరిగాడు"}
+
+  - id: S11
+    beat: quiet_end
+    location: vibhavari_city
+    grade: night
+    shot: {type: locked_wide, subject: varuna, lens: 50, camera: [hold]}   # still frame, Varuna small in it: the quiet end
+    action:
+      - varuna: {pose: stand, expression: calm}
+    staging: "Back in Vibhavari: Varuna alone, the water still. Hold on the quiet image, then the sign-off closes over it and the Ep 3 card appears."
+    signoff: true                 # Wonderframe frame closes over the last image (rule 6)
+    onscreen_text:
+      hi: ["भाग 3 जल्द…"]
+      kn: ["ಭಾಗ 3 ಶೀಘ್ರದಲ್ಲೇ…"]
+      te: ["భాగం 3 త్వరలో…"]
+    lines:
+      - speaker: narrator
+        style: calm
+        source: "BhP 3.17.31, 3.18.1"
+        hi: "सबको वराह याद रहते हैं… पर उस असुर को भगवान तक, वरुण देव ने भेजा था।"
+        kn: "ಎಲ್ಲರಿಗೂ ವರಾಹ ನೆನಪಿರುತ್ತಾನೆ… ಆದರೆ ಆ ಅಸುರನನ್ನು ಭಗವಂತನ ಬಳಿಗೆ ಕಳುಹಿಸಿದವರು, ವರುಣದೇವರು."
+        seed_kn: 59              # 7.6 s take; the default ran 10.6 s (2026-12-13)
+        te: "అందరికీ వరాహస్వామి గుర్తుంటాడు… కానీ ఆ అసురుడిని భగవంతుడి దగ్గరకు పంపింది, వరుణదేవుడు."
+        highlight: {hi: "वरुण देव", kn: "ವರುಣದೇವರು", te: "వరుణదేవుడు"}
+
+publish:
+  title:
+    hi: "बिना वार किए असुर को मौत तक भेजा! | वरुण देव और हिरण्याक्ष | भक्त प्रह्लाद भाग 2 #Shorts"
+    kn: "ಏಟೇ ಕೊಡದೆ ಅಸುರನನ್ನು ಸಾವಿನತ್ತ ಕಳುಹಿಸಿದರು! | ವರುಣದೇವ ಮತ್ತು ಹಿರಣ್ಯಾಕ್ಷ | ಭಕ್ತ ಪ್ರಹ್ಲಾದ ಭಾಗ 2 #Shorts"
+    te: "దెబ్బ వేయకుండానే అసురుడిని మృత్యువు వైపు పంపారు! | వరుణదేవుడు, హిరణ్యాక్షుడు | భక్త ప్రహ్లాద భాగం 2 #Shorts"
+  summary:
+    hi: "स्वर्ग के देवता युद्ध के भूखे हिरण्याक्ष से छिप गए। वह वरुण देव को ललकारने विभावरी पहुँचा, पर वरुण देव ने लड़ने के बजाय उसे उसी के पास भेज दिया जो उसे हरा सकता था: भगवान विष्णु, वराह अवतार में।"
+    kn: "ಯುದ್ಧಕ್ಕೆ ಹಸಿದ ಹಿರಣ್ಯಾಕ್ಷನಿಂದ ಸ್ವರ್ಗದ ದೇವತೆಗಳು ಅಡಗಿಕೊಂಡರು. ಅವನು ವರುಣದೇವರನ್ನು ಸವಾಲು ಹಾಕಲು ವಿಭಾವರಿಗೆ ಬಂದ; ವರುಣದೇವರು ಹೋರಾಡದೆ ಅವನನ್ನು ಸೋಲಿಸಬಲ್ಲವನ ಬಳಿಗೆ ಕಳುಹಿಸಿದರು: ವರಾಹ ಅವತಾರದ ಭಗವಾನ್ ವಿಷ್ಣು."
+    te: "యుద్ధానికి తహతహలాడే హిరణ్యాక్షుడికి భయపడి స్వర్గంలోని దేవతలు దాక్కున్నారు. వరుణదేవుడిని సవాలు చేయడానికి అతను విభావరికి వచ్చాడు; వరుణదేవుడు పోరాడకుండా అతన్ని ఓడించగలవాడి దగ్గరకు పంపారు: వరాహ అవతారంలో భగవాన్ విష్ణువు."
+  description_footer:
+    hi: "📖 स्रोत: श्रीमद्भागवत पुराण 3.17.20–31 (हिरण्याक्ष, वरुण की नगरी विभावरी); 3.18.1–8 (नारद, वराह भगवान, पृथ्वी जल पर); 3.13.18–19 (वराह अवतार)"
+    kn: "📖 ಮೂಲ: ಶ್ರೀಮದ್ಭಾಗವತ ಪುರಾಣ 3.17.20–31; 3.18.1–8; 3.13.18–19"
+    te: "📖 మూలం: శ్రీమద్భాగవత పురాణం 3.17.20–31 (హిరణ్యాక్షుడు, వరుణుని నగరం విభావరి); 3.18.1–8 (నారదుడు, వరాహ స్వామి, నీటిపై భూమి); 3.13.18–19 (వరాహ అవతారం)"
+  art_note:
+    hi: "चित्रण: भागवत में हिरण्याक्ष द्वारा पृथ्वी चुराने की बात नहीं है; पृथ्वी जल में डूबी थी। पृथ्वी को गोले के रूप में दिखाना कला का चुनाव है।"
+    kn: "ಚಿತ್ರಣ: ಹಿರಣ್ಯಾಕ್ಷ ಭೂಮಿಯನ್ನು ಕದ್ದನೆಂದು ಭಾಗವತ ಹೇಳುವುದಿಲ್ಲ; ಭೂಮಿ ನೀರಿನಲ್ಲಿ ಮುಳುಗಿತ್ತು. ಭೂಮಿಯನ್ನು ಗೋಳವಾಗಿ ತೋರಿಸಿರುವುದು ಕಲಾತ್ಮಕ ಆಯ್ಕೆ."
+    te: "చిత్రణ: హిరణ్యాక్షుడు భూమిని దొంగిలించాడని భాగవతం చెప్పదు; భూమి నీటిలో మునిగి ఉంది. భూమిని గోళంగా చూపించడం కళాత్మక ఎంపిక."
+  comment_prompt:
+    hi: "क्या आप जानते थे कि हिरण्याक्ष को भगवान के पास वरुण देव ने भेजा था? कमेंट में लिखें: जय वराह भगवान 🙏  भाग 3 के लिए सब्सक्राइब करें।"
+    kn: "ಹಿರಣ್ಯಾಕ್ಷನನ್ನು ಭಗವಂತನ ಬಳಿಗೆ ಕಳುಹಿಸಿದವರು ವರುಣದೇವರು ಎಂದು ನಿಮಗೆ ಗೊತ್ತಿತ್ತೇ? ಕಾಮೆಂಟ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ: ಜೈ ವರಾಹ ಭಗವಾನ್ 🙏  ಭಾಗ 3ಕ್ಕಾಗಿ ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡಿ."
+    te: "హిరణ్యాక్షుడిని భగవంతుడి దగ్గరకు పంపింది వరుణదేవుడే అని మీకు తెలుసా? కామెంట్‌లో రాయండి: జై వరాహ స్వామి 🙏  భాగం 3 కోసం సబ్‌స్క్రైబ్ చేయండి."
+  hashtags: "#Shorts #Varaha #Varuna #Hiranyaksha #BhaktPrahlad #Vishnu #वराह_अवतार"
+  tags: [varaha avatar, hiranyaksha, varaha hiranyaksha yudh, varun dev, bhakt prahlad, prahlad katha, vishnu avatar, dashavatar, bhagavata purana, hindu mythology, animated story, पौराणिक कथा, वराह अवतार, వరాహ అవతారం, హిరణ్యాక్షుడు, ವರಾಹ ಅವತಾರ, shorts]
+  thumbnail_text: {hi: "बिना वार… मौत तक भेजा!", kn: "ಏಟೇ ಇಲ್ಲದೆ… ಸಾವಿನತ್ತ!", te: "దెబ్బ లేకుండా… మృత్యువు వైపు!"}
+  thumbnail_scene: S08
+  made_for_kids: false
+  privacy: private

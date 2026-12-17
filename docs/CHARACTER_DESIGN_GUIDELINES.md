@@ -7,42 +7,60 @@ scene reuses the rig.** We never generate a character fresh per scene.
 
 ## 1. Channel visual identity
 
-**Recommended house style: "Mysore-painting flat 2D".** Flat, clean cut-out shapes with
-the palette and ornament language of classical Mysore painting (Karnataka): deep
-vermilion, emerald, indigo and lamp-black grounds, **gold-leaf ornament** (crowns,
-jewellery, borders, halos), soft gesso-like gradients on skin, a thin dark contour.
-Modern cinematic lighting goes on top: rim light, god-rays, glow, dust and ember
-particles, depth haze.
+**House style v2: "painted cel" (adopted by the user 2026-12-13).** A modern Indian 2D
+animated-film look: characters in bold, slightly sketchy hand-inked outlines with flat
+cel colour and crisp shadow shapes; backgrounds painted loosely in gouache with visible
+brush strokes, layered mist and light shafts. Muted indigo, slate-teal and moss in the
+world, so the warm saffron, gold and skin of the characters carry the frame. Cinematic
+light goes on top in the render (rim light per scene key, god-rays, dust, haze).
 
-Why this style:
+It was chosen after studying a reference Reel the user liked (createdbyvaibhav,
+"Krishna vs Kaliya", 2026). We take its **principles**, never its designs: no
+character, palette signature or composition is copied, and its frames are never used
+as model input or training data.
 
-- **Distinct.** The reference Shorts we studied use either rounded chibi/"bean" figures
-  (bright, toy-like, comedic) or a lantern-lit shadow-puppet look. A gold-on-jewel-tone
-  painted look stands apart from both on the Shorts feed.
-- **Rooted.** It comes from Karnataka's own classical tradition: a natural identity for
-  a channel prioritising Kannada, and equally readable to Hindi audiences, who know the
-  related Tanjore and Rajasthani miniature looks.
-- **Dignified.** Deities look like deities, not mascots. Fierce scenes (Narasimha) work
-  as well as tender ones (Sudama).
-- **Automatable.** Flat shapes with clean edges split cleanly into rig layers, take
-  procedural lighting well, and hide the limits of cut-out animation far better than
-  painterly realism does.
+Why it works for us:
 
-Alternatives considered: chibi/rounded 2D (cheap and popular, but saturated and too
-comic for fierce stories); shadow puppetry (beautiful, but it is a competitor's signature
-look and Karnataka's *togalu gombeyaata* would read as a copy); anime/semi-realistic
-(hardest to keep consistent, the most "AI-looking"); 3D (out of scope).
-**This is a user decision.** It's recorded as the recommendation until confirmed.
+- **Cinematic, not toy-like.** Reads as an animated film rather than a devotional
+  cartoon, while deities stay dignified (no chibi deities).
+- **Rig-friendly.** Characters are still flat cel shapes with clean ink edges, so they
+  split into cut-out parts exactly as v1 did. The painterly texture lives mostly in the
+  backgrounds, which aren't rigged.
+- **Local and licensed.** Generated with Z-Image-Turbo (Apache-2.0, 8-bit MLX build)
+  in ~70 s per image at 2.4 GB peak memory. FLUX.2-klein-4B was tried first and stays
+  a generic cartoon in this style (tests in `work/design/v2/`).
 
-### Style constants (apply to every asset)
+**v1 (Mysore-painting flat 2D)** was the 2026-12-12 style: flat shapes, Mysore palette,
+gold-leaf ornament. Bhakta Prahlada Ep 1 is published in it and stays as it is. Every
+v1 rig is kept under `v1/`; v2 rigs are new versions, never edits of v1.
+
+**Which version a render uses** (`studio/story.py: asset_dir`, since 2026-12-13): the
+version pinned in the story's cast (`rig: jaya/v1`) wins, then the story's `style:`
+(`mysore_flat` → v1, `painted_cel` → v2), then the newest folder on disk. So a published
+episode keeps rendering with its own art; a new v2 episode sets `style: painted_cel` and
+pins `rig: <id>/v2`. Backgrounds follow the same rule (style or newest).
+
+The v2 cast (all eight Prahlada-story characters) was rigged on 2026-12-13. Rig notes:
+- Jaya and Vijaya's generated staffs had trident prongs; they were erased to a plain
+  finial, and each staff is two rigid parts on a `staff` bone (pivot at the hand).
+- The chakra was drawn on a rod; it was erased, and Sudarshana is the procedural
+  spinning part above the raised fist (Vishnu, Narasimha).
+- Not rigged yet: arm gestures (Hiranyakashipu's raised fist, Kumara's blessing hand,
+  Narasimha's lower arms). `render_scene` skips a gesture when the bone is missing.
+- Narasimha has no mouth rig (he never speaks); blink only.
+
+### Style constants v2 (apply to every new asset)
 
 | Property | Value |
 |---|---|
-| Outline | 3 px at 1080 px wide, warm near-black `#1B0F0A`, uniform weight |
-| Shading | 1 flat base + 1 soft shade + 1 highlight per material; no photoreal texture |
+| Outline | hand-inked near-black, slightly sketchy, varied weight (heavier on the outer silhouette); backgrounds ink only the nearest objects |
+| Shading | characters: flat cel base + one crisp, cooler shadow shape (+ optional highlight); backgrounds: loose gouache with brush texture and paper grain; no photoreal texture anywhere |
 | Gold | `#D4A017` base, `#F6D365` highlight, `#8A5A00` shade, with optional sparkle sprite |
 | Skin | per character (below); never change between scenes |
-| Backgrounds | 3–5 parallax layers (sky, far, mid, near, foreground frame/foliage) |
+| Backgrounds | 3–5 parallax layers (sky, far, mid, near, foreground frame/foliage); stylised simplified shapes, mist between layers, muted indigo / slate-teal / moss world palette |
+| Proportions | Prahlada and child sages ≈ 4 heads, adults ≈ 7, deities ≈ 8; no chibi deities |
+| Rim light | added in the render from the scene's key light, not baked into the character art |
+| Generator | Z-Image-Turbo Q8: characters on plain light grey, `--steps 9`, prompts in `work/design/v2/cast/prompts_v2.json` |
 | Light | key light per scene + a colour grade preset (`dawn`, `day`, `dusk`, `night`, `divine`, `asura-court`) |
 | Frame | 1080×1920; keep faces and text inside the central 1080×1420 safe zone (Shorts UI covers the bottom ~350 px and the right edge) |
 

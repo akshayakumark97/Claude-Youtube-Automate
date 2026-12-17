@@ -47,7 +47,7 @@ Goal: `output/anim_prahlada_narasimha_hi.mp4`, then `_kn`, at 1080×1920/24 fps,
 | Step | Deliverable | Done when |
 |---|---|---|
 | 4.0 | ✅ Shaping fix: `libraqm` + skia | done: `make_short.py` now picks a correct bold face per Indic script (Kannada Sangam MN, Kohinoor Devanagari/Telugu, Tamil Sangam MN); verified on a real render |
-| 4.1 | ✅ Install Blender LTS, Rhubarb (arm64 build), `.venv-tts`, `.venv-mio`, `.venv-img`, `.venv-seg` | done; only Parler is waiting on your Hugging Face licence acceptance and login |
+| 4.1 | ✅ Install Blender LTS, Rhubarb (arm64 build), `.venv-mio`, `.venv-img`, `.venv-seg` | done. `.venv-tts` (Parler) and the FLUX.2-klein model were uninstalled 2026-12-13 as unused |
 | 4.2 ✅ | **Voice test** (2026-12-12: Indic-Mio `storyteller_female_warm` approved by user (first mislabelled "male"; measured 280 Hz); `king_deep` = same reference lowered 21 semitones, 116 Hz, plus the `giant` voice FX (studio/media.py; bass approved by user 2026-12-12: 56% of energy at 60–120 Hz); narrator re-voiced 2026-12-12 as `narrator_male_bold` (same reference −3 semitones, ~140 Hz adult male) because Prahlada had been falling back to the narrator voice; Prahlada now has his own `child_soft` (the approved 280 Hz voice); lexicon `assets/lexicon/hi.tsv`; Whisper round-trip QA) : 5 lines × (Parler Rohit/Divya, Suresh/Anu, Indic-Mio) | user/native speaker picks the narrator voice |
 | 4.3 ✅ | **Style test** (2026-12-12: designs approved; reads as clean devotional cartoon with gold ornament rather than true Mysore painting) : 3 concept frames in the house style (Mysore flat 2D) | user approves the look |
 | 4.4 ◐ | Rigs (2026-12-12: Prahlada + Hiranyakashipu built as mesh-warp puppets with cut-out arm parts, blink + 8 visemes; Narasimha designed, not rigged; 3/4 views and extra expressions not started) — originally:  Prahlada, Hiranyakashipu, Narasimha (front + 3/4, 8 expressions, 9 visemes, 6 poses) | model sheets approved |
@@ -92,14 +92,15 @@ Goal: `output/anim_prahlada_narasimha_hi.mp4`, then `_kn`, at 1080×1920/24 fps,
 
 ## Open questions for the user
 
-1. **Art style:** approve "Mysore-painting flat 2D", or pick another (see
-   `CHARACTER_DESIGN_GUIDELINES.md` §1).
+1. ~~**Art style**~~ **Decided 2026-12-13:** house style v2 "painted cel" (see
+   `CHARACTER_DESIGN_GUIDELINES.md` §1). Ep 1 stays in v1; the cast and backgrounds are
+   being redrawn as v2 for Ep 2 onwards.
 2. **Narrator:** TTS voice, or a human narrator recorded or cloned with consent?
 3. **Channel:** publish to the same channel as the current trailer-cut Shorts, or a new
    dedicated channel (recommended: mixed content confuses the algorithm and the
    audience)? A new channel means a new OAuth token, which you create yourself.
-4. **Languages:** one channel with both Hindi and Kannada uploads, or one channel per
-   language (recommended long-term: one per language)?
+4. **Languages:** decided 2026-12-13: every episode in Hindi, Kannada and Telugu, posted
+   one at a time on the same channel. Still open: one channel per language long-term?
 5. **Made for kids:** yes/no (legal designation, affects comments and ads).
 6. **Assets in git:** Git LFS, or a synced folder with a manifest?
 7. **Kannada reviewer:** who signs off Kannada scripts?

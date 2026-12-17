@@ -1,0 +1,127 @@
+{
+ "id": "hiranyakashipu",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.6,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. One head, two arms; mace in his right hand (not rigged).",
+ "bones": {
+  "root": {
+   "head": [
+    360,
+    1234
+   ],
+   "tail": [
+    360,
+    620
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    360,
+    620
+   ],
+   "tail": [
+    360,
+    305
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    360,
+    305
+   ],
+   "tail": [
+    360,
+    30
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 305,
+   "band": 16,
+   "x": [
+    255,
+    465
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 620,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     332,
+     194
+    ],
+    "rx": 15,
+    "ry": 7
+   },
+   {
+    "c": [
+     384,
+     194
+    ],
+    "rx": 15,
+    "ry": 7
+   }
+  ],
+  "lid_line": "#1c120c",
+  "mouth": {
+   "c": [
+    360,
+    252
+   ],
+   "w": 30,
+   "erase": [
+    [
+     346,
+     246
+    ],
+    [
+     376,
+     258
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     298,
+     212
+    ],
+    [
+     416,
+     248
+    ]
+   ],
+   "max_luma": 55
+  },
+  "lid_fill": [
+   [
+    332,
+    206
+   ],
+   [
+    384,
+    206
+   ]
+  ]
+ }
+}

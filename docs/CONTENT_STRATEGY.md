@@ -108,6 +108,33 @@ are legacy 2D studios (several stalling) and one funded studio.
     numbered series, and scripture citations, which invite discussion rather than
     disputes.
 
+## 3a. Storytelling rules (adopted by the user 2026-12-13, from Ep 2 on)
+
+Taken from a reference Reel the user shared (maya_effects, "Urmila's sleep": 80 s,
+vertical, 2.4M likes). We take its **storytelling, never its art**: its shadow-puppet
+theatre look and red-curtain ending are that creator's signature and stay off-limits.
+Ep 1 predates these rules and is not rewritten.
+
+1. **Hook = a paradox or hidden fact, not a summary.** The first line opens a question
+   only the ending answers ("For fourteen years, Lakshmana never slept").
+2. **Tell it through the less-known character.** Find the person behind the famous
+   moment (Urmila, not Lakshmana; Varuna, not Varaha) and frame the episode around them,
+   without inventing anything the source doesn't say.
+3. **Short lines, one idea each, with place or time signposts** ("In Svarga… In the
+   deep sea… In Vibhavari…"). Jumps in time and place are told, not shown.
+4. **A twist that pays off the hook.** The answer to the opening question lands late.
+5. **End on a quiet image that changes how you see the story**, not on the loud climax:
+   one line that reframes the episode, held on a still, calm shot. The cliffhanger card
+   comes after it.
+6. **The same sign-off ritual every episode** (ours must be our own design, tied to the
+   Wonderframe identity, never a curtain).
+7. **Captions:** 3–5 words a chunk, one key word per line highlighted in a second colour.
+8. **Post caption:** repeat the hook, ask a question for comments, cite the scripture
+   and label later tradition as tradition (already our rule).
+
+These sit on top of the beat table in §3.4: the hook/setup/conflict/climax/payoff timing
+still holds, but the payoff slot ends on the quiet reframe (rule 5) before the card.
+
 ## 4. Our positioning
 
 **"Scripture-true animated stories, in your language."**
@@ -119,7 +146,7 @@ are legacy 2D studios (several stalling) and one funded studio.
 - **Lesser-known and correctly sourced stories** next to the famous ones. Every
   description carries a `📖 Source:` line. On-screen, the source appears for 1 s on the
   end card.
-- **House look:** Mysore-painting-inspired flat 2D with cinematic light (proposal).
+- **House look:** v2 "painted cel" 2D animated-film style (adopted 2026-12-13; see `CHARACTER_DESIGN_GUIDELINES.md`). Ep 1 used v1 Mysore flat 2D.
 - **Series architecture:** *Bhakta Kathas* (devotees), *Dashavatara*, *Ramayana in
   N parts*, *Jyotirlinga* (12), *Navadurga* (9). Every episode stands alone and ends
   pointing to the next.

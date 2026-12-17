@@ -176,7 +176,7 @@ def main():
                     help="audio/caption-only change: reuse the rendered frames, redo mix + encode")
     args = ap.parse_args()
 
-    st = story_mod.load(args.story)
+    st = story_mod.for_lang(story_mod.load(args.story), args.lang)
     root = os.path.join(BASE, "work", "anim", st["id"], args.lang)
     print(run([PY, "-m", "studio.narrate", args.story, "--lang", args.lang]).splitlines()[-1])
     run([PY, "-m", "studio.timeline", args.story, "--lang", args.lang])

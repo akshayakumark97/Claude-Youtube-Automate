@@ -10,9 +10,9 @@ robotic voice.
 
 - **Format:** YouTube Shorts, 9:16, 1080×1920, 24 fps, 30–60 s, one self-contained
   story or one episode of a series.
-- **Languages:** Hindi and Kannada first; English, Telugu and Tamil later. Language is a
+- **Languages:** every episode in Hindi, Kannada and Telugu (decided 2026-12-13), posted one at a time; English and Tamil later. Language is a
   per-render parameter, not a fork of the pipeline.
-- **Identity:** a recognisable house style (proposed: Mysore-painting-inspired flat 2D,
+- **Identity:** a recognisable house style (adopted 2026-12-13: v2 "painted cel" 2D animated-film style,
   see `CHARACTER_DESIGN_GUIDELINES.md`), a consistent cast of rigged characters,
   storyteller narration, and **scripture citations in every description**.
 - **Quality over volume.** A few excellent Shorts a week beat daily filler. YouTube's

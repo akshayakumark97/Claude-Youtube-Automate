@@ -11,7 +11,7 @@ only what must never be re-derived or re-litigated.
 ## New direction (Dec 2026): animated Hindu mythology Shorts
 
 The project is evolving into a channel of **original 2D-animated Hindu mythology story
-Shorts** (Hindi + Kannada first; 30–60 s, 1080x1920). The cutter documented below
+Shorts** (every episode in Hindi, Kannada and Telugu, posted one at a time; 30–60 s, 1080x1920). The cutter documented below
 **stays and keeps working**; the animation pipeline is a sibling that reuses its
 mastering, caption, encode, thumbnail and upload pieces. Read before any animation work:
 

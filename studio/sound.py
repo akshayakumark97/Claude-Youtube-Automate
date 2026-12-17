@@ -208,10 +208,59 @@ def roar(sec=2.6, seed=11):
     return _norm(x * _env(len(t), 0.25, 0.9))
 
 
+def splash(sec=1.6, seed=12):
+    """A body plunging into water: a bright noise burst, then a bubbling tail."""
+    rng = np.random.default_rng(seed)
+    t = _t(sec)
+    n = rng.normal(0, 1, len(t))
+    hit = (n - _lowpass(n, 6)) * np.exp(-t / 0.12)
+    body = _lowpass(n, 18) * 3 * np.exp(-t / 0.45)
+    bub = np.zeros(len(t))
+    for _ in range(26):
+        at = rng.uniform(0.08, sec * 0.8)
+        f = rng.uniform(380, 1300)
+        d = _t(0.07)
+        _place(bub, np.sin(2 * np.pi * f * d * (1 + 2.5 * d)) * np.exp(-d / 0.022) * rng.uniform(0.2, 0.6), at)
+    return _norm((hit + body + bub) * _env(len(t), 0.003, 0.3))
+
+
+def underwater_rumble(sec=2.5, seed=13):
+    rng = np.random.default_rng(seed)
+    t = _t(sec)
+    x = _lowpass(rng.normal(0, 1, len(t)), 140) + 0.4 * np.sin(2 * np.pi * 41 * t)
+    return _norm(x * (0.7 + 0.3 * np.sin(2 * np.pi * 0.7 * t)) * _env(len(t), 0.5, 0.9))
+
+
+def water_lap(sec=2.4, seed=14):
+    rng = np.random.default_rng(seed)
+    t = _t(sec)
+    x = _lowpass(rng.normal(0, 1, len(t)), 30)
+    am = sum(np.clip(np.sin(2 * np.pi * (t - o) / 1.1), 0, 1) ** 3 for o in (0.0, 0.45))
+    return _norm(x * am * _env(len(t), 0.2, 0.6))
+
+
+def bow_creak(sec=1.5, seed=4):
+    """Bowstring under tension: a rough low tone rising in pitch and loudness."""
+    t = _t(sec)
+    f = 70 + 90 * (t / sec) ** 1.5
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sign(np.sin(ph)) * 0.3 + np.sin(2 * ph)
+    x *= (t / sec) ** 1.2 * (1 + 0.3 * np.random.default_rng(seed).normal(0, 1, len(t)))
+    return _norm(x)
+
+
+def bow_twang(sec=0.9):
+    t = _t(sec)
+    return _norm(sum(np.sin(2 * np.pi * 180 * k * t) * np.exp(-t * (6 + 3 * k)) / k
+                     for k in (1, 2, 3, 4.1)))
+
+
 SFX = {
     "low_boom_hit": impact, "impact_heavy": impact, "whoosh": whoosh,
     "gold_shimmer": shimmer, "stone_crack": stone_crack, "stone_crack_build": lambda: stone_crack(2.0),
     "fire_roar": fire, "elephant_trumpet": trumpet, "wind_fall": wind,
     "lion_roar_massive": roar, "temple_bell": bell, "distant_bell": bell,
-    "shankha_soft": shankha,
+    "shankha_soft": shankha, "splash_dive": splash, "underwater_rumble": underwater_rumble,
+    "water_lap": water_lap, "bow_creak": bow_creak, "bow_twang": bow_twang,
+    "arrow_whoosh": lambda: whoosh(0.5, seed=2),
 }

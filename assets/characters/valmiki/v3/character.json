@@ -1,0 +1,130 @@
+{
+ "id": "valmiki",
+ "version": 3,
+ "image": "base.png",
+ "height": 2.2,
+ "note": "Maharishi Valmiki, on-screen narrator: white hair and beard, white robes, manuscript in both hands. Z-Image-Turbo Q8, Ramayana style (user reference 2026-12-17); approved 2026-12-17. Long props cross the torso band: never rotate the torso.",
+ "bones": {
+  "root": {
+   "head": [
+    236,
+    1244
+   ],
+   "tail": [
+    236,
+    605
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    236,
+    605
+   ],
+   "tail": [
+    236,
+    300
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    236,
+    300
+   ],
+   "tail": [
+    236,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 300,
+   "band": 16,
+   "x": [
+    150,
+    325
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 605,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     207,
+     161
+    ],
+    "rx": 17,
+    "ry": 10
+   },
+   {
+    "c": [
+     264,
+     161
+    ],
+    "rx": 17,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    207,
+    177
+   ],
+   [
+    264,
+    177
+   ]
+  ],
+  "mouth": {
+   "c": [
+    232,
+    226
+   ],
+   "w": 30,
+   "erase": [
+    [
+     217,
+     219
+    ],
+    [
+     249,
+     234
+    ]
+   ],
+   "light": 170,
+   "reach": 6,
+   "style": "painted"
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     185,
+     200
+    ],
+    [
+     290,
+     240
+    ]
+   ],
+   "min_luma": 170
+  }
+ }
+}

@@ -27,3 +27,21 @@ Hiranyaksha/Hiranyakashipu: BhP 7.1.
 - New characters/voices needed: Jaya, Vijaya (adult guards), Kumara (child-sage), Vishnu
   (calm, warm, dignified; speaks only lines 8–9), Lakshmi (no lines). New backgrounds:
   Vaikuntha gates (exists: `vaikuntha_gates`), Diti's birth scene.
+
+## Telugu (added 2026-12-13: release in Hindi, Kannada and Telugu; native review pending)
+
+Translations of the approved Hindi lines; meaning unchanged.
+
+| # | Speaker | Telugu |
+|---|---|---|
+| 1 | Narrator | హిరణ్యకశిపుడు… ఒకప్పుడు సాక్షాత్తూ భగవాన్ విష్ణువు ద్వారపాలకుడు! |
+| 2 | Narrator | వైకుంఠం… భగవాన్ విష్ణువు ధామం. దాని ఏడవ ద్వారం వద్ద ఇద్దరు ద్వారపాలకులు కాపలా కాసేవారు… జయుడు, విజయుడు. |
+| 3 | Narrator | ఒక రోజు బ్రహ్మదేవుని నలుగురు కుమారులు, సనకాది కుమారులు, భగవంతుని దర్శనానికి వచ్చారు. జ్ఞానంలో అందరికంటే పెద్దవారు… కానీ ఐదేళ్ల బాలుల్లా కనిపించేవారు. |
+| 4 | Jaya | ఆగండి, బాలకులారా! ఇక్కడి నుంచి ముందుకు వెళ్ళలేరు. |
+| 5 | Kumara | భగవంతుని ధామంలో భేదభావమా? వెళ్ళండి… కామం, క్రోధం, లోభం ఉండే చోట జన్మించండి! |
+| 6 | Vijaya | శిక్ష మాకు సమ్మతమే… కానీ భగవంతుని స్మరణ మాత్రం ఎప్పటికీ విడిచిపోకూడదు. |
+| 7 | Narrator | అప్పుడే సాక్షాత్తూ భగవాన్ విష్ణువు, లక్ష్మీదేవితో కలిసి అక్కడికి వచ్చారు. |
+| 8 | Vishnu | నా సేవకుల అపరాధం, నా అపరాధమే. మీ శాపం సత్యమవుతుంది. |
+| 9 | Vishnu | భయపడకండి. శత్రువులుగా ఉన్నా మీరు నన్నే స్మరిస్తారు… త్వరగా తిరిగి వస్తారు. |
+| 10 | Narrator | అలా దితి గర్భం నుంచి ఇద్దరు భయంకరమైన అసురులు జన్మించారు… హిరణ్యాక్షుడు, హిరణ్యకశిపుడు. |
+| 11 | Narrator | కానీ ఒక సోదరుడి మరణం… మరొకడిని భగవంతుని అతిపెద్ద శత్రువుగా మారుస్తుంది. |

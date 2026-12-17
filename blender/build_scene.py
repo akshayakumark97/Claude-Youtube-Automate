@@ -28,11 +28,14 @@ def smoothstep(x):
     return x * x * (3 - 2 * x)
 
 
-def emission_material(name, image_path, tint=(1, 1, 1), blend="alpha"):
+def emission_material(name, image_path, tint=(1, 1, 1), blend="alpha", method="BLENDED"):
     """Flat emission of the image. blend="add" makes it additive light (glows, fire, rays).
-    A Value node named "opacity" multiplies alpha, so fades can be keyed per frame."""
+    A Value node named "opacity" multiplies alpha, so fades can be keyed per frame.
+    method="DITHERED" (puppet body and face layers) depth-tests instead of sorting: Eevee
+    sorts BLENDED objects by their centres, which on close, low cameras put a body on top of
+    its own blinks and mouths (found 2026-12-13, Ep 2). TAA samples smooth the dither."""
     mat = bpy.data.materials.new(name)
-    mat.surface_render_method = "BLENDED"
+    mat.surface_render_method = method
     mat.use_backface_culling = False
     nt = mat.node_tree
     nt.nodes.clear()
@@ -81,7 +84,8 @@ def key_opacity(ob, values):
         node.outputs[0].keyframe_insert("default_value", frame=f)
 
 
-def image_plane(name, image_path, w, h, tint=(1, 1, 1), origin=(0.5, 0.5), blend="alpha"):
+def image_plane(name, image_path, w, h, tint=(1, 1, 1), origin=(0.5, 0.5), blend="alpha",
+                method="BLENDED"):
     """Plane in the XZ plane facing -Y, w x h units, origin as a fraction of the image."""
     me = bpy.data.meshes.new(name)
     ox, oz = origin
@@ -91,7 +95,7 @@ def image_plane(name, image_path, w, h, tint=(1, 1, 1), origin=(0.5, 0.5), blend
     uv = me.uv_layers.new()
     for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
         uv.data[i].uv = c
-    me.materials.append(emission_material(name, image_path, tint, blend))
+    me.materials.append(emission_material(name, image_path, tint, blend, method))
     ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
     return ob
@@ -179,7 +183,7 @@ def build_puppet(ch, tint, n_frames):
     bm.to_mesh(me)
     bm.free()
     tex = os.path.join(rig_dir, rig.get("texture", rig["image"]))
-    me.materials.append(emission_material(ch["id"] + "_mat", tex, tint))
+    me.materials.append(emission_material(ch["id"] + "_mat", tex, tint, method="DITHERED"))
     body = bpy.data.objects.new(ch["id"] + "_body", me)
     bpy.context.scene.collection.objects.link(body)
     body.parent = arm
@@ -238,7 +242,7 @@ def build_puppet(ch, tint, n_frames):
         x0, y0, x1, y1 = o["box"]
         w, h = (x1 - x0) * k, (y1 - y0) * k
         ob = image_plane(f"{ch['id']}_{o['name']}", os.path.join(rig_dir, o["file"]),
-                         w, h, tint)
+                         w, h, tint, method="DITHERED")
         lx, lz = to_local((x0 + x1) / 2, (y0 + y1) / 2)
         world = holder.matrix_world @ Matrix.Translation((lx, -EPS_Y * o["z"], lz))
         ob.parent = arm
@@ -325,7 +329,9 @@ def main(scene_path):
         ob = image_plane(p["name"], p["image"], p["w"], p["h"], tuple(p.get("tint", (1, 1, 1))),
                          tuple(p.get("origin", (0.5, 0.5))), p.get("blend", "alpha"))
         ob.location = tuple(p["pos"])
-        key_transform(ob, p.get("track"), base_loc=tuple(p["pos"]))
+        base_rot = (math.radians(-90), 0, 0) if p.get("flat") else (0, 0, 0)   # flat: lies on the ground, top away
+        ob.rotation_euler = base_rot
+        key_transform(ob, p.get("track"), base_loc=tuple(p["pos"]), base_rot=base_rot)
         if "visible" in p:
             key_visibility(ob, p["visible"], n)
         if "opacity" in p:
@@ -342,7 +348,12 @@ def main(scene_path):
     cam = bpy.data.objects.new("cam", cam_data)
     scene.collection.objects.link(cam)
     scene.camera = cam
-    for f, (x, y, z, lens, tilt, roll) in enumerate(sc["camera"], start=1):
+    for f, row in enumerate(sc["camera"], start=1):
+        x, y, z, lens, tilt, roll = row[:6]
+        # optional 7th value: vertical lens shift (fraction of frame height). It moves the
+        # frame up or down with the camera still level, so verticals stay vertical.
+        cam_data.shift_y = row[6] if len(row) > 6 else 0.0
+        cam_data.keyframe_insert("shift_y", frame=f)
         cam.location = (x, y, z)
         cam.rotation_euler = (math.radians(90 + tilt), math.radians(roll), 0)
         cam.keyframe_insert("location", frame=f)
@@ -378,8 +389,9 @@ def main(scene_path):
             g = lambda key, d: tr[key][f - 1] if key in tr and f - 1 < len(tr[key]) else d
             m = g("s", 1.0)
             ob.scale = (k * m, k * m, k * m)
+            sh = row[6] if len(row) > 6 else 0.0       # follow the lens shift
             ob.location = ((g("cx", layer.get("cx", 0.5)) - 0.5) * vw0 * k,
-                           (0.5 - g("cy", layer.get("cy", 0.5))) * vh0 * k, -depth)
+                           (0.5 - g("cy", layer.get("cy", 0.5)) + sh) * vh0 * k, -depth)
             ob.rotation_euler = (math.radians(-90), 0, math.radians(g("rot", 0.0)))
             ob.keyframe_insert("scale", frame=f)
             ob.keyframe_insert("location", frame=f)

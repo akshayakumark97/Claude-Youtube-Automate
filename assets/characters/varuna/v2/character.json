@@ -1,0 +1,129 @@
+{
+ "id": "varuna",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.25,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606, second try (the first wore East-Asian robes); approved by user 2026-12-13. Holds the pasha (noose) in his left hand. White moustache: the mouth patch refills light pixels from skin and the front layer restores the moustache (min_luma).",
+ "bones": {
+  "root": {
+   "head": [
+    290,
+    1240
+   ],
+   "tail": [
+    290,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    290,
+    600
+   ],
+   "tail": [
+    300,
+    300
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    300,
+    300
+   ],
+   "tail": [
+    300,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 300,
+   "band": 16,
+   "x": [
+    215,
+    385
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     273,
+     207
+    ],
+    "rx": 16,
+    "ry": 6
+   },
+   {
+    "c": [
+     330,
+     207
+    ],
+    "rx": 16,
+    "ry": 6
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    273,
+    218
+   ],
+   [
+    330,
+    218
+   ]
+  ],
+  "mouth": {
+   "c": [
+    301,
+    261
+   ],
+   "w": 28,
+   "erase": [
+    [
+     282,
+     251
+    ],
+    [
+     320,
+     271
+    ]
+   ],
+   "light": 200,
+   "reach": 6
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     250,
+     240
+    ],
+    [
+     353,
+     262
+    ]
+   ],
+   "min_luma": 205
+  }
+ }
+}

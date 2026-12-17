@@ -1,0 +1,114 @@
+{
+ "id": "lakshmana",
+ "version": 3,
+ "image": "base.png",
+ "height": 2.25,
+ "note": "Lakshmana in forest exile: green and ochre cloth, bow, quiver, sword. Z-Image-Turbo Q8, Ramayana style (user reference 2026-12-17); approved 2026-12-17. Long props cross the torso band: never rotate the torso.",
+ "bones": {
+  "root": {
+   "head": [
+    280,
+    1275
+   ],
+   "tail": [
+    280,
+    630
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    280,
+    630
+   ],
+   "tail": [
+    280,
+    325
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    280,
+    325
+   ],
+   "tail": [
+    280,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 325,
+   "band": 16,
+   "x": [
+    205,
+    355
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 630,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     256,
+     224
+    ],
+    "rx": 16,
+    "ry": 10
+   },
+   {
+    "c": [
+     301,
+     224
+    ],
+    "rx": 16,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    256,
+    240
+   ],
+   [
+    301,
+    240
+   ]
+  ],
+  "mouth": {
+   "c": [
+    280,
+    268
+   ],
+   "w": 34,
+   "erase": [
+    [
+     262,
+     261
+    ],
+    [
+     298,
+     276
+    ]
+   ],
+   "style": "painted"
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  }
+ }
+}
