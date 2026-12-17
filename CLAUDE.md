@@ -22,6 +22,9 @@ mastering, caption, encode, thumbnail and upload pieces. Read before any animati
 - `docs/ANIMATION_PIPELINE.md`: architecture (Blender LTS headless cut-out rigs,
   audio-first timing) · `docs/TOOLING_AND_INSTALLATION.md`: licences, install plan
 - `docs/CHARACTER_DESIGN_GUIDELINES.md`: house style, rig format, iconography
+- `docs/PRODUCTION_RULES.md`: **the user's standing working rules** (script gate, one design
+  per item, eye-level camera, limited-animation action, physics check, QA, one heavy job at a
+  time, no media in git, publishing defaults). Read it before any production work.
 
 **Script gate (user rule, 2026-12-12):** never start production (voices, art, recipe, render) until the user has approved the episode's story beats *and* every line of dialogue and narration. Big stories are split into a numbered series of small, detailed episodes (one event per episode, told with its specifics), not squeezed into one 60 s summary.
 
