@@ -1,0 +1,130 @@
+{
+ "id": "hanuman_ascetic",
+ "version": 3,
+ "image": "base.png",
+ "height": 2.15,
+ "note": "Hanuman disguised as a human bhikshu (Valmiki, Kishkindha 3): saffron robes, staff in left hand, right hand raised. Z-Image-Turbo Q8, Ramayana style (user reference 2026-12-17); approved 2026-12-17. Long props cross the torso band: never rotate the torso.",
+ "bones": {
+  "root": {
+   "head": [
+    254,
+    1217
+   ],
+   "tail": [
+    254,
+    590
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    254,
+    590
+   ],
+   "tail": [
+    254,
+    265
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    254,
+    265
+   ],
+   "tail": [
+    254,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 265,
+   "band": 16,
+   "x": [
+    170,
+    335
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 590,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     227,
+     143
+    ],
+    "rx": 17,
+    "ry": 10
+   },
+   {
+    "c": [
+     281,
+     143
+    ],
+    "rx": 17,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    227,
+    159
+   ],
+   [
+    281,
+    159
+   ]
+  ],
+  "mouth": {
+   "c": [
+    256,
+    193
+   ],
+   "w": 32,
+   "erase": [
+    [
+     240,
+     186
+    ],
+    [
+     272,
+     201
+    ]
+   ],
+   "dark": 70,
+   "reach": 7,
+   "style": "painted"
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     212,
+     172
+    ],
+    [
+     302,
+     206
+    ]
+   ],
+   "max_luma": 60
+  }
+ }
+}

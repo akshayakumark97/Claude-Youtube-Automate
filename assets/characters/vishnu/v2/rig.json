@@ -1,0 +1,265 @@
+{
+ "id": "vishnu",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.4,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Four arms: chakra (upper right), shankha (upper left), gada (lower right), open hand (lower left). Drawn chakra-on-a-rod erased; Sudarshana is a procedural spinning part above the raised fist.",
+ "bones": {
+  "root": {
+   "head": [
+    354,
+    1192
+   ],
+   "tail": [
+    354,
+    610
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    354,
+    610
+   ],
+   "tail": [
+    354,
+    300
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    354,
+    300
+   ],
+   "tail": [
+    354,
+    20
+   ],
+   "parent": "torso"
+  },
+  "chakra": {
+   "head": [
+    108,
+    140
+   ],
+   "tail": [
+    108,
+    58
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 300,
+   "band": 16,
+   "x": [
+    235,
+    480
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 610,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     323,
+     212
+    ],
+    "rx": 16,
+    "ry": 9
+   },
+   {
+    "c": [
+     385,
+     212
+    ],
+    "rx": 16,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#1a2740",
+  "mouth": {
+   "c": [
+    355,
+    258
+   ],
+   "w": 34,
+   "erase": [
+    [
+     329,
+     245
+    ],
+    [
+     381,
+     271
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "lid_fill": [
+   [
+    323,
+    226
+   ],
+   [
+    385,
+    226
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "chakra",
+   "bone": "chakra",
+   "z": -3,
+   "procedural": "sudarshana",
+   "c": [
+    108,
+    140
+   ],
+   "r": 82,
+   "erase": {
+    "circle": [
+     108,
+     140,
+     1
+    ],
+    "keep_box": []
+   }
+  }
+ ],
+ "size": [
+  653,
+  1203
+ ],
+ "texture_scale": 3.0,
+ "texture": "body_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    303.667,
+    199.667,
+    404.333,
+    224.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    327.0,
+    236.333,
+    383.0,
+    279.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    327.0,
+    236.333,
+    383.0,
+    279.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    327.0,
+    236.333,
+    383.0,
+    279.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    327.0,
+    236.333,
+    383.0,
+    279.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    327.0,
+    236.333,
+    383.0,
+    279.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    327.0,
+    236.333,
+    383.0,
+    279.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    327.0,
+    236.333,
+    383.0,
+    279.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    327.0,
+    236.333,
+    383.0,
+    279.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "part_chakra",
+   "file": "overlays/part_chakra.png",
+   "box": [
+    26.0,
+    58.0,
+    190.0,
+    222.0
+   ],
+   "z": -3,
+   "bone": "chakra",
+   "always": true
+  }
+ ]
+}

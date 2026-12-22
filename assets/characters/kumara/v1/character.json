@@ -1,0 +1,120 @@
+{
+ "id": "kumara",
+ "version": 1,
+ "image": "base.png",
+ "height": 1.0,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (concept seed 101). Saffron cloth is a depiction choice (the text: unclothed). One rig, used for all four Kumaras.",
+ "bones": {
+  "root": {
+   "head": [
+    330,
+    1230
+   ],
+   "tail": [
+    330,
+    640
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    330,
+    640
+   ],
+   "tail": [
+    330,
+    345
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    330,
+    345
+   ],
+   "tail": [
+    330,
+    20
+   ],
+   "parent": "torso"
+  },
+  "arm_r": {
+   "head": [
+    235,
+    440
+   ],
+   "tail": [
+    70,
+    390
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 345,
+   "band": 16,
+   "x": [
+    215,
+    445
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 640,
+   "band": 120
+  },
+  "arm_r": {
+   "type": "capsule",
+   "r": 40,
+   "band": 14,
+   "extend": 40
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     283,
+     240
+    ],
+    "rx": 20,
+    "ry": 13
+   },
+   {
+    "c": [
+     378,
+     240
+    ],
+    "rx": 20,
+    "ry": 13
+   }
+  ],
+  "lid_line": "#2a1710",
+  "mouth": {
+   "c": [
+    331,
+    300
+   ],
+   "w": 40,
+   "erase": [
+    [
+     312,
+     293
+    ],
+    [
+     350,
+     308
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#3b1f14",
+   "inside": "#6b2324",
+   "tongue": "#c8504a",
+   "teeth": "#fbf4ea"
+  }
+ }
+}

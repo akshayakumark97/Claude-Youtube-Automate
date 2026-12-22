@@ -1,0 +1,245 @@
+{
+ "id": "hiranyakashipu",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.6,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. One head, two arms; mace in his right hand (not rigged).",
+ "bones": {
+  "root": {
+   "head": [
+    360,
+    1234
+   ],
+   "tail": [
+    360,
+    620
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    360,
+    620
+   ],
+   "tail": [
+    360,
+    305
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    360,
+    305
+   ],
+   "tail": [
+    360,
+    30
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 305,
+   "band": 16,
+   "x": [
+    255,
+    465
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 620,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     332,
+     194
+    ],
+    "rx": 15,
+    "ry": 7
+   },
+   {
+    "c": [
+     384,
+     194
+    ],
+    "rx": 15,
+    "ry": 7
+   }
+  ],
+  "lid_line": "#1c120c",
+  "mouth": {
+   "c": [
+    360,
+    252
+   ],
+   "w": 30,
+   "erase": [
+    [
+     346,
+     246
+    ],
+    [
+     376,
+     258
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     298,
+     212
+    ],
+    [
+     416,
+     248
+    ]
+   ],
+   "max_luma": 55
+  },
+  "lid_fill": [
+   [
+    332,
+    206
+   ],
+   [
+    384,
+    206
+   ]
+  ]
+ },
+ "size": [
+  680,
+  1245
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    313.667,
+    183.667,
+    402.333,
+    204.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    340.667,
+    232.667,
+    379.333,
+    271.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    340.667,
+    232.667,
+    379.333,
+    271.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    340.667,
+    232.667,
+    379.333,
+    271.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    340.667,
+    232.667,
+    379.333,
+    271.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    340.667,
+    232.667,
+    379.333,
+    271.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    340.667,
+    232.667,
+    379.333,
+    271.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    340.667,
+    232.667,
+    379.333,
+    271.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    340.667,
+    232.667,
+    379.333,
+    271.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "front_moustache",
+   "file": "overlays/front_moustache.png",
+   "box": [
+    298.0,
+    212.0,
+    416.0,
+    248.0
+   ],
+   "z": 2
+  }
+ ]
+}

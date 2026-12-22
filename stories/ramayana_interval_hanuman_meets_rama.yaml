@@ -1,0 +1,115 @@
+# Story spec: Ramayana interval scene, Hanuman meets Rama and Lakshmana.
+# Schema: docs/ANIMATION_PIPELINE.md, section "Story spec".
+# Status: SCRIPT APPROVED by user 2026-12-17, with line 1, all three languages together
+# (stories/drafts/ramayana_interval_hanuman_meets_rama.md). Line wording is final: do not edit.
+# Voices: round 1 set, approved by user 2026-12-17. Scenes below carry lines only so far:
+# no rigs or backgrounds exist yet for Rama, Lakshmana or Hanuman.
+
+id: ramayana_interval_hanuman_meets_rama
+title:
+  en: "Ramayana: When Hanuman Met Rama"
+  hi: "रामायण: जब हनुमान राम से मिले"
+  kn: "ರಾಮಾಯಣ: ಹನುಮಂತ ರಾಮನನ್ನು ಭೇಟಿಯಾದಾಗ"
+  te: "రామాయణం: హనుమంతుడు రాముడిని కలిసినప్పుడు"
+series: {name: "Ramayana", episode: interval}
+sources:
+  - "Valmiki Ramayana, Kishkindha Kanda 1-2 (Pampa; Sugriva sees the brothers and sends Hanuman)"
+  - "Valmiki Ramayana, Kishkindha Kanda 3 (Hanuman as a bhikshu; his speech; Rama's praise of it to Lakshmana)"
+  - "Valmiki Ramayana, Kishkindha Kanda 4 (Hanuman takes his own form)"
+tradition_notes:
+  - "Valmiki, not the Ramcharitmanas: Hanuman does not fall at Rama's feet at this meeting."
+  - "Line wording is newly written; its content follows Kishkindha 3. Exact verse numbers to be checked against the Gita Press text before the description is written."
+  - "Depiction choice: the disguise dissolving into golden particles."
+target_seconds: {hi: 30, kn: 40, te: 29}   # speech + ~3 s reveal; user kept Kannada at natural pace 2026-12-17
+fps: 24
+size: [1080, 1920]
+style: ramayana_epic          # user's reference sheet 2026-12-17 (assets v3)
+languages: [hi, kn, te]
+kn_review: pending
+te_review: pending
+camera_style: eye_level      # user 2026-12-17: normal eye-level cinematic framing, no low/high angles
+onscreen_text:               # the closing card after the cut to black
+  hi: ["मध्यांतर"]
+  kn: ["ವಿರಾಮ"]
+  te: ["విరామం"]
+
+cast:
+  narrator: {voice: ramayana_narrator, fx: down4}      # ~110 Hz after fx; shown on screen as Valmiki (rig valmiki/v3, recipe key="narrator")
+  valmiki: {rig: valmiki/v3, voice: null}
+  rama: {rig: rama/v3, voice: rama_warm, fx: down2_soft}              # ~126 Hz, not bassy
+  hanuman: {voice: hanuman_ascetic}                     # the speaker: ascetic disguise, rig hanuman_ascetic/v3 (recipe key="hanuman"); ~151 Hz
+  hanuman_ascetic: {rig: hanuman_ascetic/v3, voice: null}
+  hanuman_true: {rig: hanuman/v3, voice: hanuman_true}  # true form; ~138 Hz; no lines in this scene
+  lakshmana: {rig: lakshmana/v3, voice: lakshmana_young}               # ~172 Hz; no lines in this scene
+
+music:
+  - {cue: soft_flute_resolve, from: S01, to: S04, gain_db: -22}
+  - {cue: divine_choir_shankha, from: S05, to: S05, gain_db: -18}
+
+scenes:
+  - id: S01
+    beat: setup
+    location: rishyamuka
+    shot: {type: medium, subject: valmiki, lens: 50, camera: [slow_push_in], then: {type: wide, lens: 35}}
+    staging: "Maharishi Valmiki, palm-leaf manuscript in hand, begins the telling; cut to the brothers walking up Rishyamuka."
+    lines:
+      - speaker: narrator
+        style: calm
+        source: "Kishkindha Kanda 1-2"
+        hi: "सीता की खोज में भटकते राम और लक्ष्मण… ऋष्यमूक पर्वत आ पहुँचे।"
+        kn: "ಸೀತೆಯನ್ನು ಹುಡುಕುತ್ತಾ ಅಲೆಯುತ್ತಿದ್ದ ರಾಮ-ಲಕ್ಷ್ಮಣರು… ಋಷ್ಯಮೂಕ ಪರ್ವತಕ್ಕೆ ಬಂದು ತಲುಪಿದರು."
+        te: "సీతను వెతుకుతూ తిరుగుతున్న రామలక్ష్మణులు… ఋష్యమూక పర్వతానికి చేరుకున్నారు."
+        highlight: {hi: "ऋष्यमूक", kn: "ಋಷ್ಯಮೂಕ", te: "ఋష్యమూక"}
+
+  - id: S02
+    beat: meeting
+    location: rishyamuka
+    shot: {type: medium_wide, subject: hanuman, lens: 40, camera: [slow_push_in]}
+    staging: "The ascetic approaches, staff in hand, right hand raised in greeting."
+    lines:
+      - speaker: hanuman
+        style: calm
+        source: "Kishkindha Kanda 3"
+        seed_kn: 23            # seed 7 babbled in Kannada (2026-12-17 seed search)
+        hi: "हे वीरो! आप कौन हैं? आपमें राजाओं का तेज भी है… और तपस्वियों का धैर्य भी।"
+        kn: "ವೀರರೇ! ನೀವು ಯಾರು? ನಿಮ್ಮಲ್ಲಿ ರಾಜರ ತೇಜಸ್ಸೂ ಇದೆ… ತಪಸ್ವಿಗಳ ಸಂಯಮವೂ ಇದೆ."
+        te: "వీరులారా! మీరెవరు? మీలో రాజుల తేజస్సూ ఉంది… తపస్వుల నిగ్రహమూ ఉంది."
+        highlight: {hi: "वीरो", kn: "ವೀರರೇ", te: "వీరులారా"}
+
+  - id: S03
+    beat: introduction
+    location: rishyamuka
+    shot: {type: medium_close, subject: hanuman, lens: 70, camera: [hold]}
+    staging: "He bows his head slightly."
+    lines:
+      - speaker: hanuman
+        style: calm
+        source: "Kishkindha Kanda 3"
+        seed_hi: 37            # word-perfect take; seed 7 slipped ("चाहती")
+        hi: "मैं सुग्रीव का मंत्री, पवनपुत्र हनुमान हूँ। मेरे स्वामी आपसे मित्रता चाहते हैं।"
+        kn: "ನಾನು ಸುಗ್ರೀವನ ಮಂತ್ರಿ, ವಾಯುಪುತ್ರ ಹನುಮಂತ. ನನ್ನ ಒಡೆಯರು ನಿಮ್ಮ ಸ್ನೇಹ ಬಯಸುತ್ತಾರೆ."
+        te: "నేను సుగ్రీవుని మంత్రిని, వాయుపుత్రుడు హనుమంతుడిని. మా ప్రభువు మీ స్నేహం కోరుతున్నారు."
+        highlight: {hi: "हनुमान", kn: "ಹನುಮಂತ", te: "హనుమంతుడిని"}
+
+  - id: S04
+    beat: recognition
+    location: rishyamuka
+    shot: {type: two_shot, subject: rama, lens: 85, camera: [slow_push_in]}
+    staging: "Rama glances at Lakshmana with approval."
+    lines:
+      - speaker: rama
+        style: calm
+        source: "Kishkindha Kanda 3"
+        seed_hi: 11            # ~113 Hz, keeps Rama >=3 st below Hanuman in Hindi
+        hi: "लक्ष्मण… अद्भुत है इसकी वाणी! एक भी शब्द में दोष नहीं… जैसे वेदों का ज्ञाता बोल रहा हो।"
+        kn: "ಲಕ್ಷ್ಮಣ… ಎಂಥ ಅದ್ಭುತ ಮಾತು! ಒಂದೇ ಒಂದು ಪದದಲ್ಲೂ ದೋಷವಿಲ್ಲ… ವೇದಗಳನ್ನು ಅರಿತವನೇ ಮಾತನಾಡುತ್ತಿರುವಂತಿದೆ."
+        te: "లక్ష్మణా… ఎంత అద్భుతమైన మాట! ఒక్క పదంలోనూ దోషం లేదు… వేదాలు తెలిసినవాడే మాట్లాడుతున్నట్టుంది."
+        highlight: {hi: "दोष", kn: "ದೋಷವಿಲ್ಲ", te: "దోషం"}
+
+  - id: S05
+    beat: reveal
+    location: rishyamuka
+    shot: {type: close_up_then_medium, subject: hanuman_true, lens: 100, camera: [slow_push_in]}
+    hold: 3.4                  # silent reveal length (timeline: `hold` on a scene without lines)
+    staging: "Close on Hanuman's calm face; the disguise dissolves into golden particles; eye-level reveal of his true form; cut to black, then the Interval card. No dialogue."
+    lines: []

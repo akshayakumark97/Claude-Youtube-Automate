@@ -1,0 +1,94 @@
+{
+ "id": "varaha",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.4,
+ "note": "Pixel coordinates in base.png. House style v2, Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. A colossal divine boar (BhP 3.13), side view facing left, nothing on the tusks: the Earth is a separate globe prop placed in the recipe. Never speaks, so no mouth overlays. The head is a capsule weight around the neck-to-snout bone.",
+ "bones": {
+  "root": {
+   "head": [
+    560,
+    700
+   ],
+   "tail": [
+    560,
+    360
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    560,
+    360
+   ],
+   "tail": [
+    380,
+    300
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    380,
+    300
+   ],
+   "tail": [
+    140,
+    175
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "capsule",
+   "r": 120,
+   "band": 50,
+   "extend": 130
+  },
+  "torso": {
+   "type": "above",
+   "y": 560,
+   "band": 110
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     286,
+     151
+    ],
+    "rx": 17,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    286,
+    167
+   ]
+  ],
+  "mouth": null
+ },
+ "size": [
+  998,
+  728
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    265.667,
+    137.667,
+    306.333,
+    164.333
+   ],
+   "z": 1
+  }
+ ]
+}

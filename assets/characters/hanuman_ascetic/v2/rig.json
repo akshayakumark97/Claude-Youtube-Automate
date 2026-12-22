@@ -1,0 +1,247 @@
+{
+ "id": "hanuman_ascetic",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.15,
+ "note": "Hanuman disguised as a bhikshu (Valmiki, Kishkindha 3): saffron dhoti and shawl, hands joined in namaste. Z-Image-Turbo Q8 seed 606, first try; approved by user 2026-12-17. Dark moustache and beard: dark pixels near the mouth are refilled from skin and the front layer restores them.",
+ "bones": {
+  "root": {
+   "head": [
+    234,
+    1232
+   ],
+   "tail": [
+    234,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    234,
+    600
+   ],
+   "tail": [
+    234,
+    285
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    234,
+    285
+   ],
+   "tail": [
+    234,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 285,
+   "band": 16,
+   "x": [
+    150,
+    320
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     198,
+     156
+    ],
+    "rx": 19,
+    "ry": 14
+   },
+   {
+    "c": [
+     270,
+     156
+    ],
+    "rx": 19,
+    "ry": 14
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    198,
+    178
+   ],
+   [
+    270,
+    178
+   ]
+  ],
+  "mouth": {
+   "c": [
+    235,
+    226
+   ],
+   "w": 36,
+   "erase": [
+    [
+     214,
+     215
+    ],
+    [
+     257,
+     238
+    ]
+   ],
+   "dark": 70,
+   "reach": 7
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     180,
+     198
+    ],
+    [
+     292,
+     240
+    ]
+   ],
+   "max_luma": 60
+  }
+ },
+ "size": [
+  475,
+  1247
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    175.667,
+    138.667,
+    292.333,
+    173.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    212.0,
+    203.333,
+    259.0,
+    248.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    212.0,
+    203.333,
+    259.0,
+    248.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    212.0,
+    203.333,
+    259.0,
+    248.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    212.0,
+    203.333,
+    259.0,
+    248.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    212.0,
+    203.333,
+    259.0,
+    248.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    212.0,
+    203.333,
+    259.0,
+    248.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    212.0,
+    203.333,
+    259.0,
+    248.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    212.0,
+    203.333,
+    259.0,
+    248.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "front_moustache",
+   "file": "overlays/front_moustache.png",
+   "box": [
+    180.0,
+    198.0,
+    292.0,
+    240.0
+   ],
+   "z": 2
+  }
+ ]
+}

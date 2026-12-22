@@ -1,0 +1,154 @@
+{
+ "id": "narasimha",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.8,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Four arms branch at the shoulders (fixes the v1 flaw). Never speaks: no mouth rig. The drawn chakra-on-a-rod was erased; Sudarshana is a procedural spinning part above the raised right fist.",
+ "bones": {
+  "root": {
+   "head": [
+    391,
+    1190
+   ],
+   "tail": [
+    391,
+    630
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    391,
+    630
+   ],
+   "tail": [
+    391,
+    380
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    391,
+    380
+   ],
+   "tail": [
+    391,
+    30
+   ],
+   "parent": "torso"
+  },
+  "chakra": {
+   "head": [
+    120,
+    175
+   ],
+   "tail": [
+    120,
+    87
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 380,
+   "band": 18,
+   "x": [
+    195,
+    585
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 630,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     350,
+     219
+    ],
+    "rx": 13,
+    "ry": 8
+   },
+   {
+    "c": [
+     432,
+     219
+    ],
+    "rx": 13,
+    "ry": 8
+   }
+  ],
+  "lid_line": "#2a1608",
+  "lid_fill": [
+   [
+    350,
+    232
+   ],
+   [
+    432,
+    232
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "chakra",
+   "bone": "chakra",
+   "z": -3,
+   "procedural": "sudarshana",
+   "c": [
+    120,
+    175
+   ],
+   "r": 80,
+   "erase": {
+    "circle": [
+     120,
+     175,
+     1
+    ],
+    "keep_box": []
+   }
+  }
+ ],
+ "size": [
+  732,
+  1201
+ ],
+ "texture_scale": 3.0,
+ "texture": "body_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    333.667,
+    207.667,
+    448.333,
+    230.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "part_chakra",
+   "file": "overlays/part_chakra.png",
+   "box": [
+    40.0,
+    95.0,
+    200.0,
+    255.0
+   ],
+   "z": -3,
+   "bone": "chakra",
+   "always": true
+  }
+ ]
+}

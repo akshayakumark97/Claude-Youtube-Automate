@@ -8,6 +8,33 @@ Three scripts do all the work: `scripts/fetch_source.py`, `scripts/make_short.py
 `README.md` is the full human-facing reference for flags and internals. This file is
 only what must never be re-derived or re-litigated.
 
+## New direction (Dec 2026): animated Hindu mythology Shorts
+
+The project is evolving into a channel of **original 2D-animated Hindu mythology story
+Shorts** (every episode in Hindi, Kannada and Telugu, posted one at a time; 30–60 s, 1080x1920). The cutter documented below
+**stays and keeps working**; the animation pipeline is a sibling that reuses its
+mastering, caption, encode, thumbnail and upload pieces. Read before any animation work:
+
+- `docs/PROJECT_VISION.md`: what and why · `docs/DEVELOPMENT_ROADMAP.md`: phase status,
+  open questions
+- `docs/CONTENT_STRATEGY.md`: research, the 30–60 s formula, policy risks
+- `docs/STORY_LIBRARY.md`: sources and version notes · `stories/<id>.yaml`: render specs
+- `docs/ANIMATION_PIPELINE.md`: architecture (Blender LTS headless cut-out rigs,
+  audio-first timing) · `docs/TOOLING_AND_INSTALLATION.md`: licences, install plan
+- `docs/CHARACTER_DESIGN_GUIDELINES.md`: house style, rig format, iconography
+- `docs/PRODUCTION_RULES.md`: **the user's standing working rules** (script gate, one design
+  per item, eye-level camera, limited-animation action, physics check, QA, one heavy job at a
+  time, no media in git, publishing defaults). Read it before any production work.
+
+**Script gate (user rule, 2026-12-12):** never start production (voices, art, recipe, render) until the user has approved the episode's story beats *and* every line of dialogue and narration. Big stories are split into a numbered series of small, detailed episodes (one event per episode, told with its specifics), not squeezed into one 60 s summary.
+
+Non-negotiables for animated work: cite the scripture source in every description and
+label later tradition as tradition; never invent religious facts; characters are frozen
+rigs, never regenerated per scene; **no non-commercial (NC) licensed model or asset in
+a published video**; deities depicted with dignity, violence only in silhouette. For
+animated Shorts, captions come from our own script text (Whisper is used only for
+timing), so Indic captions are allowed there, but only with shaping working.
+
 ## Golden rules
 
 1. Never hand-roll ffmpeg, re-probe geometry, or rebuild transcription. The pipeline
@@ -35,6 +62,10 @@ only what must never be re-derived or re-litigated.
 - "Silence removal" here means removing dialogue-free stretches. `silencedetect` is
   useless on this material because trailers carry continuous music.
 - The source must have an audio track or the script exits.
+- Phone footage is often stored landscape with a rotation flag. `probe` reports the
+  **display** size (ffmpeg auto-rotates every decode), so geometry, burned-sub detection
+  and framing all work on the upright picture. Before 2026-12-12 rotated sources crashed
+  burned-sub detection with `IndexError`.
 - Whisper misreads names, brands, coined words and numbers. Verify anything load-bearing
   against the source and correct it with `--fix`.
 - `work/` is created on demand. `thumbnails/` is not touched by any script — generated
@@ -128,11 +159,17 @@ stretches removed, then fitted to exactly `--duration`.
   full bleed. Fills the frame, cuts the sides hard on landscape sources.
 
 **Captions have no CJK, Cyrillic, Arabic or Indic glyphs in the Latin faces**, and a
-missing glyph renders as a hollow tofu box with no warning. `pick_font` switches to
-Arial Unicode automatically for non-Latin text and logs which face it used — check that
-line whenever the transcript language is not English. Verified: Arial Unicode.ttf has real
-glyph coverage (not tofu) for Devanagari (Hindi), Tamil, Telugu and Kannada, so a
-Whisper transcript in any of those scripts captions correctly without a font change. Stroke
+missing glyph renders as a hollow tofu box with no warning. `pick_font` picks a face per
+script and logs which one it used — check that line whenever the text is not English.
+**Indic text needs complex-script shaping** (conjuncts, pre-base vowel signs, Kannada
+ottakshara): that requires Pillow with `libraqm` (installed 2026-12-12 via Homebrew;
+`pick_font` exits rather than render Indic text without it) **and** a face whose tables
+drive the shaping. Arial Unicode has the glyphs but renders Kannada and Telugu broken even
+with raqm, so each Indic script has its own bold system face (`INDIC_SCRIPTS`): Kohinoor
+Devanagari, Kannada Sangam MN, Tamil Sangam MN, Kohinoor Telugu, plus Sangam MN faces for
+Bengali, Gurmukhi, Gujarati, Odia and Malayalam. All of these carry Latin and digits for
+mixed captions. Noto Sans Kannada does not, so don't use it. Other non-Latin text still
+falls back to Arial Unicode. Stroke
 width, line gap and side margin all scale from the font size and output width, so the
 480x720 look is preserved at 1080x1920.
 

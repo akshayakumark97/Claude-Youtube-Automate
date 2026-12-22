@@ -10,6 +10,13 @@ one command.
 A 2:10 source becomes a 1:00 vertical Short in **~8 seconds**, captions burned
 in, audio mastered to YouTube's loudness target, uploaded as private.
 
+> **In progress: animated mythology Shorts.** The project is growing a second
+> pipeline that produces original 2D-animated Hindu mythology story Shorts (Hindi and
+> Kannada). It is designed but not yet built. Start at
+> [docs/PROJECT_VISION.md](docs/PROJECT_VISION.md) and
+> [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md). Everything in this README
+> still describes the working long-video → Short cutter.
+
 ---
 
 ## Contents
@@ -476,6 +483,22 @@ ffmpeg -hide_banner -filters | awk '$2=="drawtext"||$2=="subtitles"||$2=="ass"'
 Captions therefore go through Pillow → PNG → `overlay`. Rebuilding ffmpeg
 with `--enable-libass` would allow the conventional route, but the PNG path
 works and gives full styling control.
+
+**Indic captions need libraqm and a per-script font.** Without `libraqm`, Pillow
+draws Hindi, Kannada, Telugu and Tamil unshaped (vowel signs in the wrong place,
+broken conjuncts), so the script refuses to render Indic text until
+`brew install libraqm` is done. Even with shaping, Arial Unicode renders Kannada
+and Telugu wrong, so captions and thumbnail text use a bold face per script:
+Kohinoor Devanagari, Kannada Sangam MN, Tamil Sangam MN and Kohinoor Telugu.
+Check with:
+
+```bash
+.venv/bin/python3 -c "from PIL import features; print(features.check('raqm'))"
+```
+
+**Rotated phone footage is handled.** A clip stored landscape with a rotation
+flag is probed at its upright display size, so it frames and detects subtitles
+correctly.
 
 **Shorts must be vertical or square.** YouTube will not classify a landscape
 video as a Short regardless of duration. `720x480` is landscape; `480x720` is

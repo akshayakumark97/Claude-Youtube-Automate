@@ -1,0 +1,219 @@
+{
+ "id": "vijaya",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.05,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606, mirrored so the staff is in his left hand; approved by user 2026-12-13. Two-armed with a golden staff (depiction choice, as Jaya). Trident prongs erased to a plain finial. Staff is two rigid parts on the `staff` bone.",
+ "bones": {
+  "root": {
+   "head": [
+    232,
+    1243
+   ],
+   "tail": [
+    232,
+    580
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    232,
+    580
+   ],
+   "tail": [
+    232,
+    280
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    232,
+    280
+   ],
+   "tail": [
+    232,
+    20
+   ],
+   "parent": "torso"
+  },
+  "staff": {
+   "head": [
+    450,
+    515
+   ],
+   "tail": [
+    458,
+    20
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 280,
+   "band": 16,
+   "x": [
+    140,
+    330
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 580,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     206,
+     186
+    ],
+    "rx": 15,
+    "ry": 7
+   },
+   {
+    "c": [
+     259,
+     186
+    ],
+    "rx": 15,
+    "ry": 7
+   }
+  ],
+  "lid_line": "#14100e",
+  "mouth": {
+   "c": [
+    231,
+    241
+   ],
+   "w": 28,
+   "erase": [
+    [
+     209,
+     234
+    ],
+    [
+     253,
+     248
+    ]
+   ],
+   "dark": 45
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     196,
+     214
+    ],
+    [
+     268,
+     236
+    ]
+   ],
+   "max_luma": 55
+  },
+  "lid_fill": [
+   [
+    206,
+    198
+   ],
+   [
+    259,
+    198
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "staff_top",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     425,
+     3
+    ],
+    [
+     485,
+     3
+    ],
+    [
+     500,
+     150
+    ],
+    [
+     500,
+     252
+    ],
+    [
+     468,
+     256
+    ],
+    [
+     467,
+     470
+    ],
+    [
+     433,
+     470
+    ],
+    [
+     433,
+     256
+    ],
+    [
+     410,
+     252
+    ],
+    [
+     410,
+     150
+    ]
+   ]
+  },
+  {
+   "name": "staff_bot",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     428,
+     562
+    ],
+    [
+     461,
+     562
+    ],
+    [
+     449,
+     1185
+    ],
+    [
+     447,
+     1252
+    ],
+    [
+     419,
+     1252
+    ],
+    [
+     417,
+     1185
+    ]
+   ]
+  }
+ ]
+}

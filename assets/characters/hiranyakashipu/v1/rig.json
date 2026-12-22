@@ -1,0 +1,381 @@
+{
+ "id": "hiranyakashipu",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.6,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (concept seed 101). Mace arm is not rigged.",
+ "bones": {
+  "root": {
+   "head": [
+    300,
+    1280
+   ],
+   "tail": [
+    300,
+    620
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    300,
+    620
+   ],
+   "tail": [
+    300,
+    300
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    300,
+    300
+   ],
+   "tail": [
+    300,
+    30
+   ],
+   "parent": "torso"
+  },
+  "arm_l": {
+   "head": [
+    505,
+    432
+   ],
+   "tail": [
+    532,
+    572
+   ],
+   "parent": "torso"
+  },
+  "fore_l": {
+   "head": [
+    532,
+    572
+   ],
+   "tail": [
+    536,
+    800
+   ],
+   "parent": "arm_l"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 300,
+   "band": 16,
+   "x": [
+    178,
+    422
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 620,
+   "band": 140
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     268,
+     206
+    ],
+    "rx": 17,
+    "ry": 9
+   },
+   {
+    "c": [
+     325,
+     206
+    ],
+    "rx": 17,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#1c120c",
+  "mouth": {
+   "c": [
+    298,
+    264
+   ],
+   "w": 40,
+   "erase": [
+    [
+     282,
+     258
+    ],
+    [
+     316,
+     276
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     222,
+     226
+    ],
+    [
+     378,
+     262
+    ]
+   ],
+   "max_luma": 70
+  },
+  "lid_fill": [
+   [
+    268,
+    221
+   ],
+   [
+    325,
+    221
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "arm_l",
+   "bone": "arm_l",
+   "z": -2,
+   "poly": [
+    [
+     449,
+     436
+    ],
+    [
+     560,
+     428
+    ],
+    [
+     568,
+     470
+    ],
+    [
+     580,
+     540
+    ],
+    [
+     586,
+     585
+    ],
+    [
+     480,
+     588
+    ],
+    [
+     466,
+     548
+    ],
+    [
+     455,
+     500
+    ]
+   ],
+   "stub": {
+    "box": [
+     [
+      466,
+      392
+     ],
+     [
+      556,
+      444
+     ]
+    ],
+    "sample": [
+     505,
+     475
+    ]
+   }
+  },
+  {
+   "name": "fore_l",
+   "bone": "fore_l",
+   "z": -1,
+   "poly": [
+    [
+     474,
+     560
+    ],
+    [
+     592,
+     556
+    ],
+    [
+     594,
+     700
+    ],
+    [
+     588,
+     812
+    ],
+    [
+     484,
+     812
+    ],
+    [
+     480,
+     700
+    ]
+   ]
+  }
+ ],
+ "size": [
+  593,
+  1292
+ ],
+ "texture_scale": 3.0,
+ "texture": "body_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    247.667,
+    193.667,
+    345.333,
+    218.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    272.667,
+    238.667,
+    323.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    272.667,
+    238.667,
+    323.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    272.667,
+    238.667,
+    323.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    272.667,
+    238.667,
+    323.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    272.667,
+    238.667,
+    323.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    272.667,
+    238.667,
+    323.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    272.667,
+    238.667,
+    323.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    272.667,
+    238.667,
+    323.333,
+    289.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "front_moustache",
+   "file": "overlays/front_moustache.png",
+   "box": [
+    222.0,
+    226.0,
+    378.0,
+    262.0
+   ],
+   "z": 2
+  },
+  {
+   "name": "part_arm_l",
+   "file": "overlays/part_arm_l.png",
+   "box": [
+    449.0,
+    392.0,
+    586.333,
+    588.333
+   ],
+   "z": -2,
+   "bone": "arm_l",
+   "always": true
+  },
+  {
+   "name": "part_fore_l",
+   "file": "overlays/part_fore_l.png",
+   "box": [
+    474.0,
+    556.333,
+    592.667,
+    812.333
+   ],
+   "z": -1,
+   "bone": "fore_l",
+   "always": true
+  }
+ ]
+}

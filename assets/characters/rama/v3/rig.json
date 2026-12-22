@@ -1,0 +1,221 @@
+{
+ "id": "rama",
+ "version": 3,
+ "image": "base.png",
+ "height": 2.3,
+ "note": "Rama in forest exile (Valmiki): saffron forest cloth, matted topknot, no crown or armour; bow upright in left hand, quiver. Z-Image-Turbo Q8, Ramayana style (user reference 2026-12-17); approved 2026-12-17. Long props cross the torso band: never rotate the torso.",
+ "bones": {
+  "root": {
+   "head": [
+    235,
+    1249
+   ],
+   "tail": [
+    235,
+    620
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    235,
+    620
+   ],
+   "tail": [
+    235,
+    290
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    235,
+    290
+   ],
+   "tail": [
+    235,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 290,
+   "band": 16,
+   "x": [
+    160,
+    310
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 620,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     207,
+     191
+    ],
+    "rx": 17,
+    "ry": 10
+   },
+   {
+    "c": [
+     257,
+     191
+    ],
+    "rx": 17,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    207,
+    207
+   ],
+   [
+    257,
+    207
+   ]
+  ],
+  "mouth": {
+   "c": [
+    233,
+    235
+   ],
+   "w": 44,
+   "erase": [
+    [
+     212,
+     227
+    ],
+    [
+     255,
+     244
+    ]
+   ],
+   "style": "painted"
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  }
+ },
+ "size": [
+  537,
+  1289
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    186.667,
+    177.667,
+    277.333,
+    204.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    209.0,
+    224.0,
+    258.0,
+    256.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    209.0,
+    224.0,
+    258.0,
+    256.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    209.0,
+    224.0,
+    258.0,
+    256.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    209.0,
+    224.0,
+    258.0,
+    256.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    209.0,
+    224.0,
+    258.0,
+    256.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    209.0,
+    224.0,
+    258.0,
+    256.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    209.0,
+    224.0,
+    258.0,
+    256.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    209.0,
+    224.0,
+    258.0,
+    256.333
+   ],
+   "z": 1
+  }
+ ]
+}

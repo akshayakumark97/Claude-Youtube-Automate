@@ -1,0 +1,367 @@
+{
+ "id": "jaya",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.05,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Two-armed with a golden staff: a depiction choice (BhP 3.15.27: four-armed, maces). The generated trident prongs were erased to a plain finial. Staff is two rigid parts on the `staff` bone (pivot at the hand).",
+ "bones": {
+  "root": {
+   "head": [
+    280,
+    1245
+   ],
+   "tail": [
+    280,
+    580
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    280,
+    580
+   ],
+   "tail": [
+    280,
+    290
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    280,
+    290
+   ],
+   "tail": [
+    280,
+    20
+   ],
+   "parent": "torso"
+  },
+  "staff": {
+   "head": [
+    70,
+    530
+   ],
+   "tail": [
+    66,
+    20
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 290,
+   "band": 16,
+   "x": [
+    180,
+    380
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 580,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     251,
+     199
+    ],
+    "rx": 16,
+    "ry": 8
+   },
+   {
+    "c": [
+     309,
+     199
+    ],
+    "rx": 16,
+    "ry": 8
+   }
+  ],
+  "lid_line": "#14100e",
+  "mouth": {
+   "c": [
+    280,
+    250
+   ],
+   "w": 30,
+   "erase": [
+    [
+     254,
+     242
+    ],
+    [
+     306,
+     260
+    ]
+   ],
+   "dark": 70
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     244,
+     228
+    ],
+    [
+     316,
+     252
+    ]
+   ],
+   "max_luma": 55
+  },
+  "lid_fill": [
+   [
+    251,
+    211
+   ],
+   [
+    309,
+    211
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "staff_top",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     33,
+     3
+    ],
+    [
+     97,
+     3
+    ],
+    [
+     110,
+     150
+    ],
+    [
+     110,
+     252
+    ],
+    [
+     84,
+     256
+    ],
+    [
+     84,
+     472
+    ],
+    [
+     52,
+     472
+    ],
+    [
+     52,
+     256
+    ],
+    [
+     20,
+     252
+    ],
+    [
+     20,
+     150
+    ]
+   ]
+  },
+  {
+   "name": "staff_bot",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     58,
+     588
+    ],
+    [
+     83,
+     588
+    ],
+    [
+     93,
+     1190
+    ],
+    [
+     92,
+     1215
+    ],
+    [
+     88,
+     1252
+    ],
+    [
+     62,
+     1252
+    ],
+    [
+     58,
+     1190
+    ]
+   ]
+  }
+ ],
+ "size": [
+  510,
+  1256
+ ],
+ "texture_scale": 3.0,
+ "texture": "body_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    231.667,
+    187.667,
+    328.333,
+    210.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    252.0,
+    230.667,
+    308.0,
+    269.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    252.0,
+    230.667,
+    308.0,
+    269.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    252.0,
+    230.667,
+    308.0,
+    269.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    252.0,
+    230.667,
+    308.0,
+    269.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    252.0,
+    230.667,
+    308.0,
+    269.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    252.0,
+    230.667,
+    308.0,
+    269.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    252.0,
+    230.667,
+    308.0,
+    269.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    252.0,
+    230.667,
+    308.0,
+    269.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "front_moustache",
+   "file": "overlays/front_moustache.png",
+   "box": [
+    244.0,
+    228.0,
+    316.0,
+    252.0
+   ],
+   "z": 2
+  },
+  {
+   "name": "part_staff_top",
+   "file": "overlays/part_staff_top.png",
+   "box": [
+    28.667,
+    20.667,
+    102.333,
+    472.333
+   ],
+   "z": -1,
+   "bone": "staff",
+   "always": true
+  },
+  {
+   "name": "part_staff_bot",
+   "file": "overlays/part_staff_bot.png",
+   "box": [
+    58.0,
+    588.0,
+    93.0,
+    1240.333
+   ],
+   "z": -1,
+   "bone": "staff",
+   "always": true
+  }
+ ]
+}

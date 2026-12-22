@@ -83,6 +83,7 @@ def upload_video(
     category_id="22",
     publish_at=None,
     thumbnail=None,
+    language=None,
 ):
     credentials = authenticate()
 
@@ -113,6 +114,12 @@ def upload_video(
 
     if tags:
         request_body["snippet"]["tags"] = tags
+
+    # Video language + title/description language. Studio's upload defaults do
+    # not apply to API uploads, and YouTube uses these to pick the audience.
+    if language:
+        request_body["snippet"]["defaultLanguage"] = language
+        request_body["snippet"]["defaultAudioLanguage"] = language
 
     media = MediaFileUpload(
         filename,
@@ -324,6 +331,12 @@ if __name__ == "__main__":
     )
 
     parser.add_argument(
+        "--language",
+        help="BCP-47 code of the spoken and written language (hi, kn, te, en): sets "
+             "the video language and the title/description language",
+    )
+
+    parser.add_argument(
         "--cleanup",
         default="",
         help=(
@@ -392,6 +405,7 @@ if __name__ == "__main__":
             args.category,
             args.publish_at,
             args.thumbnail,
+            args.language,
         )
 
         # Never clean up unless YouTube actually accepted the video.

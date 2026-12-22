@@ -1,0 +1,221 @@
+{
+ "id": "hanuman",
+ "version": 3,
+ "image": "base.png",
+ "height": 2.4,
+ "note": "Hanuman true form: golden fur, crown, gada carried on the right shoulder (design A, seed 707), tail. Gada sits beside the head: keep head and torso still. Z-Image-Turbo Q8, Ramayana style (user reference 2026-12-17); approved 2026-12-17. Long props cross the torso band: never rotate the torso.",
+ "bones": {
+  "root": {
+   "head": [
+    316,
+    1234
+   ],
+   "tail": [
+    316,
+    600
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    316,
+    600
+   ],
+   "tail": [
+    316,
+    320
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    316,
+    320
+   ],
+   "tail": [
+    316,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 320,
+   "band": 16,
+   "x": [
+    240,
+    400
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 600,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     289,
+     205
+    ],
+    "rx": 18,
+    "ry": 10
+   },
+   {
+    "c": [
+     340,
+     205
+    ],
+    "rx": 18,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    289,
+    221
+   ],
+   [
+    340,
+    221
+   ]
+  ],
+  "mouth": {
+   "c": [
+    315,
+    266
+   ],
+   "w": 58,
+   "erase": [
+    [
+     287,
+     258
+    ],
+    [
+     345,
+     276
+    ]
+   ],
+   "style": "painted"
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  }
+ },
+ "size": [
+  581,
+  1274
+ ],
+ "texture_scale": 3.0,
+ "texture": "base_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    267.667,
+    191.667,
+    361.333,
+    218.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    284.0,
+    255.0,
+    348.0,
+    291.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    284.0,
+    255.0,
+    348.0,
+    291.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    284.0,
+    255.0,
+    348.0,
+    291.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    284.0,
+    255.0,
+    348.0,
+    291.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    284.0,
+    255.0,
+    348.0,
+    291.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    284.0,
+    255.0,
+    348.0,
+    291.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    284.0,
+    255.0,
+    348.0,
+    291.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    284.0,
+    255.0,
+    348.0,
+    291.0
+   ],
+   "z": 1
+  }
+ ]
+}

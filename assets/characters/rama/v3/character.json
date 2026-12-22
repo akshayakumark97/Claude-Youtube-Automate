@@ -1,0 +1,114 @@
+{
+ "id": "rama",
+ "version": 3,
+ "image": "base.png",
+ "height": 2.3,
+ "note": "Rama in forest exile (Valmiki): saffron forest cloth, matted topknot, no crown or armour; bow upright in left hand, quiver. Z-Image-Turbo Q8, Ramayana style (user reference 2026-12-17); approved 2026-12-17. Long props cross the torso band: never rotate the torso.",
+ "bones": {
+  "root": {
+   "head": [
+    235,
+    1249
+   ],
+   "tail": [
+    235,
+    620
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    235,
+    620
+   ],
+   "tail": [
+    235,
+    290
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    235,
+    290
+   ],
+   "tail": [
+    235,
+    10
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 290,
+   "band": 16,
+   "x": [
+    160,
+    310
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 620,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     207,
+     191
+    ],
+    "rx": 17,
+    "ry": 10
+   },
+   {
+    "c": [
+     257,
+     191
+    ],
+    "rx": 17,
+    "ry": 10
+   }
+  ],
+  "lid_line": "#14100e",
+  "lid_fill": [
+   [
+    207,
+    207
+   ],
+   [
+    257,
+    207
+   ]
+  ],
+  "mouth": {
+   "c": [
+    233,
+    235
+   ],
+   "w": 44,
+   "erase": [
+    [
+     212,
+     227
+    ],
+    [
+     255,
+     244
+    ]
+   ],
+   "style": "painted"
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  }
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "id": "vishnu",
+ "version": 2,
+ "image": "base.png",
+ "height": 2.4,
+ "note": "Pixel coordinates in base.png. House style v2 (painted cel), Z-Image-Turbo Q8 seed 606; approved by user 2026-12-13. Four arms: chakra (upper right), shankha (upper left), gada (lower right), open hand (lower left). Drawn chakra-on-a-rod erased; Sudarshana is a procedural spinning part above the raised fist.",
+ "bones": {
+  "root": {
+   "head": [
+    354,
+    1192
+   ],
+   "tail": [
+    354,
+    610
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    354,
+    610
+   ],
+   "tail": [
+    354,
+    300
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    354,
+    300
+   ],
+   "tail": [
+    354,
+    20
+   ],
+   "parent": "torso"
+  },
+  "chakra": {
+   "head": [
+    108,
+    140
+   ],
+   "tail": [
+    108,
+    58
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 300,
+   "band": 16,
+   "x": [
+    235,
+    480
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 610,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     323,
+     212
+    ],
+    "rx": 16,
+    "ry": 9
+   },
+   {
+    "c": [
+     385,
+     212
+    ],
+    "rx": 16,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#1a2740",
+  "mouth": {
+   "c": [
+    355,
+    258
+   ],
+   "w": 34,
+   "erase": [
+    [
+     329,
+     245
+    ],
+    [
+     381,
+     271
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "lid_fill": [
+   [
+    323,
+    226
+   ],
+   [
+    385,
+    226
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "chakra",
+   "bone": "chakra",
+   "z": -3,
+   "procedural": "sudarshana",
+   "c": [
+    108,
+    140
+   ],
+   "r": 82,
+   "erase": {
+    "circle": [
+     108,
+     140,
+     1
+    ],
+    "keep_box": []
+   }
+  }
+ ]
+}

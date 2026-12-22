@@ -1,0 +1,330 @@
+{
+ "id": "jaya",
+ "version": 1,
+ "image": "base.png",
+ "height": 2.05,
+ "note": "Pixel coordinates in base.png. Approved by user 2026-12-12 (concept seed 101). Two-armed with a golden staff: a depiction choice (BhP 3.15.27: four-armed, maces). Staff is two rigid cut-out parts on the `staff` bone (pivot at the hand), since 2026-12-12 (mesh-warp tore it).",
+ "bones": {
+  "root": {
+   "head": [
+    247,
+    1265
+   ],
+   "tail": [
+    247,
+    640
+   ],
+   "parent": null
+  },
+  "torso": {
+   "head": [
+    247,
+    640
+   ],
+   "tail": [
+    247,
+    345
+   ],
+   "parent": "root"
+  },
+  "head": {
+   "head": [
+    247,
+    345
+   ],
+   "tail": [
+    247,
+    20
+   ],
+   "parent": "torso"
+  },
+  "staff": {
+   "head": [
+    49,
+    597
+   ],
+   "tail": [
+    46,
+    40
+   ],
+   "parent": "torso"
+  }
+ },
+ "weights": {
+  "head": {
+   "type": "above",
+   "y": 345,
+   "band": 16,
+   "x": [
+    165,
+    330
+   ],
+   "xband": 22
+  },
+  "torso": {
+   "type": "above",
+   "y": 640,
+   "band": 120
+  }
+ },
+ "face": {
+  "eyes": [
+   {
+    "c": [
+     216,
+     232
+    ],
+    "rx": 17,
+    "ry": 9
+   },
+   {
+    "c": [
+     280,
+     232
+    ],
+    "rx": 17,
+    "ry": 9
+   }
+  ],
+  "lid_line": "#14100e",
+  "mouth": {
+   "c": [
+    249,
+    288
+   ],
+   "w": 36,
+   "erase": [
+    [
+     232,
+     281
+    ],
+    [
+     266,
+     296
+    ]
+   ]
+  },
+  "mouth_palette": {
+   "line": "#1c120c",
+   "inside": "#4a1414",
+   "tongue": "#a8403a",
+   "teeth": "#f4ead8"
+  },
+  "front": {
+   "name": "moustache",
+   "box": [
+    [
+     208,
+     264
+    ],
+    [
+     292,
+     290
+    ]
+   ],
+   "max_luma": 55
+  },
+  "lid_fill": [
+   [
+    216,
+    247
+   ],
+   [
+    280,
+    247
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "staff_top",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     30,
+     50
+    ],
+    [
+     64,
+     50
+    ],
+    [
+     66,
+     556
+    ],
+    [
+     32,
+     556
+    ]
+   ]
+  },
+  {
+   "name": "staff_bot",
+   "bone": "staff",
+   "z": -1,
+   "poly": [
+    [
+     33,
+     638
+    ],
+    [
+     67,
+     638
+    ],
+    [
+     70,
+     1276
+    ],
+    [
+     36,
+     1276
+    ]
+   ]
+  }
+ ],
+ "size": [
+  460,
+  1280
+ ],
+ "texture_scale": 3.0,
+ "texture": "body_hd.png",
+ "overlays": [
+  {
+   "name": "blink",
+   "file": "overlays/blink.png",
+   "box": [
+    195.667,
+    219.667,
+    300.333,
+    244.333
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_A",
+   "file": "overlays/mouth_A.png",
+   "box": [
+    226.333,
+    265.333,
+    271.667,
+    310.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_B",
+   "file": "overlays/mouth_B.png",
+   "box": [
+    226.333,
+    265.333,
+    271.667,
+    310.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_C",
+   "file": "overlays/mouth_C.png",
+   "box": [
+    226.333,
+    265.333,
+    271.667,
+    310.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_D",
+   "file": "overlays/mouth_D.png",
+   "box": [
+    226.333,
+    265.333,
+    271.667,
+    310.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_E",
+   "file": "overlays/mouth_E.png",
+   "box": [
+    226.333,
+    265.333,
+    271.667,
+    310.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_F",
+   "file": "overlays/mouth_F.png",
+   "box": [
+    226.333,
+    265.333,
+    271.667,
+    310.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_G",
+   "file": "overlays/mouth_G.png",
+   "box": [
+    226.333,
+    265.333,
+    271.667,
+    310.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "mouth_H",
+   "file": "overlays/mouth_H.png",
+   "box": [
+    226.333,
+    265.333,
+    271.667,
+    310.667
+   ],
+   "z": 1
+  },
+  {
+   "name": "front_moustache",
+   "file": "overlays/front_moustache.png",
+   "box": [
+    208.0,
+    264.0,
+    292.0,
+    290.0
+   ],
+   "z": 2
+  },
+  {
+   "name": "part_staff_top",
+   "file": "overlays/part_staff_top.png",
+   "box": [
+    30.0,
+    50.0,
+    66.333,
+    556.333
+   ],
+   "z": -1,
+   "bone": "staff",
+   "always": true
+  },
+  {
+   "name": "part_staff_bot",
+   "file": "overlays/part_staff_bot.png",
+   "box": [
+    35.667,
+    638.0,
+    70.0,
+    1244.333
+   ],
+   "z": -1,
+   "bone": "staff",
+   "always": true
+  }
+ ]
+}

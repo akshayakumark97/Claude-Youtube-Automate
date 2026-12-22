@@ -52,6 +52,40 @@ UNICODE_FONT_CANDIDATES = (
     "/System/Library/Fonts/STHeiti Medium.ttc",
 )
 
+# Indic scripts need two things a broad-coverage face can't give: correct
+# shaping (conjuncts, pre-base vowel signs, Kannada ottakshara), which needs
+# Pillow built with libraqm, and a face whose OpenType tables actually drive
+# that shaping. Arial Unicode passes only for Devanagari: its Kannada and
+# Telugu come out broken even with raqm (verified 2026-12-12). Each script gets
+# its own face, chosen because it renders correctly AND carries Latin letters
+# and digits for mixed captions (Noto Sans Kannada has no Latin, so it isn't
+# listed). (path, family); the Bold face of that family is looked up by name.
+_SYS = "/System/Library/Fonts/"
+_SUP = "/System/Library/Fonts/Supplemental/"
+INDIC_SCRIPTS = (
+    # (script, first codepoint, last codepoint, candidate faces)
+    ("Devanagari", 0x0900, 0x097F, (
+        (_SYS + "Kohinoor.ttc", "Kohinoor Devanagari"),
+        (_SUP + "Devanagari Sangam MN.ttc", "Devanagari Sangam MN"))),
+    ("Bengali", 0x0980, 0x09FF, (
+        (_SUP + "Bangla Sangam MN.ttc", "Bangla Sangam MN"),)),
+    ("Gurmukhi", 0x0A00, 0x0A7F, (
+        (_SUP + "Gurmukhi Sangam MN.ttc", "Gurmukhi Sangam MN"),)),
+    ("Gujarati", 0x0A80, 0x0AFF, (
+        (_SUP + "Gujarati Sangam MN.ttc", "Gujarati Sangam MN"),)),
+    ("Odia", 0x0B00, 0x0B7F, (
+        (_SUP + "Oriya Sangam MN.ttc", "Oriya Sangam MN"),)),
+    ("Tamil", 0x0B80, 0x0BFF, (
+        (_SUP + "Tamil Sangam MN.ttc", "Tamil Sangam MN"),)),
+    ("Telugu", 0x0C00, 0x0C7F, (
+        (_SYS + "KohinoorTelugu.ttc", "Kohinoor Telugu"),
+        (_SUP + "Telugu Sangam MN.ttc", "Telugu Sangam MN"))),
+    ("Kannada", 0x0C80, 0x0CFF, (
+        (_SUP + "Kannada Sangam MN.ttc", "Kannada Sangam MN"),)),
+    ("Malayalam", 0x0D00, 0x0D7F, (
+        (_SUP + "Malayalam Sangam MN.ttc", "Malayalam Sangam MN"),)),
+)
+
 WHISPER_MODEL = "mlx-community/whisper-large-v3-turbo"
 
 LAYOUTS = ("blur", "fit", "crop", "letterbox")
@@ -135,19 +169,32 @@ def probe(src):
     p = sh([
         "ffprobe", "-v", "error", "-select_streams", "v:0",
         "-show_entries", "stream=width,height,r_frame_rate",
+        "-show_entries", "stream_tags=rotate",
+        "-show_entries", "stream_side_data=rotation",
         "-show_entries", "format=duration",
         "-of", "json", src,
     ])
     d = json.loads(p.stdout)
     st = d["streams"][0]
     num, den = st["r_frame_rate"].split("/")
+    # Phone footage is often stored landscape with a rotation flag. ffmpeg
+    # auto-rotates every decode, so all frames this script ever sees are in
+    # display orientation; report that size, not the stored one, or anything
+    # that reshapes raw frames (burned-sub detection) indexes out of bounds.
+    rotation = st.get("tags", {}).get("rotate", 0)
+    for side in st.get("side_data_list", []):
+        if "rotation" in side:
+            rotation = side["rotation"]
+    width, height = int(st["width"]), int(st["height"])
+    if abs(int(float(rotation))) % 180 == 90:
+        width, height = height, width
     has_audio = bool(json.loads(sh([
         "ffprobe", "-v", "error", "-select_streams", "a:0",
         "-show_entries", "stream=index", "-of", "json", src,
     ]).stdout).get("streams"))
     return {
-        "width": int(st["width"]),
-        "height": int(st["height"]),
+        "width": width,
+        "height": height,
         "fps": int(num) / int(den),
         "fps_str": st["r_frame_rate"],
         "duration": float(d["format"]["duration"]),
@@ -445,24 +492,75 @@ def caption_events(segments, segs, words_per_chunk=5,
     return events
 
 
+def _face_index(path, family):
+    """Index of `family`'s Bold face inside a font collection, else its first
+    face, else None when the file doesn't hold that family at all."""
+    from PIL import ImageFont
+
+    first = None
+    for i in range(32):
+        try:
+            name = ImageFont.truetype(path, 10, index=i).getname()
+        except OSError:
+            break
+        if name[0] == family:
+            if name[1] == "Bold":
+                return i
+            if first is None:
+                first = i
+    return first
+
+
 def pick_font(text):
-    """A Latin face when the captions are Latin, a Unicode face otherwise."""
-    latin = all(ord(c) < 0x250 for c in text)
-    order = FONT_CANDIDATES if latin else (UNICODE_FONT_CANDIDATES
-                                           + FONT_CANDIDATES)
-    path = next((f for f in order if os.path.exists(f)), None)
+    """(path, face index) for the captions: a bold Latin face for Latin text,
+    the script's own face for Indic text, a Unicode face for anything else."""
+    from PIL import features
+
+    if all(ord(c) < 0x250 for c in text):
+        path = next((f for f in FONT_CANDIDATES if os.path.exists(f)), None)
+        if not path:
+            raise SystemExit("no usable font found")
+        return path, 0
+
+    counts = {}
+    for c in text:
+        for script, lo, hi, _ in INDIC_SCRIPTS:
+            if lo <= ord(c) <= hi:
+                counts[script] = counts.get(script, 0) + 1
+    if counts:
+        script = max(counts, key=counts.get)
+        if not features.check("raqm"):
+            # Without libraqm Pillow draws Indic text unshaped: vowel signs
+            # land after their consonant and conjuncts fall apart. Shipping
+            # that is shipping captions known to be wrong.
+            raise SystemExit(
+                f"{script} text needs complex-script shaping, but this Pillow "
+                "has no raqm. Run `brew install libraqm`, then check "
+                "PIL.features.check('raqm') is True.")
+        faces = next(f for s, _, _, f in INDIC_SCRIPTS if s == script)
+        for path, family in faces:
+            if os.path.exists(path):
+                index = _face_index(path, family)
+                if index is not None:
+                    say(f"      {script} text: using {family} "
+                        f"({os.path.basename(path)} #{index})")
+                    return path, index
+        say(f"      WARNING: no {script} face found; falling back to a "
+            "Unicode face, which may mis-shape this script")
+
+    path = next((f for f in UNICODE_FONT_CANDIDATES + FONT_CANDIDATES
+                 if os.path.exists(f)), None)
     if not path:
         raise SystemExit("no usable font found")
-    if not latin:
-        say(f"      non-Latin captions: using {os.path.basename(path)}")
-    return path
+    say(f"      non-Latin captions: using {os.path.basename(path)}")
+    return path, 0
 
 
 def render_captions(events, size, out_dir, font_size=38, margin=None,
                     line_gap=None, bottom_frac=0.81, stroke=None):
     from PIL import Image, ImageDraw, ImageFont
 
-    font_path = pick_font("".join(e["t"] for e in events))
+    font_path, font_index = pick_font("".join(e["t"] for e in events))
 
     W, H = size
     # These were hand-tuned at 38px on a 480-wide frame. Hold those ratios so
@@ -475,7 +573,7 @@ def render_captions(events, size, out_dir, font_size=38, margin=None,
         stroke = max(2, round(font_size * 0.079))
     shutil.rmtree(out_dir, ignore_errors=True)
     os.makedirs(out_dir, exist_ok=True)
-    font = ImageFont.truetype(font_path, font_size)
+    font = ImageFont.truetype(font_path, font_size, index=font_index)
     probe_draw = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     max_w = W - margin
     bottom = int(H * bottom_frac)
@@ -581,16 +679,16 @@ def render_thumbnail(src, segs, area, out_w, out_h, text, dest):
         (out_w, out_h), Image.LANCZOS)
 
     if text:
-        font_path = pick_font(text)
+        font_path, font_index = pick_font(text)
         font_size = round(out_w * 0.13)
         probe_draw = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         max_w = out_w * 0.9
         label = text.upper()
-        font = ImageFont.truetype(font_path, font_size)
+        font = ImageFont.truetype(font_path, font_size, index=font_index)
         while (probe_draw.textlength(label, font=font) > max_w
                and font_size > 24):
             font_size -= 4
-            font = ImageFont.truetype(font_path, font_size)
+            font = ImageFont.truetype(font_path, font_size, index=font_index)
 
         stroke = max(3, round(font_size * 0.09))
         y = round(out_h * 0.14)
