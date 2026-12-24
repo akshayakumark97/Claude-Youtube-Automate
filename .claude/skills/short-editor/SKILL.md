@@ -1,6 +1,6 @@
 ---
 name: short-editor
-description: Editorial judgement for turning a long source video into a high-retention YouTube Short with scripts/make_short.py. Use whenever asked to make, cut, plan, or pick the best moment for a Short, or when reviewing --analyze output to choose what to keep.
+description: Editorial judgement for turning a long source video into a high-retention YouTube Short with scripts/make_short.py. Use whenever asked to cut, plan, or pick the best moment for a Short from existing footage, or when reviewing --analyze output to choose what to keep. For original animated story films, use story-shorts instead.
 ---
 
 # Choosing the Short
@@ -242,6 +242,10 @@ words, the same searchable term that leads the title (a name, a topic), not a fu
 sentence. The pipeline auto-picks the sharpest frame and composites bold text; don't
 hand-pick a frame or build a thumbnail outside this flag.
 
+Look at the thumbnail at phone size before shipping it. If the Short also goes to Instagram, keep the words
+below about y=300: the profile grid cuts off the top of a 9:16 cover. YouTube limits how many custom
+thumbnails a channel can set per day; on error 429 the video is fine, only the thumbnail has to be set later.
+
 **Rights disclaimer for studio/licensed source material.** When the source is an official
 movie/show trailer, glimpse, or other studio-owned footage (not the user's own content),
 append a disclaimer to the description, after the normal copy:
@@ -259,6 +263,9 @@ within minutes), but it's a reasonable-effort attachment of attribution up front
 than something bolted on after a block. Once uploaded, the upload-only OAuth scope cannot
 edit an existing video's description (`videos.update` fails the same way `delete` and
 `list` do) — get the disclaimer in at upload time, not as a follow-up fix.
+
+**Length and claims.** Aim for under 60 seconds when the clip carries music: a Short over one minute with a
+copyright claim is blocked.
 
 CTA only when it fits, and never over the hook, the punchline or the payoff. The content is
 supposed to be the reason someone subscribes.
