@@ -15,7 +15,7 @@ how to cut a Short from existing footage is in `.claude/skills/short-editor/SKIL
 
 The channel now runs on original story films in English, in a simple flat style. Two kinds are made: **mythology**
 (always from a named scripture passage) and **true everyday-physics stories**. Ask before adding other languages.
-A third kind: **wordless films with one reusable 3D stick man**, about 35-40 seconds, a small life lesson told by the picture alone.
+A third kind: **wordless films with one reusable 3D stick man**, about 35-42 seconds, a small life lesson told by the picture alone.
 
 ## Stories and scripts
 
@@ -29,6 +29,8 @@ A third kind: **wordless films with one reusable 3D stick man**, about 35-40 sec
   the usual faults.
 - **Never bookish.** Regional-language scripts are written fresh, the way a native tells a friend: the person's name instead
   of "he", respectful forms, and the English words people really use.
+- **Funny plus motivational** is a good mix for wordless films. The surprise comes late, stays kind, and is never given away in the title or cover.
+- **Search YouTube first.** Two ideas were dropped because many Shorts already told them.
 - **A big saga is a series.** One event per episode, told with its details.
 - **Never invent facts.** Read the passage or the first-hand source. Tradition is called tradition. Physics films judge the
   event, never the deity, and never claim that scripture predicted science.
@@ -40,6 +42,8 @@ A third kind: **wordless films with one reusable 3D stick man**, about 35-40 sec
 - Stick man films have no narrator. Their music is catchy, happy and uplifting, from free licensed tracks. Sitar, flute and mystery tunes
   were rejected for them. A trending song can only be added by hand in the phone app, so a sounds-only version is made as well.
 - Sound follows the measured moment: read the time of each hit from the simulation or the code, never guess it.
+- Real recordings beat imitation: a real beginner on a trumpet is funnier than a good player made to sound bad.
+- An instrument the hero plays belongs to the story, so it stays in the version without music.
 - Check big hits the way a phone plays them, without bass.
 - The narrator explains; each character speaks in their own voice and keeps it across films.
 - Default narrators: a young Indian man for mythology, a young soft American man for everyday physics, a woman for Kannada.
@@ -59,6 +63,8 @@ A third kind: **wordless films with one reusable 3D stick man**, about 35-40 sec
 - Long props (staffs, spears, bows) are rigid pieces. Bending them with the body tears them.
 - Real physics comes from a real simulation, run and checked alone before the film is built on it.
 - Nobody stands perfectly still: a little breathing or a slow camera push keeps a held shot alive.
+- Bad and good sounds are drawn too (black jagged notes, golden round notes), so the film works without sound.
+- Heavy scenery, not the characters, makes a 3D render slow. Time one frame and simplify the background before the full render.
 - Mythology stays 2D. AI video and detailed 3D characters were tested and set aside. The simple 3D stick man is the exception: built
   once, used again in every wordless film.
 - Ramayana films follow Valmiki for dress and events.

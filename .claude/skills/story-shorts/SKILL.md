@@ -66,11 +66,15 @@ Never start a step before the user has approved the one before it. One gate, one
 
 ## Wordless films with the 3D stick man
 
-A second kind of film: about 35 seconds, no narrator, a few words on screen, one reusable 3D character in Blender.
+A second kind of film: about 35-42 seconds, no narrator, a few words on screen, one reusable 3D character in Blender.
 Mythology stays 2D.
 
 - **One idea, one picture.** It must be clear with the sound off, in the first three seconds. Hold back the giveaway: a mystery
   needs a clue that fools the viewer and still makes sense afterwards.
+- **Funny and motivational work well together.** Let the joke carry the message: a late surprise that changes what we thought we saw, and is
+  still kind. Never give that surprise away in the title, the cover or the description.
+- **Show sound as a picture.** Bad music was black, jagged notes; good music was round, golden notes. The joke must work with the sound off.
+- **Search YouTube for the idea before offering it.** Drop what is crowded, and say so.
 - **Same gates.** Script as numbered shots with seconds, then one design picture, silent preview, then sound and cover.
 - **Build the character once.** One script holds him and his poses; each film imports it. Feelings come from brows, eyes, mouth
   and body lean, not from new models.
@@ -85,6 +89,12 @@ Mythology stays 2D.
 - **A very small object needs its own close-up,** a soft spotlight and a clear grip. Hands and fingers cover it easily.
 - **Falls and breaking things.** Wind-up, contact, a dive, a flat landing with a tiny bounce, a held beat, then getting up. Pieces fly
   under gravity and come to rest on the floor.
+- **Show time passing in one fixed picture.** Same place, same camera, and only the season changes, with a small joke in each.
+- **A crowd is the same character again** in other colours, with hats. A child is a smaller copy. Give each a slightly different start time.
+- **A prop held at the mouth or face hides the feeling.** Turn the player about 45-60 degrees to the side, and send flying things away from the face.
+- **Hide what blocks the shot.** A bench or a person between the camera and the hero may be switched off for that shot. Switch it back on after.
+- **Time one full-size frame before the big render.** If it is slow, look at the scenery first: join grass, leaves and flowers into a few
+  single pieces, take needless detail off far hills, and change colours or visibility only when they really change. This made one film three times faster.
 - **Draft first.** Quarter-size frames, every few frames, as a contact sheet: about 10 seconds of waiting. Then half-size stills of the key
   moments. Only then full size, split over 2-3 processes, with memory watched. After a
   fix, render only the frames that changed.
@@ -96,6 +106,7 @@ Mythology stays 2D.
 - **Measure the finished file:** jumps outside the cuts, frozen or dark frames, frame count and length.
 - **Music:** catchy, happy and uplifting, from free licensed tracks. No sitar, flute or mystery tunes here. A trending song is usually
   copyrighted, so never bake one into the file: also make a sounds-only version, so the user can add the song in the phone app.
+- **When a sound tells the story** (an instrument the hero plays), it is an effect, not background music. Keep it in the sounds-only version too.
 - **Let the music act.** It stops dead on a bump, goes slow and tired when he is sad, leaves silence before the key moment, climbs with the
   action and opens at the win. Let the tune at the end run into the first second, so the loop is not heard.
 - **Phone speakers have no bass.** Give every big hit a sharp, higher crack on top of the deep boom, and measure it with the low notes removed.
@@ -104,6 +115,10 @@ Mythology stays 2D.
 
 - Real recordings and real music with a licence that allows monetised videos. No synthesised score, no film songs, no
   non-commercial licences.
+- Free libraries: BigSoundBank and freesound.org (use the CC0 filter), incompetech.com (credit needed). Read the licence on each sound's own page.
+  Avoid "share-alike" and non-commercial ones. Read the uploader's description too: a really badly played trumpet was found that way.
+- Do not open on silence. A little applause or air in the first second makes the first big sound land harder.
+- For a melody, list the notes and check them again in the finished file.
 - Ask before every new download: file, source, size. Record it in `assets/LICENCES.md`.
 - Voice stays about 9 dB or more above everything else. Silence just before an answer is a sound choice.
 - Master to about -14 LUFS with peaks under -1 dB. Check the words again in the finished mix.
@@ -127,6 +142,7 @@ Mythology stays 2D.
   cover once about half a day later, not every hour, and look at it in Studio.
 - Instagram through the website: a copy under 10 MB, the 9:16 crop, own cover, own caption, Facebook sharing off. Look at the
   Facebook switch before touching it: it may already be off, and a click then turns it on. Check that the cover really shows before going on.
+- Look at the page before the first click, and read back the caption, date, time and switches before pressing Schedule.
 - Open both schedules afterwards and read the date, time, title and cover before saying it is done.
 
 ## Working safely
