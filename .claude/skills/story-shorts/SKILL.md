@@ -79,15 +79,26 @@ Mythology stays 2D.
 - **A lamp close to a small object burns it out.** Give the wall, the floor and the small object their own copy of the light, at the same
   point, with light linking.
 - **Walking.** Drive the steps by distance travelled, so a planted foot never slides. A run must end where the next shot begins.
+- **Simulate real falls and chains first, on their own.** Save the positions, then let the film read them. The simulation decides the sizes,
+  gaps and timing, and gives the exact second of every hit for the sound. If it is played faster than real time, the description says so.
+- **Keep the surprise hidden.** If something may only appear later, hide it with mist, distance or framing, and give it a shot of its own.
+- **A very small object needs its own close-up,** a soft spotlight and a clear grip. Hands and fingers cover it easily.
 - **Falls and breaking things.** Wind-up, contact, a dive, a flat landing with a tiny bounce, a held beat, then getting up. Pieces fly
   under gravity and come to rest on the floor.
 - **Draft first.** Quarter-size frames, every few frames, as a contact sheet: about 10 seconds of waiting. Then half-size stills of the key
-  moments. Only then full size, split over 2-3 processes, with memory watched.
-- **Look for:** the character cut off at the frame edge, a light source showing by accident, a small hero too dark to read, crossed knees when
+  moments. Only then full size, split over 2-3 processes, with memory watched. After a
+  fix, render only the frames that changed.
+- **Never fully still.** When he stands and looks, add a little breathing or a slow push. A held pose of half a second or more looks frozen.
+- **Leave room for the words.** Plan the empty space above his head in the shot itself, so on-screen text never covers his face.
+- **Dust and smoke:** soft upright discs that fade at the edge. Round 3D puffs show a hard line where they cut into rock or ground.
+- **Look for:** the character cut off at the frame edge, his face turned away when it matters, a light source showing by accident, a small hero too dark to read, crossed knees when
   sitting, two things that seem to touch because of the camera angle.
 - **Measure the finished file:** jumps outside the cuts, frozen or dark frames, frame count and length.
-- **Music:** the user wants trending YouTube music here. Trending songs are usually copyrighted, so do not bake one into the file. Check the
-  rights and how it fits with scheduling, and tell the user before choosing.
+- **Music:** catchy, happy and uplifting, from free licensed tracks. No sitar, flute or mystery tunes here. A trending song is usually
+  copyrighted, so never bake one into the file: also make a sounds-only version, so the user can add the song in the phone app.
+- **Let the music act.** It stops dead on a bump, goes slow and tired when he is sad, leaves silence before the key moment, climbs with the
+  action and opens at the win. Let the tune at the end run into the first second, so the loop is not heard.
+- **Phone speakers have no bass.** Give every big hit a sharp, higher crack on top of the deep boom, and measure it with the low notes removed.
 
 ## Sound
 
@@ -110,9 +121,12 @@ Mythology stays 2D.
 ## Scheduling, when asked
 
 - Usual times: YouTube 7:00 PM and Instagram 7:30 PM, India time.
-- YouTube: `scripts/upload_youtube.py --file ... --publish-at <UTC> --category 27 --language en --thumbnail ...`. The video stays
-  private until then. YouTube limits custom covers per day (error 429): try again later and tell the user.
-- Instagram through the website: a copy under 10 MB, the 9:16 crop, own cover, own caption, Facebook sharing off.
+- YouTube: `scripts/upload_youtube.py --file ... --publish-at <UTC> --category 27 --language en --thumbnail ...`
+  (category 1 for stick man films). The video stays private until then.
+- YouTube limits custom covers per day (error 429). Until it opens again, pick a good frame in Studio with "Select from video". Try the real
+  cover once about half a day later, not every hour, and look at it in Studio.
+- Instagram through the website: a copy under 10 MB, the 9:16 crop, own cover, own caption, Facebook sharing off. Look at the
+  Facebook switch before touching it: it may already be off, and a click then turns it on. Check that the cover really shows before going on.
 - Open both schedules afterwards and read the date, time, title and cover before saying it is done.
 
 ## Working safely

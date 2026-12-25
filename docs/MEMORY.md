@@ -15,7 +15,7 @@ how to cut a Short from existing footage is in `.claude/skills/short-editor/SKIL
 
 The channel now runs on original story films in English, in a simple flat style. Two kinds are made: **mythology**
 (always from a named scripture passage) and **true everyday-physics stories**. Ask before adding other languages.
-A third kind is being tried: **wordless films with one reusable 3D stick man**, about 35 seconds, told by the picture alone.
+A third kind: **wordless films with one reusable 3D stick man**, about 35-40 seconds, a small life lesson told by the picture alone.
 
 ## Stories and scripts
 
@@ -37,7 +37,10 @@ A third kind is being tried: **wordless films with one reusable 3D stick man**, 
 
 ## Voices and sound
 
-- Stick man films have no narrator. They should use trending music, after a check of its rights and of how it fits scheduling.
+- Stick man films have no narrator. Their music is catchy, happy and uplifting, from free licensed tracks. Sitar, flute and mystery tunes
+  were rejected for them. A trending song can only be added by hand in the phone app, so a sounds-only version is made as well.
+- Sound follows the measured moment: read the time of each hit from the simulation or the code, never guess it.
+- Check big hits the way a phone plays them, without bass.
 - The narrator explains; each character speaks in their own voice and keeps it across films.
 - Default narrators: a young Indian man for mythology, a young soft American man for everyday physics, a woman for Kannada.
 - A file name proves nothing. Measure the pitch before calling a voice male, female or a child, and measure the processed
@@ -54,6 +57,8 @@ A third kind is being tried: **wordless films with one reusable 3D stick man**, 
 - Action is limited animation: wind-up, impact, aftermath, sold with a flash, a streak and a short shake. Frame-by-frame drawing
   is kept for a few key movements.
 - Long props (staffs, spears, bows) are rigid pieces. Bending them with the body tears them.
+- Real physics comes from a real simulation, run and checked alone before the film is built on it.
+- Nobody stands perfectly still: a little breathing or a slow camera push keeps a held shot alive.
 - Mythology stays 2D. AI video and detailed 3D characters were tested and set aside. The simple 3D stick man is the exception: built
   once, used again in every wordless film.
 - Ramayana films follow Valmiki for dress and events.
@@ -65,7 +70,7 @@ A third kind is being tried: **wordless films with one reusable 3D stick man**, 
 3. Mouths are clean while speaking.
 4. Physics of each beat: a released string is straight, nothing floats, no leftover pieces of a removed prop, and wind and light agree.
 5. The widest point of every gesture, not only the middle of the scene.
-6. The final file from start to end: order of scenes, every line heard, loudness, no dark or frozen frames, a clean loop.
+6. The final file from start to end: order of scenes, every line heard, loudness, no dark or frozen frames, a clean loop, and no words over a face.
 
 Fix everything found, check again, and only then show it. When sound was checked by measurement and not by ear, say so.
 
@@ -84,13 +89,14 @@ Fix everything found, check again, and only then show it. When sound was checked
 - Title, description, tags and cover are made for search every time, and stay true to the film.
 - Cover words sit below about y=300, because the Instagram grid cuts the top.
 - A Short longer than one minute with a music claim is blocked, so stay under 60 seconds.
-- YouTube limits custom thumbnails per day. If one is refused, set it later.
+- YouTube limits custom thumbnails per day. If one is refused, use a frame from the film for now, and try once more half a day later.
 - After scheduling, open the schedule and read back date, time, title and cover.
 
 ## Machine and repo
 
 - 16 GB of memory: one heavy job at a time.
 - Ask before any download or uninstall, with name, source and size. Remove tools that are no longer used, after an OK.
+  Shared download caches stay, because other projects use them.
 - No pictures, sound or video in git. Art, voices and per-film code live in `work/` and `assets/` on the Mac and need their own
   backup.
 - Nothing from `credentials/` is ever read, printed or committed.
