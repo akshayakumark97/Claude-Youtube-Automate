@@ -1,6 +1,6 @@
 ---
 name: story-shorts
-description: How to make an original animated story Short (Hindu mythology a true everyday-physics story, or a wordless 3D stick man film) from idea to scheduled post - finding a sourced story, writing the question-hook-answer script, voices, drawings, movement, sound, cover and metadata, with the user's OK at each gate. Use whenever asked for a new story, script, voice, character, animation, or to finish or schedule one of these films. For cutting a Short out of an existing long video, use short-editor instead.
+description: How to make an original animated story Short (Hindu mythology, a true everyday-physics story, or a wordless 3D stick man film) from idea to scheduled post - finding a sourced story, writing the question-hook-answer script, voices, drawings, movement, sound, cover and metadata, with the user's OK at each gate. Use whenever asked for a new story, script, voice, character, animation, or to finish or schedule one of these films. For cutting a Short out of an existing long video, use short-editor instead.
 ---
 
 # Making an original story Short
