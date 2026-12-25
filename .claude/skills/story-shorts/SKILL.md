@@ -1,6 +1,6 @@
 ---
 name: story-shorts
-description: How to make an original animated story Short (Hindu mythology or a true everyday-physics story) from idea to scheduled post - finding a sourced story, writing the question-hook-answer script, voices, drawings, movement, sound, cover and metadata, with the user's OK at each gate. Use whenever asked for a new story, script, voice, character, animation, or to finish or schedule one of these films. For cutting a Short out of an existing long video, use short-editor instead.
+description: How to make an original animated story Short (Hindu mythology a true everyday-physics story, or a wordless 3D stick man film) from idea to scheduled post - finding a sourced story, writing the question-hook-answer script, voices, drawings, movement, sound, cover and metadata, with the user's OK at each gate. Use whenever asked for a new story, script, voice, character, animation, or to finish or schedule one of these films. For cutting a Short out of an existing long video, use short-editor instead.
 ---
 
 # Making an original story Short
@@ -63,6 +63,31 @@ Never start a step before the user has approved the one before it. One gate, one
 - Before showing anything, zoom in on eyes, mouths, hand and wrist joins, and the edges of cut-outs. Check the physics of each
   beat: contact, weight, wind, light, what a released or broken thing looks like.
 - Check the finished file too: no dark or frozen frames, no unplanned jumps, and the last frame matches the first.
+
+## Wordless films with the 3D stick man
+
+A second kind of film: about 35 seconds, no narrator, a few words on screen, one reusable 3D character in Blender.
+Mythology stays 2D.
+
+- **One idea, one picture.** It must be clear with the sound off, in the first three seconds. Hold back the giveaway: a mystery
+  needs a clue that fools the viewer and still makes sense afterwards.
+- **Same gates.** Script as numbered shots with seconds, then one design picture, silent preview, then sound and cover.
+- **Build the character once.** One script holds him and his poses; each film imports it. Feelings come from brows, eyes, mouth
+  and body lean, not from new models.
+- **Let the renderer do the physics.** A shadow comes from a real light and a real object, never drawn. Work out sizes first: shadow
+  size = object size x (lamp to wall) / (lamp to object).
+- **A lamp close to a small object burns it out.** Give the wall, the floor and the small object their own copy of the light, at the same
+  point, with light linking.
+- **Walking.** Drive the steps by distance travelled, so a planted foot never slides. A run must end where the next shot begins.
+- **Falls and breaking things.** Wind-up, contact, a dive, a flat landing with a tiny bounce, a held beat, then getting up. Pieces fly
+  under gravity and come to rest on the floor.
+- **Draft first.** Quarter-size frames, every few frames, as a contact sheet: about 10 seconds of waiting. Then half-size stills of the key
+  moments. Only then full size, split over 2-3 processes, with memory watched.
+- **Look for:** the character cut off at the frame edge, a light source showing by accident, a small hero too dark to read, crossed knees when
+  sitting, two things that seem to touch because of the camera angle.
+- **Measure the finished file:** jumps outside the cuts, frozen or dark frames, frame count and length.
+- **Music:** the user wants trending YouTube music here. Trending songs are usually copyrighted, so do not bake one into the file. Check the
+  rights and how it fits with scheduling, and tell the user before choosing.
 
 ## Sound
 

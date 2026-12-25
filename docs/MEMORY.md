@@ -1,7 +1,6 @@
 # What we have learned so far
 
-The standing preferences and lessons behind this project, in one place. Newest rule wins. Last updated
-24 December 2026.
+The standing preferences and lessons behind this project, in one place. Newest rule wins.
 
 This repo is public, so this file leaves out account details, release dates, private video links and channel
 numbers. Those stay in local notes. How to make a film step by step is in `.claude/skills/story-shorts/SKILL.md`;
@@ -16,6 +15,7 @@ how to cut a Short from existing footage is in `.claude/skills/short-editor/SKIL
 
 The channel now runs on original story films in English, in a simple flat style. Two kinds are made: **mythology**
 (always from a named scripture passage) and **true everyday-physics stories**. Ask before adding other languages.
+A third kind is being tried: **wordless films with one reusable 3D stick man**, about 35 seconds, told by the picture alone.
 
 ## Stories and scripts
 
@@ -37,6 +37,7 @@ The channel now runs on original story films in English, in a simple flat style.
 
 ## Voices and sound
 
+- Stick man films have no narrator. They should use trending music, after a check of its rights and of how it fits scheduling.
 - The narrator explains; each character speaks in their own voice and keeps it across films.
 - Default narrators: a young Indian man for mythology, a young soft American man for everyday physics, a woman for Kannada.
 - A file name proves nothing. Measure the pitch before calling a voice male, female or a child, and measure the processed
@@ -53,7 +54,8 @@ The channel now runs on original story films in English, in a simple flat style.
 - Action is limited animation: wind-up, impact, aftermath, sold with a flash, a streak and a short shake. Frame-by-frame drawing
   is kept for a few key movements.
 - Long props (staffs, spears, bows) are rigid pieces. Bending them with the body tears them.
-- 2D stays. AI video and 3D characters were tested and set aside.
+- Mythology stays 2D. AI video and detailed 3D characters were tested and set aside. The simple 3D stick man is the exception: built
+  once, used again in every wordless film.
 - Ramayana films follow Valmiki for dress and events.
 
 ## Check before showing anything
